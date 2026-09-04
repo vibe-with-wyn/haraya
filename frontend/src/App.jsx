@@ -38,11 +38,12 @@ export default function App() {
     }
   };
 
-  // 3. Unbreakable History Lock: Refuse to leave stealth mode on browser back button
+  // 3. Unbreakable Stealth Lock: Refuse to leave stealth (Calculator/Notes) on browser back/forward buttons
   useEffect(() => {
-    const handlePopState = (e) => {
+    const handlePopState = () => {
       const lockedMode = sessionStorage.getItem('haraya_app_mode');
       if (lockedMode === 'camouflage' || lockedMode === 'duress') {
+        // Enforce stay within decoy stealth modes
         setAppMode(lockedMode);
         window.history.pushState(null, '', window.location.pathname);
       }
@@ -54,14 +55,14 @@ export default function App() {
     };
   }, []);
 
-  // 3. 60-second inactivity auto-lock for privacy when inside Dashboard
+  // 4. 60-second inactivity auto-lock for privacy when inside Dashboard
   useEffect(() => {
     let timer;
     const resetTimer = () => {
       clearTimeout(timer);
       if (appMode === 'dashboard') {
         timer = setTimeout(() => {
-          setAppMode('camouflage');
+          updateAppMode('camouflage');
         }, 60000); // 60s
       }
     };
@@ -80,7 +81,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* 1. CAMOUFLAGE DECOY MODE */}
+      {/* 1. CAMOUFLAGE DECOY MODE (CALCULATOR) */}
       {appMode === 'camouflage' && (
         <CalculatorCover
           onUnlockRealApp={() => {
@@ -92,9 +93,11 @@ export default function App() {
         />
       )}
 
-      {/* 2. DURESS SAFE DECOY MODE */}
+      {/* 2. DURESS SAFE DECOY MODE (NOTES) */}
       {appMode === 'duress' && (
-        <DuressView onLockAgain={() => updateAppMode('camouflage')} />
+        <DuressView
+          onLockAgain={() => updateAppMode('camouflage')}
+        />
       )}
 
       {/* 3. PUBLIC ADVOCACY LANDING PAGE */}
@@ -161,8 +164,8 @@ export default function App() {
         </>
       )}
 
-      {/* Persistent Panic Quick Escape Floating Button across all pages */}
-      <QuickEscapeBtn />
+      {/* Persistent Panic Quick Escape Floating Button (Only displayed on landing and dashboard, hidden in decoy modes) */}
+      {(appMode === 'landing' || appMode === 'dashboard') && <QuickEscapeBtn />}
     </div>
   );
 }
