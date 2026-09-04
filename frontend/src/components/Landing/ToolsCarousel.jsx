@@ -1,0 +1,210 @@
+import React, { useState, useEffect } from 'react';
+import { ShieldAlert, Lock, Compass, PhoneCall, CheckSquare, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+
+export default function ToolsCarousel({ onOpenDashboard }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const tools = [
+    {
+      id: 'sos',
+      title: 'One-Tap Secret SOS Button',
+      badge: 'Emergency Help',
+      badgeBg: '#fce8e6',
+      badgeColor: '#d93025',
+      icon: ShieldAlert,
+      iconBg: '#fce8e6',
+      iconColor: '#ea4335',
+      headline: 'Send your live location quietly if you are in danger',
+      description: 'If someone is threatening you, press one button. It secretly sends your exact map location and a distress message to people you trust or the police without alerting the person near you.',
+      actionText: 'Try Emergency SOS'
+    },
+    {
+      id: 'evidence',
+      title: 'Private Evidence Locker',
+      badge: 'Protected Proof',
+      badgeBg: '#e8f0fe',
+      badgeColor: '#1a73e8',
+      icon: Lock,
+      iconBg: '#e8f0fe',
+      iconColor: '#1a73e8',
+      headline: 'Keep screenshots, photos, and voice notes safe on your phone',
+      description: 'Save proof of threats, blackmail, or abuse. Everything is locked securely inside your phone with your secret PIN so no one else can see or tamper with it.',
+      actionText: 'Open Evidence Locker'
+    },
+    {
+      id: 'triage',
+      title: 'Smart Safety Guide & Chat',
+      badge: 'Helpful Advice',
+      badgeBg: '#e6f4ea',
+      badgeColor: '#1e8e3e',
+      icon: Compass,
+      iconBg: '#e6f4ea',
+      iconColor: '#34a853',
+      headline: 'Simple step-by-step advice on what to do next',
+      description: 'Choose what happened (like someone threatening to leak private photos or hurting you at home). Get clear instructions in Tagalog, Bisaya, Ilocano, or English on how to stop it safely.',
+      actionText: 'Start Safety Guide'
+    },
+    {
+      id: 'directory',
+      title: 'Emergency Numbers & Protection Orders',
+      badge: 'Free Official Help',
+      badgeBg: '#fef7e0',
+      badgeColor: '#b06000',
+      icon: PhoneCall,
+      iconBg: '#fef7e0',
+      iconColor: '#b06000',
+      headline: 'One-tap call to 911, Women’s Police Desks, and Barangay orders',
+      description: 'Find verified emergency numbers and learn how to get an immediate 24-Hour Barangay Protection Order (BPO) from your local barangay hall for free.',
+      actionText: 'View Hotlines & BPO Guide'
+    },
+    {
+      id: 'safetyPlan',
+      title: 'Personal Escape & Go-Bag Checklist',
+      badge: 'Peace of Mind',
+      badgeBg: '#e8f0fe',
+      badgeColor: '#1a73e8',
+      icon: CheckSquare,
+      iconBg: '#e8f0fe',
+      iconColor: '#1a73e8',
+      headline: 'Be ready if you ever need to leave quickly',
+      description: 'A quiet checklist of essential documents (birth certificates, PhilSys IDs), emergency cash, keys, and medicines to pack in advance if you ever need to leave safely.',
+      actionText: 'View Escape Checklist'
+    }
+  ];
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev === 0 ? tools.length - 1 : prev - 1));
+  };
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev === tools.length - 1 ? 0 : prev + 1));
+  };
+
+  const currentTool = tools[currentIndex];
+  const IconComponent = currentTool.icon;
+
+  return (
+    <div style={{ width: '100%', maxWidth: '820px', margin: '0 auto', position: 'relative' }}>
+      {/* Carousel Card */}
+      <div
+        style={{
+          background: '#ffffff',
+          border: '1px solid #dadce0',
+          borderRadius: '24px',
+          padding: 'clamp(20px, 5vw, 36px) clamp(16px, 4vw, 32px)',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+          minHeight: '300px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          transition: 'all 0.3s ease'
+        }}
+      >
+        <div>
+          {/* Top category & index */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <span
+              style={{
+                fontSize: '12px',
+                fontWeight: 600,
+                padding: '3px 10px',
+                borderRadius: '9999px',
+                backgroundColor: currentTool.badgeBg,
+                color: currentTool.badgeColor
+              }}
+            >
+              {currentTool.badge}
+            </span>
+            <span style={{ fontSize: '12.5px', color: '#80868b', fontWeight: 500 }}>
+              {currentIndex + 1} of {tools.length}
+            </span>
+          </div>
+
+          {/* Main Title & Icon */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: '50%',
+                backgroundColor: currentTool.iconBg,
+                color: currentTool.iconColor,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}
+            >
+              <IconComponent size={22} />
+            </div>
+            <div>
+              <h3 style={{ fontSize: 'clamp(18px, 4vw, 22px)', fontWeight: 600, color: '#202124' }}>
+                {currentTool.title}
+              </h3>
+              <p style={{ fontSize: 'clamp(13px, 3vw, 14.5px)', color: '#1a73e8', fontWeight: 500, marginTop: 2 }}>
+                {currentTool.headline}
+              </p>
+            </div>
+          </div>
+
+          {/* User-friendly plain description */}
+          <p style={{ fontSize: 'clamp(14px, 3.5vw, 15.5px)', color: '#5f6368', lineHeight: 1.55, marginTop: 10 }}>
+            {currentTool.description}
+          </p>
+        </div>
+
+        {/* Card Footer Actions */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24, paddingTop: 14, borderTop: '1px solid #f1f3f4', flexWrap: 'wrap', gap: 10 }}>
+          <button
+            className="btn btn-primary"
+            onClick={onOpenDashboard}
+            style={{ padding: '8px 18px', fontSize: '13.5px' }}
+          >
+            <span>{currentTool.actionText}</span>
+            <ArrowRight size={15} />
+          </button>
+
+          {/* Navigation Controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              onClick={prevSlide}
+              className="btn btn-secondary"
+              style={{ width: 40, height: 40, padding: 0, borderRadius: '50%' }}
+              aria-label="Previous safety tool"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              onClick={nextSlide}
+              className="btn btn-secondary"
+              style={{ width: 40, height: 40, padding: 0, borderRadius: '50%' }}
+              aria-label="Next safety tool"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Indicator Dots */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
+        {tools.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            style={{
+              width: index === currentIndex ? 24 : 8,
+              height: 8,
+              borderRadius: 4,
+              border: 'none',
+              backgroundColor: index === currentIndex ? '#1a73e8' : '#dadce0',
+              cursor: 'pointer',
+              transition: 'all 0.25s ease'
+            }}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

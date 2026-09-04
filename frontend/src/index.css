@@ -1,0 +1,412 @@
+/* Google Material 3 / Clean Edge-to-Edge Design System */
+:root {
+  --font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Google Color Palette */
+  --google-blue: #1a73e8;
+  --google-blue-hover: #1557b0;
+  --google-blue-surface: #e8f0fe;
+  --google-red: #ea4335;
+  --google-red-hover: #d93025;
+  --google-red-surface: #fce8e6;
+  --google-green: #34a853;
+  --google-green-surface: #e6f4ea;
+  --google-yellow: #fbbc04;
+  --google-yellow-surface: #fef7e0;
+  
+  /* Neutral Palette */
+  --bg-primary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-variant: #f8f9fa;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-tertiary: #80868b;
+  --border-subtle: #dadce0;
+  --border-divider: #f1f3f4;
+  
+  /* Elevation Shadows (Exact Google Search & Workspace metrics) */
+  --shadow-sm: 0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  --shadow-google-search: 0 1px 6px rgba(32,33,36,0.28);
+  --shadow-md: 0 1px 3px rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+  --shadow-floating: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  
+  --min-touch-target: 48px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Full-bleed Root Container (Zero boxed borders/gutters) */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  position: relative;
+}
+
+/* Top Google Header: Clean 100% Full-Width */
+/* Header Base */
+.google-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-divider);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 8px;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 14px);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #312e81 0%, #4f46e5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 2px 8px rgba(49, 46, 129, 0.16);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  color: #202124;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.08) 0%, rgba(52, 168, 83, 0.06) 100%);
+  color: #174ea6;
+  border: 1px solid rgba(26, 115, 232, 0.18);
+  padding: 2.5px 10px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(26, 115, 232, 0.05);
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 10px);
+  flex-shrink: 0;
+}
+
+/* Google Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 42px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--google-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--google-blue-hover);
+  box-shadow: 0 1px 3px rgba(60,64,67,0.3);
+}
+
+.btn-secondary {
+  background-color: #f8f9fa;
+  color: #3c4043;
+  border-color: #dadce0;
+}
+
+.btn-secondary:hover {
+  background-color: #f1f3f4;
+  color: #202124;
+}
+
+/* Floating Quick Escape Button */
+.floating-panic-bar {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  z-index: 999;
+}
+
+.btn-panic {
+  background-color: var(--google-red);
+  color: #ffffff;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  box-shadow: var(--shadow-floating);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  min-height: 44px;
+}
+
+/* Mobile Responsive Breakpoints */
+@media (max-width: 580px) {
+  .google-header {
+    padding: 10px 14px;
+  }
+
+  .brand-badge {
+    display: none; /* Hide badge on very narrow screens */
+  }
+
+  /* Collapse Stealth Mode button text into icon-only mode */
+  .header-btn-text {
+    display: none !important;
+  }
+
+  .btn-header-stealth {
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+
+  /* Collapse Language Selector into pure Globe Icon Button */
+  .header-lang-wrapper {
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+  }
+
+  .header-lang-select {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+  }
+
+  .floating-panic-bar {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .btn-panic span {
+    font-size: 12.5px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .hero-cta-group .btn {
+    width: 100% !important;
+  }
+}
+
+.btn-panic:hover {
+  background-color: var(--google-red-hover);
+  transform: translateY(-2px);
+}
+
+/* Google Search Card */
+.google-search-card {
+  width: 100%;
+  max-width: 680px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px 20px;
+  box-shadow: 0 1px 3px rgba(60,64,67,0.08);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.google-search-card:focus-within,
+.google-search-card:hover {
+  box-shadow: var(--shadow-google-search);
+  border-color: transparent;
+}
+
+.google-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 16px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* Cards Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.clean-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.clean-card:hover {
+  box-shadow: var(--shadow-google-search);
+  transform: translateY(-2px);
+  border-color: transparent;
+}
+
+.card-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.card-tag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  margin-top: auto;
+}
+
+/* Safety Notification Banner */
+.safety-banner {
+  background-color: var(--google-yellow-surface);
+  border: 1px solid #fcebb6;
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #7a5400;
+  line-height: 1.5;
+}
+
+/* Mobile-first bottom navigation */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1px solid var(--border-divider);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 12px 14px 12px;
+  z-index: 90;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  min-height: 44px;
+}
+
+.bottom-nav-item.active {
+  color: var(--google-blue);
+  background-color: var(--google-blue-surface);
+}

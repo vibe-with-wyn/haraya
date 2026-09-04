@@ -1,0 +1,25 @@
+{
+  "appName": "Haraya",
+  "tagline": "Tulong Legal at Pang-Emergency Laban sa Pang-aabuso at Online Harassment",
+  "quickExit": "Mabilis na Pag-alis",
+  "quickExitDesc": "Pindutin upang agad na umalis at magbukas ng Google.",
+  "searchPlaceholder": "Maghanap ng karapatan, batas (RA 9262, Safe Spaces), o saklolo...",
+  "stealthLauncher": "Buksan ang Discreet Camouflage",
+  "stealthDesc": "Nagmumukhang calculator na may lihim na PIN para buksan.",
+  "emergencyBanner": "Kung ikaw ay nasa agarang panganib, tumawag agad sa 911 o PNP-WCPC (177).",
+  "installGuide": "I-install sa Home Screen para magamit kahit walang internet",
+  "sections": {
+    "sos": "Lihim na Emergency SOS",
+    "evidence": "Naka-encrypt na Taguan ng Ebidensya",
+    "triage": "Matalinong Gabay sa Sitwasyon",
+    "directory": "Mga Hotline at Barangay VAW Desk",
+    "safetyPlan": "Plano sa Kaligtasan at Gamit"
+  },
+  "laws": {
+    "title": "Ang Iyong mga Karapatan sa Batas ng Pilipinas",
+    "ra9262": "Anti-VAWC Law (Pananakit, Pananakot, Pang-aabusong Pinansyal)",
+    "ra11313": "Safe Spaces Act / Bawal Bastos (Bastos sa Online at Publiko)",
+    "ra9995": "Anti-Photo and Video Voyeurism (Sextortion at Pagpapakalat ng Litrato)",
+    "ra10175": "Cybercrime Prevention Law (Pangingikil at Pagbabanta sa Internet)"
+  }
+}
