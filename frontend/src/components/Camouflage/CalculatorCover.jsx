@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { HelpCircle, Info } from 'lucide-react';
+import { Delete, History } from 'lucide-react';
 
 export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExitToLanding }) {
   const [display, setDisplay] = useState('0');
-  const [equation, setEquation] = useState('');
-  const [showHint, setShowHint] = useState(false);
+  const [expression, setExpression] = useState('');
+  const [history, setHistory] = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
 
   const handleDigit = (digit) => {
     if (display === '0' || display === 'Error') {
@@ -15,41 +16,74 @@ export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExi
   };
 
   const handleOperator = (op) => {
-    setEquation(display + ' ' + op + ' ');
+    setExpression(display + ' ' + op + ' ');
     setDisplay('0');
   };
 
   const handleClear = () => {
     setDisplay('0');
-    setEquation('');
+    setExpression('');
+  };
+
+  const handleBackspace = () => {
+    if (display.length > 1 && display !== 'Error') {
+      setDisplay(display.slice(0, -1));
+    } else {
+      setDisplay('0');
+    }
+  };
+
+  const handleToggleSign = () => {
+    if (display !== '0' && display !== 'Error') {
+      if (display.startsWith('-')) {
+        setDisplay(display.slice(1));
+      } else {
+        setDisplay('-' + display);
+      }
+    }
+  };
+
+  const handlePercentage = () => {
+    if (display !== 'Error') {
+      const num = parseFloat(display);
+      setDisplay(String(num / 100));
+    }
   };
 
   const handleEquals = () => {
     const rawInput = display.trim();
 
-    // 1. Check for Secret Real Safe PIN (2004)
+    // 1. Secret PIN to Unlock Real Crisis Dashboard (2004)
     if (rawInput === '2004') {
       onUnlockRealApp();
       return;
     }
 
-    // 2. Check for Duress PIN (0000)
-    if (rawInput === '0000') {
+    // 2. Secret PIN to Return to Public Landing Page (1111)
+    if (rawInput === '1111') {
+      onExitToLanding();
+      return;
+    }
+
+    // 3. Secret Duress PIN for Coerced Unlock (963)
+    if (rawInput === '963') {
       onUnlockDuress();
       return;
     }
 
-    // 3. Normal Calculator Calculation
+    // 4. Standard Math Calculation
     try {
-      if (!equation) return;
-      const fullExpr = equation + display;
-      // Sanitize expression for safe eval
-      const sanitizedExpr = fullExpr.replace(/×/g, '*').replace(/÷/g, '/');
-      if (/^[0-9+\-*/.\s()]+$/.test(sanitizedExpr)) {
+      if (!expression && !rawInput) return;
+      const fullExpr = (expression + display).trim();
+      const sanitized = fullExpr.replace(/×/g, '*').replace(/÷/g, '/');
+
+      if (/^[0-9+\-*/.\s()]+$/.test(sanitized)) {
         // eslint-disable-next-line no-eval
-        const result = Function('"use strict";return (' + sanitizedExpr + ')')();
-        setDisplay(String(Number(result.toFixed(6))));
-        setEquation('');
+        const result = Function('"use strict";return (' + sanitized + ')')();
+        const formatted = String(Number(result.toFixed(8)));
+        setHistory([`${fullExpr} = ${formatted}`, ...history.slice(0, 9)]);
+        setDisplay(formatted);
+        setExpression('');
       } else {
         setDisplay('Error');
       }
@@ -59,98 +93,124 @@ export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExi
   };
 
   return (
-    <div style={{ maxWidth: '380px', margin: '30px auto', padding: '20px', background: '#202124', borderRadius: '28px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', color: '#ffffff' }}>
-      {/* Top Decoy Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', padding: '0 8px' }}>
-        <span style={{ fontSize: '13px', color: '#9aa0a6', fontWeight: 500 }}>Calculator</span>
-        <div style={{ display: 'flex', gap: 10 }}>
+    <div className="calculator-stealth-wrapper">
+      {/* Sleek Calculator Chassis */}
+      <div className="calc-chassis">
+        {/* Top Minimalist Header */}
+        <div className="calc-header-bar">
+          <span className="calc-brand-text">Calculator</span>
           <button
-            onClick={() => setShowHint(!showHint)}
-            style={{ background: 'none', border: 'none', color: '#80868b', cursor: 'pointer' }}
-            title="Secret PIN hint"
+            type="button"
+            className="calc-icon-btn"
+            onClick={() => setShowHistory(!showHistory)}
+            title="History"
+            aria-label="Toggle calculation history"
           >
-            <HelpCircle size={16} />
+            <History size={16} />
           </button>
-          <button
-            onClick={onExitToLanding}
-            style={{ background: 'none', border: 'none', color: '#80868b', cursor: 'pointer', fontSize: '12px' }}
-          >
-            Public Site
+        </div>
+
+        {/* History Dropdown Overlay (If Toggled) */}
+        {showHistory && (
+          <div className="calc-history-drawer">
+            <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#80868b', marginBottom: 6 }}>
+              RECENT CALCULATIONS
+            </div>
+            {history.length > 0 ? (
+              history.map((h, i) => (
+                <div key={i} style={{ fontSize: '13px', color: '#e8eaed', padding: '4px 0' }}>
+                  {h}
+                </div>
+              ))
+            ) : (
+              <div style={{ fontSize: '12px', color: '#5f6368', padding: '6px 0' }}>
+                No history yet
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Dynamic Display Area */}
+        <div className="calc-display-zone">
+          <div className="calc-expression-preview">{expression}</div>
+          <div className="calc-main-digits" style={{ fontSize: display.length > 9 ? '32px' : '44px' }}>
+            {display}
+          </div>
+        </div>
+
+        {/* Keypad Grid (Realistic Android / Google Calculator Layout) */}
+        <div className="calc-keypad-grid">
+          {/* Row 1: Function Keys */}
+          <button type="button" className="calc-btn calc-btn-fn" onClick={handleClear}>
+            {display !== '0' || expression ? 'C' : 'AC'}
+          </button>
+          <button type="button" className="calc-btn calc-btn-fn" onClick={handleToggleSign}>
+            +/−
+          </button>
+          <button type="button" className="calc-btn calc-btn-fn" onClick={handlePercentage}>
+            %
+          </button>
+          <button type="button" className="calc-btn calc-btn-operator" onClick={() => handleOperator('÷')}>
+            ÷
+          </button>
+
+          {/* Row 2: 7 8 9 × */}
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('7')}>
+            7
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('8')}>
+            8
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('9')}>
+            9
+          </button>
+          <button type="button" className="calc-btn calc-btn-operator" onClick={() => handleOperator('×')}>
+            ×
+          </button>
+
+          {/* Row 3: 4 5 6 − */}
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('4')}>
+            4
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('5')}>
+            5
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('6')}>
+            6
+          </button>
+          <button type="button" className="calc-btn calc-btn-operator" onClick={() => handleOperator('-')}>
+            −
+          </button>
+
+          {/* Row 4: 1 2 3 + */}
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('1')}>
+            1
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('2')}>
+            2
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('3')}>
+            3
+          </button>
+          <button type="button" className="calc-btn calc-btn-operator" onClick={() => handleOperator('+')}>
+            +
+          </button>
+
+          {/* Row 5: 0 . Backspace = */}
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('0')}>
+            0
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={() => handleDigit('.')}>
+            .
+          </button>
+          <button type="button" className="calc-btn calc-btn-num" onClick={handleBackspace} aria-label="Backspace">
+            <Delete size={20} color="#e8eaed" />
+          </button>
+          <button type="button" className="calc-btn calc-btn-equals" onClick={handleEquals} aria-label="Equals">
+            =
           </button>
         </div>
       </div>
-
-      {showHint && (
-        <div style={{ background: '#303134', padding: '10px 14px', borderRadius: '12px', fontSize: '12px', color: '#8ab4f8', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Info size={14} style={{ flexShrink: 0 }} />
-          <span>Type <strong>2004</strong> then press <strong>=</strong> to unlock the crisis dashboard. Type <strong>0000=</strong> for duress decoy notes.</span>
-        </div>
-      )}
-
-      {/* Screen Display */}
-      <div style={{ padding: '16px', background: '#303134', borderRadius: '18px', textAlign: 'right', marginBottom: '20px', minHeight: '80px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-        <div style={{ fontSize: '14px', color: '#9aa0a6', minHeight: '18px' }}>{equation}</div>
-        <div style={{ fontSize: '36px', fontWeight: 600, color: '#ffffff', wordBreak: 'break-all' }}>{display}</div>
-      </div>
-
-      {/* Calculator Buttons Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
-        <button className="calc-btn calc-btn-op" onClick={handleClear}>C</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator('(')}>(</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator(')')}>)</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator('÷')}>÷</button>
-
-        <button className="calc-btn" onClick={() => handleDigit('7')}>7</button>
-        <button className="calc-btn" onClick={() => handleDigit('8')}>8</button>
-        <button className="calc-btn" onClick={() => handleDigit('9')}>9</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator('×')}>×</button>
-
-        <button className="calc-btn" onClick={() => handleDigit('4')}>4</button>
-        <button className="calc-btn" onClick={() => handleDigit('5')}>5</button>
-        <button className="calc-btn" onClick={() => handleDigit('6')}>6</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator('-')}>−</button>
-
-        <button className="calc-btn" onClick={() => handleDigit('1')}>1</button>
-        <button className="calc-btn" onClick={() => handleDigit('2')}>2</button>
-        <button className="calc-btn" onClick={() => handleDigit('3')}>3</button>
-        <button className="calc-btn calc-btn-op" onClick={() => handleOperator('+')}>+</button>
-
-        <button className="calc-btn" onClick={() => handleDigit('0')} style={{ gridColumn: 'span 2' }}>0</button>
-        <button className="calc-btn" onClick={() => handleDigit('.')}>.</button>
-        <button className="calc-btn calc-btn-equals" onClick={handleEquals}>=</button>
-      </div>
-
-      <style>{`
-        .calc-btn {
-          height: 60px;
-          border-radius: 50%;
-          border: none;
-          background-color: #3c4043;
-          color: #ffffff;
-          font-size: 20px;
-          font-weight: 500;
-          cursor: pointer;
-          transition: background-color 0.15s ease;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .calc-btn:hover {
-          background-color: #5f6368;
-        }
-        .calc-btn-op {
-          background-color: #5f6368;
-          color: #8ab4f8;
-        }
-        .calc-btn-equals {
-          background-color: #8ab4f8;
-          color: #202124;
-          font-weight: 700;
-        }
-        .calc-btn-equals:hover {
-          background-color: #aecbfa;
-        }
-      `}</style>
     </div>
   );
 }

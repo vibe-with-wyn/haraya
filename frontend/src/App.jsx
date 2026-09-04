@@ -14,19 +14,47 @@ import HotlineList from './components/Directory/HotlineList';
 import GoBagChecklist from './components/SafetyPlan/GoBagChecklist';
 
 export default function App() {
-  const [appMode, setAppMode] = useState('landing'); // 'landing' | 'dashboard' | 'camouflage' | 'duress'
-  const [dashboardTab, setDashboardTab] = useState('home'); // 'home' | 'sos' | 'evidence' | 'triage' | 'directory' | 'safetyPlan'
+  // 1. Initialize mode with strict stealth lock from sessionStorage
+  const [appMode, setAppMode] = useState(() => {
+    const savedMode = sessionStorage.getItem('haraya_app_mode');
+    if (savedMode === 'camouflage' || savedMode === 'duress') {
+      return savedMode;
+    }
+    return savedMode || 'landing';
+  });
+
+  const [dashboardTab, setDashboardTab] = useState('home');
   const [language, setLanguage] = useState('en');
 
-  // Check URL params for stealth launch (e.g. from PWA icon: ?mode=stealth)
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') === 'stealth') {
-      setAppMode('camouflage');
+  // 2. Authoritative Mode Updater: Keeps the URL completely clean (/)
+  const updateAppMode = (mode) => {
+    setAppMode(mode);
+    try {
+      sessionStorage.setItem('haraya_app_mode', mode);
+      // Keep URL clean without revealing query parameters
+      window.history.replaceState(null, '', window.location.pathname);
+    } catch (e) {
+      console.error(e);
     }
+  };
+
+  // 3. Unbreakable History Lock: Refuse to leave stealth mode on browser back button
+  useEffect(() => {
+    const handlePopState = (e) => {
+      const lockedMode = sessionStorage.getItem('haraya_app_mode');
+      if (lockedMode === 'camouflage' || lockedMode === 'duress') {
+        setAppMode(lockedMode);
+        window.history.pushState(null, '', window.location.pathname);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
-  // 60-second inactivity auto-lock for privacy when inside Dashboard
+  // 3. 60-second inactivity auto-lock for privacy when inside Dashboard
   useEffect(() => {
     let timer;
     const resetTimer = () => {
@@ -56,17 +84,17 @@ export default function App() {
       {appMode === 'camouflage' && (
         <CalculatorCover
           onUnlockRealApp={() => {
-            setAppMode('dashboard');
+            updateAppMode('dashboard');
             setDashboardTab('home');
           }}
-          onUnlockDuress={() => setAppMode('duress')}
-          onExitToLanding={() => setAppMode('landing')}
+          onUnlockDuress={() => updateAppMode('duress')}
+          onExitToLanding={() => updateAppMode('landing')}
         />
       )}
 
       {/* 2. DURESS SAFE DECOY MODE */}
       {appMode === 'duress' && (
-        <DuressView onLockAgain={() => setAppMode('camouflage')} />
+        <DuressView onLockAgain={() => updateAppMode('camouflage')} />
       )}
 
       {/* 3. PUBLIC ADVOCACY LANDING PAGE */}
@@ -75,16 +103,16 @@ export default function App() {
           <Header
             language={language}
             setLanguage={setLanguage}
-            onEnterStealth={() => setAppMode('camouflage')}
+            onEnterStealth={() => updateAppMode('camouflage')}
             activeTab="landing"
             setActiveTab={() => {}}
           />
           <main style={{ flex: 1 }}>
             <LandingPage
               language={language}
-              onEnterStealth={() => setAppMode('camouflage')}
+              onEnterStealth={() => updateAppMode('camouflage')}
               onOpenDashboard={() => {
-                setAppMode('dashboard');
+                updateAppMode('dashboard');
                 setDashboardTab('home');
               }}
             />
@@ -98,8 +126,8 @@ export default function App() {
           <DashboardHeader
             language={language}
             setLanguage={setLanguage}
-            onLockSession={() => setAppMode('camouflage')}
-            onExitToPublic={() => setAppMode('landing')}
+            onLockSession={() => updateAppMode('camouflage')}
+            onExitToPublic={() => updateAppMode('landing')}
           />
 
           <main style={{ flex: 1 }}>

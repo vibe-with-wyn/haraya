@@ -458,7 +458,174 @@ html, body {
   line-height: 1.5;
 }
 
-/* Mobile-first bottom navigation */
+/* Authentic Stealth Smartphone Calculator */
+.calculator-stealth-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #121316;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.calc-chassis {
+  width: 100%;
+  max-width: 380px;
+  background-color: #1e1f22;
+  border-radius: 32px;
+  padding: 24px 20px 28px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.calc-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 12px 8px;
+}
+
+.calc-brand-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9aa0a6;
+  letter-spacing: 0.2px;
+}
+
+.calc-icon-btn {
+  background: transparent;
+  border: none;
+  color: #9aa0a6;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.calc-icon-btn:hover {
+  background-color: #2d2f31;
+  color: #ffffff;
+}
+
+.calc-history-drawer {
+  background-color: #282a2d;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  max-height: 120px;
+  overflow-y: auto;
+  border: 1px solid #3c4043;
+}
+
+.calc-display-zone {
+  background-color: #282a2d;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: right;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calc-expression-preview {
+  font-size: 14px;
+  color: #9aa0a6;
+  min-height: 20px;
+  font-family: var(--font-family);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-main-digits {
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  font-family: var(--font-family);
+  line-height: 1.15;
+  word-break: break-all;
+}
+
+.calc-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.calc-btn {
+  width: 100%;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+  touch-action: manipulation;
+}
+
+.calc-btn:active {
+  transform: scale(0.92);
+}
+
+/* Number Keys */
+.calc-btn-num {
+  background-color: #2d2f31;
+  color: #ffffff;
+}
+
+.calc-btn-num:hover {
+  background-color: #3c4043;
+}
+
+/* Function Keys (AC, +/-, %) */
+.calc-btn-fn {
+  background-color: #3c4043;
+  color: #8ab4f8;
+  font-size: 19px;
+}
+
+.calc-btn-fn:hover {
+  background-color: #5f6368;
+}
+
+/* Operator Keys (÷, ×, -, +) */
+.calc-btn-operator {
+  background-color: #3c4043;
+  color: #8ab4f8;
+  font-size: 24px;
+}
+
+.calc-btn-operator:hover {
+  background-color: #5f6368;
+}
+
+/* Equals Key */
+.calc-btn-equals {
+  background-color: #8ab4f8;
+  color: #1e1f22;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.calc-btn-equals:hover {
+  background-color: #aecbfa;
+}
+
+/* Mobile-first bottom navigation for User Dashboard */
 .mobile-bottom-nav {
   position: fixed;
   bottom: 0;
