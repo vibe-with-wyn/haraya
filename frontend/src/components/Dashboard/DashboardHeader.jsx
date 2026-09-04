@@ -1,6 +1,7 @@
 import React from 'react';
-import { ShieldCheck, Lock, EyeOff, Globe, LogOut, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, Lock, ArrowLeft } from 'lucide-react';
 import HirayaIcon from '../common/HirayaIcon';
+import LanguageDropdown from '../common/LanguageDropdown';
 
 export default function DashboardHeader({ language, setLanguage, onLockSession, onExitToPublic }) {
   return (
@@ -19,21 +20,11 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
       </div>
 
       <div className="header-actions">
-        {/* Dialect Selector */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-surface-variant)', padding: '4px 10px', borderRadius: 'var(--radius-pill)' }}>
-          <Globe size={14} color="var(--text-secondary)" />
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            style={{ border: 'none', background: 'transparent', fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)', outline: 'none', cursor: 'pointer' }}
-            aria-label="Language Selector"
-          >
-            <option value="en">EN</option>
-            <option value="tl">TL</option>
-            <option value="ceb">CEB</option>
-            <option value="ilo">ILO</option>
-          </select>
-        </div>
+        {/* Custom Language Dropdown */}
+        <LanguageDropdown
+          currentLanguage={language}
+          onLanguageChange={setLanguage}
+        />
 
         {/* Lock Session & Camouflage Button */}
         <button
@@ -43,7 +34,7 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           title="Lock and hide inside Calculator"
         >
           <Lock size={14} />
-          <span>Lock App</span>
+          <span className="header-btn-text">Lock App</span>
         </button>
 
         {/* Exit to Public Landing */}
@@ -54,7 +45,7 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           title="Return to Public Website"
         >
           <ArrowLeft size={14} />
-          <span>Public Page</span>
+          <span className="header-btn-text">Public Page</span>
         </button>
       </div>
     </header>

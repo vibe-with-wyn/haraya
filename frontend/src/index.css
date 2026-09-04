@@ -202,6 +202,98 @@ html, body {
   min-height: 44px;
 }
 
+/* Custom Google Material 3 Dropdown */
+.custom-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f1f3f4;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 500;
+  color: #202124;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 38px;
+  user-select: none;
+}
+
+.custom-dropdown-trigger:hover {
+  background-color: #e8eaed;
+}
+
+.dropdown-lang-label {
+  display: inline-block;
+}
+
+/* Floating Popover Menu */
+.custom-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  padding: 6px;
+  min-width: 190px;
+  z-index: 1000;
+  animation: dropdownFade 0.15s cubic-bezier(0, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-menu-header {
+  padding: 8px 12px 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-tertiary);
+}
+
+.dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-family);
+  transition: background-color 0.12s ease;
+}
+
+.dropdown-menu-item:hover {
+  background-color: #f1f3f4;
+}
+
+.dropdown-menu-item.selected {
+  background-color: var(--google-blue-surface);
+}
+
 /* Mobile Responsive Breakpoints */
 @media (max-width: 580px) {
   .google-header {
@@ -209,10 +301,9 @@ html, body {
   }
 
   .brand-badge {
-    display: none; /* Hide badge on very narrow screens */
+    display: none;
   }
 
-  /* Collapse Stealth Mode button text into icon-only mode */
   .header-btn-text {
     display: none !important;
   }
@@ -225,26 +316,19 @@ html, body {
     border-radius: 50% !important;
   }
 
-  /* Collapse Language Selector into pure Globe Icon Button */
-  .header-lang-wrapper {
+  /* Collapse custom dropdown trigger to icon-only on mobile */
+  .custom-dropdown-trigger {
     width: 38px !important;
     height: 38px !important;
     min-height: 38px !important;
     padding: 0 !important;
     border-radius: 50% !important;
-    display: flex !important;
-    align-items: center !important;
     justify-content: center !important;
-    position: relative !important;
   }
 
-  .header-lang-select {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    opacity: 0 !important;
-    cursor: pointer !important;
+  .dropdown-lang-label,
+  .custom-dropdown-trigger svg:nth-of-type(2) {
+    display: none !important; /* Hide text and chevron arrow */
   }
 
   .floating-panic-bar {
