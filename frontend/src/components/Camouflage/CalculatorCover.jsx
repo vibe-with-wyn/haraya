@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Delete, History } from 'lucide-react';
+import { Delete, History, X, Trash2 } from 'lucide-react';
 
 export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExitToLanding }) {
   const [display, setDisplay] = useState('0');
@@ -81,7 +81,7 @@ export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExi
         // eslint-disable-next-line no-eval
         const result = Function('"use strict";return (' + sanitized + ')')();
         const formatted = String(Number(result.toFixed(8)));
-        setHistory([`${fullExpr} = ${formatted}`, ...history.slice(0, 9)]);
+        setHistory([{ expr: fullExpr, res: formatted, time: 'Just now' }, ...history.slice(0, 14)]);
         setDisplay(formatted);
         setExpression('');
       } else {
@@ -94,51 +94,92 @@ export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExi
 
   return (
     <div className="calculator-stealth-wrapper">
-      {/* Sleek Calculator Chassis */}
+      {/* Sleek Native Smartphone Chassis */}
       <div className="calc-chassis">
         {/* Top Minimalist Header */}
         <div className="calc-header-bar">
           <span className="calc-brand-text">Calculator</span>
           <button
             type="button"
-            className="calc-icon-btn"
+            className={`calc-icon-btn ${showHistory ? 'active' : ''}`}
             onClick={() => setShowHistory(!showHistory)}
-            title="History"
+            title="Recent Calculations"
             aria-label="Toggle calculation history"
           >
-            <History size={16} />
+            <History size={18} />
           </button>
         </div>
 
-        {/* History Dropdown Overlay (If Toggled) */}
+        {/* History Slide-Over Overlay */}
         {showHistory && (
-          <div className="calc-history-drawer">
-            <div style={{ fontSize: '11.5px', fontWeight: 600, color: '#80868b', marginBottom: 6 }}>
-              RECENT CALCULATIONS
-            </div>
-            {history.length > 0 ? (
-              history.map((h, i) => (
-                <div key={i} style={{ fontSize: '13px', color: '#e8eaed', padding: '4px 0' }}>
-                  {h}
-                </div>
-              ))
-            ) : (
-              <div style={{ fontSize: '12px', color: '#5f6368', padding: '6px 0' }}>
-                No history yet
+          <div className="calc-history-overlay">
+            <div className="calc-history-header">
+              <span>RECENT CALCULATIONS</span>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                {history.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setHistory([])}
+                    className="calc-history-btn"
+                    title="Clear history"
+                  >
+                    <Trash2 size={14} />
+                    <span>Clear</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowHistory(false)}
+                  className="calc-history-btn"
+                  title="Close"
+                >
+                  <X size={15} />
+                </button>
               </div>
-            )}
+            </div>
+
+            <div className="calc-history-list">
+              {history.length > 0 ? (
+                history.map((h, i) => (
+                  <div
+                    key={i}
+                    className="calc-history-item"
+                    onClick={() => {
+                      setDisplay(h.res);
+                      setShowHistory(false);
+                    }}
+                  >
+                    <div className="calc-history-expr">{h.expr}</div>
+                    <div className="calc-history-res">= {h.res}</div>
+                  </div>
+                ))
+              ) : (
+                <div className="calc-history-empty">
+                  No calculations recorded yet
+                </div>
+              )}
+            </div>
           </div>
         )}
 
         {/* Dynamic Display Area */}
         <div className="calc-display-zone">
           <div className="calc-expression-preview">{expression}</div>
-          <div className="calc-main-digits" style={{ fontSize: display.length > 9 ? '32px' : '44px' }}>
+          <div
+            className="calc-main-digits"
+            style={{
+              fontSize: display.length > 10
+                ? 'clamp(22px, 6.5vw, 30px)'
+                : display.length > 7
+                ? 'clamp(28px, 8vw, 38px)'
+                : 'clamp(36px, 11vw, 52px)'
+            }}
+          >
             {display}
           </div>
         </div>
 
-        {/* Keypad Grid (Realistic Android / Google Calculator Layout) */}
+        {/* Keypad Grid (5 Rows x 4 Columns, fills available height dynamically) */}
         <div className="calc-keypad-grid">
           {/* Row 1: Function Keys */}
           <button type="button" className="calc-btn calc-btn-fn" onClick={handleClear}>

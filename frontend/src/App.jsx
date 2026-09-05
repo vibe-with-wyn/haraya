@@ -20,7 +20,7 @@ export default function App() {
     if (savedMode === 'camouflage' || savedMode === 'duress') {
       return savedMode;
     }
-    return savedMode || 'landing';
+    return 'landing';
   });
 
   const [dashboardTab, setDashboardTab] = useState('home');
@@ -30,7 +30,13 @@ export default function App() {
   const updateAppMode = (mode) => {
     setAppMode(mode);
     try {
-      sessionStorage.setItem('haraya_app_mode', mode);
+      if (mode === 'landing') {
+        // Exiting to public landing page acts as a complete logout
+        sessionStorage.removeItem('haraya_app_mode');
+        sessionStorage.removeItem('haraya_authenticated');
+      } else {
+        sessionStorage.setItem('haraya_app_mode', mode);
+      }
       // Keep URL clean without revealing query parameters
       window.history.replaceState(null, '', window.location.pathname);
     } catch (e) {
@@ -85,6 +91,7 @@ export default function App() {
       {appMode === 'camouflage' && (
         <CalculatorCover
           onUnlockRealApp={() => {
+            sessionStorage.setItem('haraya_authenticated', 'true');
             updateAppMode('dashboard');
             setDashboardTab('home');
           }}
@@ -115,8 +122,8 @@ export default function App() {
               language={language}
               onEnterStealth={() => updateAppMode('camouflage')}
               onOpenDashboard={() => {
-                updateAppMode('dashboard');
-                setDashboardTab('home');
+                // Going to the safety app from public requires entering the PIN in the camouflage lock screen
+                updateAppMode('camouflage');
               }}
             />
           </main>
@@ -130,7 +137,10 @@ export default function App() {
             language={language}
             setLanguage={setLanguage}
             onLockSession={() => updateAppMode('camouflage')}
-            onExitToPublic={() => updateAppMode('landing')}
+            onExitToPublic={() => {
+              // Exiting to public counts as a full logout
+              updateAppMode('landing');
+            }}
           />
 
           <main style={{ flex: 1 }}>

@@ -109,7 +109,7 @@ export default function DuressView({ onLockAgain }) {
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         borderBottom: '1px solid #f0f0f2',
-        padding: '14px 24px'
+        padding: '12px clamp(14px, 4vw, 24px)'
       }}>
         <div style={{
           maxWidth: '860px',
@@ -118,7 +118,7 @@ export default function DuressView({ onLockAgain }) {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <h1 style={{
               fontSize: '20px',
               fontWeight: 700,
@@ -162,29 +162,16 @@ export default function DuressView({ onLockAgain }) {
               {viewMode === 'grid' ? <List size={18} /> : <Grid size={18} />}
             </button>
 
-            {/* Switch to Calculator Decoy */}
+            {/* Switch to Calculator Decoy (Text collapses to icon-only on mobile) */}
             <button
               type="button"
               onClick={onLockAgain}
-              style={{
-                background: '#f3f4f6',
-                border: '1px solid #e5e7eb',
-                color: '#374151',
-                padding: '6px 12px',
-                borderRadius: '10px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '13px',
-                fontWeight: 500,
-                transition: 'all 0.15s ease'
-              }}
+              className="btn-duress-calc"
               title="Switch to Calculator"
               aria-label="Switch to Calculator"
             >
               <Calculator size={16} />
-              <span>Calculator</span>
+              <span className="btn-duress-calc-text">Calculator</span>
             </button>
           </div>
         </div>
@@ -196,14 +183,14 @@ export default function DuressView({ onLockAgain }) {
         maxWidth: '860px',
         width: '100%',
         margin: '0 auto',
-        padding: '24px 20px 80px 20px'
+        padding: '20px clamp(12px, 3.5vw, 20px) 80px clamp(12px, 3.5vw, 20px)'
       }}>
         {/* Search & Action Bar */}
         <div style={{
           display: 'flex',
-          gap: '12px',
+          gap: '10px',
           alignItems: 'center',
-          marginBottom: '20px'
+          marginBottom: '18px'
         }}>
           <div style={{
             flex: 1,
@@ -213,7 +200,7 @@ export default function DuressView({ onLockAgain }) {
             backgroundColor: '#ffffff',
             border: '1px solid #e5e7eb',
             borderRadius: '12px',
-            padding: '9px 14px',
+            padding: '8px 14px',
             boxShadow: '0 1px 2px rgba(0,0,0,0.03)'
           }}>
             <Search size={16} color="#9ca3af" />
@@ -242,7 +229,7 @@ export default function DuressView({ onLockAgain }) {
               color: '#ffffff',
               border: 'none',
               borderRadius: '12px',
-              padding: '9px 16px',
+              padding: '8px 14px',
               fontSize: '13.5px',
               fontWeight: 500,
               display: 'flex',
@@ -262,7 +249,7 @@ export default function DuressView({ onLockAgain }) {
         <div style={{
           display: 'flex',
           gap: '8px',
-          marginBottom: '24px',
+          marginBottom: '20px',
           overflowX: 'auto',
           paddingBottom: '4px'
         }}>
@@ -272,7 +259,7 @@ export default function DuressView({ onLockAgain }) {
               type="button"
               onClick={() => setActiveTag(tag)}
               style={{
-                padding: '6px 14px',
+                padding: '5px 12px',
                 borderRadius: '20px',
                 border: activeTag === tag ? '1px solid #111827' : '1px solid #e5e7eb',
                 backgroundColor: activeTag === tag ? '#111827' : '#ffffff',
@@ -280,7 +267,8 @@ export default function DuressView({ onLockAgain }) {
                 fontSize: '12.5px',
                 fontWeight: 500,
                 cursor: 'pointer',
-                transition: 'all 0.15s ease'
+                transition: 'all 0.15s ease',
+                whiteSpace: 'nowrap'
               }}
             >
               {tag}
@@ -296,8 +284,8 @@ export default function DuressView({ onLockAgain }) {
               backgroundColor: '#ffffff',
               borderRadius: '16px',
               border: '1px solid #e5e7eb',
-              padding: '18px',
-              marginBottom: '24px',
+              padding: '16px',
+              marginBottom: '20px',
               boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
             }}
           >
@@ -313,7 +301,7 @@ export default function DuressView({ onLockAgain }) {
                 fontSize: '15.5px',
                 fontWeight: 600,
                 color: '#111827',
-                marginBottom: '10px',
+                marginBottom: '8px',
                 fontFamily: 'inherit'
               }}
               autoFocus
@@ -331,7 +319,7 @@ export default function DuressView({ onLockAgain }) {
                 color: '#374151',
                 lineHeight: 1.5,
                 resize: 'none',
-                marginBottom: '14px',
+                marginBottom: '12px',
                 fontFamily: 'inherit'
               }}
             />
@@ -372,17 +360,17 @@ export default function DuressView({ onLockAgain }) {
         {/* Notes Grid / List */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: viewMode === 'grid' ? 'repeat(auto-fill, minmax(250px, 1fr))' : '1fr',
-          gap: '16px'
+          gridTemplateColumns: viewMode === 'grid' ? 'repeat(auto-fill, minmax(240px, 1fr))' : '1fr',
+          gap: '14px'
         }}>
           {filteredNotes.map((note) => (
             <article
               key={note.id}
               style={{
                 backgroundColor: '#ffffff',
-                borderRadius: '16px',
+                borderRadius: '14px',
                 border: '1px solid #f0f0f2',
-                padding: '20px',
+                padding: '16px 18px',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -396,7 +384,7 @@ export default function DuressView({ onLockAgain }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginBottom: '12px'
+                  marginBottom: '10px'
                 }}>
                   <span style={{
                     fontSize: '11px',
@@ -405,7 +393,7 @@ export default function DuressView({ onLockAgain }) {
                     letterSpacing: '0.04em',
                     color: '#6b7280',
                     backgroundColor: '#f3f4f6',
-                    padding: '3px 8px',
+                    padding: '2px 8px',
                     borderRadius: '6px'
                   }}>
                     {note.tag}
@@ -429,10 +417,10 @@ export default function DuressView({ onLockAgain }) {
 
                 {/* Title */}
                 <h2 style={{
-                  fontSize: '16px',
+                  fontSize: '15.5px',
                   fontWeight: 600,
                   color: '#111827',
-                  margin: '0 0 10px 0',
+                  margin: '0 0 8px 0',
                   letterSpacing: '-0.01em'
                 }}>
                   {note.title}
@@ -440,7 +428,7 @@ export default function DuressView({ onLockAgain }) {
 
                 {/* Checklist Items */}
                 {note.items && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '10px 0 14px 0' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: '8px 0 12px 0' }}>
                     {note.items.map((item, idx) => (
                       <div
                         key={idx}
@@ -486,7 +474,7 @@ export default function DuressView({ onLockAgain }) {
                     fontSize: '13.5px',
                     color: '#4b5563',
                     lineHeight: 1.55,
-                    margin: '0 0 14px 0',
+                    margin: '0 0 12px 0',
                     whiteSpace: 'pre-line'
                   }}>
                     {note.content}
@@ -501,7 +489,7 @@ export default function DuressView({ onLockAgain }) {
                 gap: '5px',
                 fontSize: '11.5px',
                 color: '#9ca3af',
-                paddingTop: '10px',
+                paddingTop: '8px',
                 borderTop: '1px solid #f3f4f6'
               }}>
                 <Clock size={12} />
