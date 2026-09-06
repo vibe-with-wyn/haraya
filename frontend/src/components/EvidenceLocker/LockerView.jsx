@@ -156,8 +156,7 @@ or the local Barangay VAW Desk for protection orders.
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
           <input
             type="text"
-            className="google-search-input"
-            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
+            className="haraya-form-input"
             placeholder="Title (e.g. Threat Messages on Facebook)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -176,8 +175,8 @@ or the local Barangay VAW Desk for protection orders.
         </div>
 
         <textarea
-          className="google-search-input"
-          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', width: '100%', minHeight: '60px', marginBottom: 14, background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
+          className="haraya-form-textarea"
+          style={{ marginBottom: 14 }}
           placeholder="Notes (name of person, account username, GCash number, or date of threat)..."
           value={notes}
           onChange={(e) => setNotes(e.target.value)}

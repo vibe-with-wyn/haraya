@@ -1,21 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Share2, AlertTriangle, Check, Copy, ShieldAlert, RotateCw, UserPlus, Send, ExternalLink, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { MapPin, Phone, Share2, AlertTriangle, Check, Copy, ShieldAlert, RotateCw, Users, Send, ExternalLink, ArrowLeft, PhoneCall, AlertCircle, Settings } from 'lucide-react';
 import { PHILIPPINE_HOTLINES } from '../../data/philippineData';
+import { ContactsService } from '../../domain/contacts/contacts.service';
+import CustomSelect from '../common/CustomSelect';
+import ContactsModal from './ContactsModal';
 
-const SITUATION_TEMPLATES = [
+const SITUATION_OPTIONS = [
   {
-    id: 'danger',
-    label: '🚨 Immediate Danger',
+    value: 'danger',
+    label: '🚨 Immediate Danger (Call PNP / 911)',
+    subLabel: 'Requests urgent police or emergency dispatch',
     text: 'EMERGENCY! I am in danger right now. Please send help or call PNP / 911 immediately. My live GPS location:'
   },
   {
-    id: 'stalked',
+    value: 'stalked',
     label: '👁️ Being Followed / Stalked',
+    subLabel: 'Alerts contact to stay on standby or call immediately',
     text: 'URGENT: Someone is following/stalking me. Please stay on standby or call me. My live GPS location:'
   },
   {
-    id: 'pickup',
-    label: '🚗 Need Safe Pick-up / Ride',
+    value: 'pickup',
+    label: '🚗 Need Immediate Safe Pick-up',
+    subLabel: 'Requests urgent ride away from current location',
     text: 'URGENT: I need to leave safely now. Please pick me up as soon as possible. My live GPS location:'
   }
 ];
@@ -26,19 +32,10 @@ export default function SosModal({ onClose }) {
   const [locError, setLocError] = useState('');
   const [copied, setCopied] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState('danger');
+  const [isContactsModalOpen, setIsContactsModalOpen] = useState(false);
 
-  // Trusted Contact Configuration
-  const [trustedContact, setTrustedContact] = useState(() => {
-    try {
-      const saved = localStorage.getItem('haraya_trusted_contact');
-      return saved ? JSON.parse(saved) : { name: '', phone: '' };
-    } catch (e) {
-      return { name: '', phone: '' };
-    }
-  });
-  const [isEditingContact, setIsEditingContact] = useState(false);
-  const [contactNameInput, setContactNameInput] = useState(trustedContact.name || '');
-  const [contactPhoneInput, setContactPhoneInput] = useState(trustedContact.phone || '');
+  // Multiple Trusted Contacts State
+  const [contacts, setContacts] = useState(() => ContactsService.getContacts());
 
   const fetchLocation = () => {
     setLocating(true);
@@ -50,19 +47,19 @@ export default function SosModal({ onClose }) {
             lat: pos.coords.latitude,
             lng: pos.coords.longitude,
             accuracy: Math.round(pos.coords.accuracy),
-            timestamp: new Date().toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+            timestamp: new Date().toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' })
           });
           setLocating(false);
         },
         (err) => {
           console.error(err);
-          setLocError('Could not retrieve exact GPS. Please enable location permissions.');
+          setLocError('Location permissions disabled.');
           setLocating(false);
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
     } else {
-      setLocError('Geolocation is not supported by your browser.');
+      setLocError('Geolocation not supported.');
       setLocating(false);
     }
   };
@@ -71,34 +68,17 @@ export default function SosModal({ onClose }) {
     fetchLocation();
   }, []);
 
-  const handleSaveContact = (e) => {
-    e.preventDefault();
-    const updated = {
-      name: contactNameInput.trim() || 'Trusted Contact',
-      phone: contactPhoneInput.trim().replace(/\s+/g, '')
-    };
-    setTrustedContact(updated);
-    try {
-      localStorage.setItem('haraya_trusted_contact', JSON.stringify(updated));
-    } catch (err) {
-      console.error(err);
-    }
-    setIsEditingContact(false);
-  };
-
   const mapsUrl = location ? `https://maps.google.com/?q=${location.lat},${location.lng}` : '';
-  const currentTemplate = SITUATION_TEMPLATES.find(t => t.id === selectedTemplate) || SITUATION_TEMPLATES[0];
-  const emergencyMessage = `${currentTemplate.text} ${mapsUrl || '[Location acquiring...]'}`;
+  const currentOption = SITUATION_OPTIONS.find((t) => t.value === selectedTemplate) || SITUATION_OPTIONS[0];
+  const emergencyMessage = `${currentOption.text} ${mapsUrl || '[Location acquiring...]'}`;
 
-  const cleanPhone = trustedContact.phone ? trustedContact.phone.replace(/[^0-9+]/g, '') : '';
-  const smsUrl = cleanPhone
-    ? `sms:${cleanPhone}?body=${encodeURIComponent(emergencyMessage)}`
-    : `sms:?body=${encodeURIComponent(emergencyMessage)}`;
+  // Multi-recipient SMS link
+  const multiSmsUrl = ContactsService.buildSmsUri(contacts, emergencyMessage);
 
   const handleCopyMessage = () => {
     navigator.clipboard.writeText(emergencyMessage);
     setCopied(true);
-    setTimeout(() => setCopied(false), 3000);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   const handleNativeShare = async () => {
@@ -116,9 +96,11 @@ export default function SosModal({ onClose }) {
     }
   };
 
+  const hasContacts = contacts.length > 0;
+
   return (
-    <div style={{ maxWidth: '680px', margin: '20px auto', padding: 'clamp(16px, 4vw, 28px)', background: 'var(--bg-primary)', borderRadius: 'var(--radius-lg)', border: '2px solid var(--google-red)', boxShadow: 'var(--shadow-lg)' }}>
-      {/* Top Back / Close button */}
+    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
+      {/* Back Navigation Button */}
       {onClose && (
         <button
           onClick={onClose}
@@ -130,236 +112,366 @@ export default function SosModal({ onClose }) {
         </button>
       )}
 
-      {/* Alert Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--google-red-surface)', color: 'var(--google-red)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <ShieldAlert size={26} />
+      {/* Header Banner */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18, flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 36, height: 36, borderRadius: '8px', background: 'var(--google-red-surface)', color: 'var(--google-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ShieldAlert size={20} />
           </div>
           <div>
-            <h2 style={{ fontSize: '21px', fontWeight: 700, color: 'var(--google-red)', margin: 0 }}>
-              One-Tap Emergency SOS
+            <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
+              Emergency SOS & Live Dispatch
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
-              Send your exact live map coordinates quietly without drawing attention
+              Broadcast live GPS coordinates or call emergency responders
             </p>
           </div>
         </div>
+
+        {/* Manage Contacts Button */}
+        <button
+          onClick={() => setIsContactsModalOpen(true)}
+          className="btn btn-secondary"
+          style={{ padding: '7px 14px', fontSize: '13px', minHeight: '36px' }}
+        >
+          <Users size={15} color="var(--google-blue)" />
+          <span>Contacts ({contacts.length})</span>
+        </button>
       </div>
 
-      {/* Situation Template Selector */}
-      <div style={{ marginBottom: 18 }}>
-        <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 }}>
-          SELECT SITUATION MESSAGE:
-        </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {SITUATION_TEMPLATES.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setSelectedTemplate(t.id)}
-              style={{
-                padding: '8px 14px',
-                borderRadius: 'var(--radius-pill)',
-                border: selectedTemplate === t.id ? '1.5px solid var(--google-red)' : '1px solid var(--border-subtle)',
-                background: selectedTemplate === t.id ? 'var(--google-red-surface)' : 'var(--bg-surface)',
-                color: selectedTemplate === t.id ? 'var(--google-red)' : 'var(--text-primary)',
-                fontSize: '13px',
-                fontWeight: selectedTemplate === t.id ? 600 : 500,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* GPS Location Status Box */}
-      <div style={{ background: 'var(--bg-surface-variant)', border: '1px solid var(--border-subtle)', padding: '16px', borderRadius: 'var(--radius-md)', marginBottom: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+      {/* Fallback Warning if No Contacts */}
+      {!hasContacts && (
+        <div
+          style={{
+            background: 'var(--google-yellow-surface)',
+            border: '1px solid rgba(251, 188, 4, 0.4)',
+            borderRadius: 'var(--radius-md)',
+            padding: '12px 16px',
+            marginBottom: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 10
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <MapPin size={18} color="var(--google-blue)" />
-            <strong style={{ fontSize: '14px', color: 'var(--text-primary)' }}>Your Live Map Coordinates:</strong>
+            <AlertCircle size={18} color="#b06000" style={{ flexShrink: 0 }} />
+            <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
+              <strong>911 Fallback Active:</strong> No trusted contacts set. Tap to add recipients.
+            </span>
           </div>
           <button
-            onClick={fetchLocation}
-            disabled={locating}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--google-blue)',
-              fontSize: '12.5px',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 4,
-              cursor: 'pointer'
-            }}
+            onClick={() => setIsContactsModalOpen(true)}
+            className="btn btn-primary"
+            style={{ padding: '4px 12px', fontSize: '12px', minHeight: '28px' }}
           >
-            <RotateCw size={13} className={locating ? 'spin' : ''} />
-            <span>{locating ? 'Updating...' : 'Refresh GPS'}</span>
+            + Add Contacts
           </button>
         </div>
+      )}
 
-        {locating ? (
-          <div style={{ fontSize: '13px', color: 'var(--text-secondary)', padding: '6px 0' }}>
-            Acquiring high-accuracy satellite location...
+      {/* Main SOS Action Card */}
+      <div
+        style={{
+          background: 'var(--bg-primary)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 'var(--radius-md)',
+          padding: 'clamp(16px, 4vw, 22px)',
+          marginBottom: 20,
+          boxShadow: 'var(--shadow-sm)'
+        }}
+      >
+        {/* GPS Coordinates Header */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 10,
+            paddingBottom: 12,
+            marginBottom: 16,
+            borderBottom: '1px solid var(--border-divider)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <MapPin size={16} color="var(--google-blue)" />
+            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
+              Live GPS Coordinates:
+            </span>
           </div>
-        ) : location ? (
-          <div>
-            <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'monospace', letterSpacing: '0.5px' }}>
-              Lat: {location.lat.toFixed(5)}, Lng: {location.lng.toFixed(5)}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4, flexWrap: 'wrap', fontSize: '12px' }}>
-              <span style={{ color: 'var(--google-green)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                <Check size={14} /> Accurate to ±{location.accuracy}m
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {locating ? (
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <RotateCw size={12} className="spin" />
+                Acquiring GPS...
               </span>
-              <span style={{ color: 'var(--text-tertiary)' }}>Updated: {location.timestamp}</span>
+            ) : location ? (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: '12px', color: 'var(--google-green)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Check size={13} />
+                  GPS Active (±{location.accuracy}m)
+                </span>
+                <button
+                  type="button"
+                  onClick={fetchLocation}
+                  style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 2, display: 'inline-flex', alignItems: 'center' }}
+                  title="Refresh GPS"
+                >
+                  <RotateCw size={12} />
+                </button>
+              </div>
+            ) : (
+              <span style={{ fontSize: '12px', color: 'var(--google-red)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <AlertTriangle size={13} />
+                {locError || 'GPS Off'}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Situation Message Selector */}
+        <div style={{ marginBottom: 14 }}>
+          <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
+            SITUATION MESSAGE TEMPLATE
+          </label>
+          <CustomSelect
+            options={SITUATION_OPTIONS}
+            value={selectedTemplate}
+            onChange={setSelectedTemplate}
+            headerTitle="Select Distress Situation"
+            fullWidth
+            variant="form"
+            aria-label="Select Distress Situation"
+          />
+        </div>
+
+        {/* Outgoing Message Preview */}
+        <div
+          style={{
+            background: 'var(--bg-surface-variant)',
+            border: '1px solid var(--border-divider)',
+            borderRadius: 'var(--radius-sm)',
+            padding: '12px 14px',
+            marginBottom: 16
+          }}
+        >
+          <div style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', color: 'var(--text-tertiary)', letterSpacing: '0.5px', marginBottom: 4 }}>
+            Message Preview (Auto-Generated):
+          </div>
+          <p style={{ fontSize: '13px', color: 'var(--text-primary)', margin: 0, lineHeight: 1.45, wordBreak: 'break-word' }}>
+            {emergencyMessage}
+          </p>
+          {location && (
+            <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6, fontSize: '12px' }}>
               <a
                 href={mapsUrl}
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: 'var(--google-blue)', textDecoration: 'none', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 3 }}
               >
-                <span>View Google Maps</span>
+                <span>Open Google Maps Pin</span>
                 <ExternalLink size={12} />
               </a>
             </div>
-          </div>
-        ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', color: 'var(--google-red)' }}>
-            <AlertTriangle size={15} />
-            <span>{locError || 'Location unavailable. Turn on device location in phone settings.'}</span>
-          </div>
-        )}
-      </div>
-
-      {/* Trusted Contact Box */}
-      <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: 20 }}>
-        {!isEditingContact ? (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <div>
-              <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase' }}>
-                Primary Emergency Contact
-              </div>
-              <div style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
-                {trustedContact.name ? `${trustedContact.name} (${trustedContact.phone})` : 'No trusted contact set yet (sends to SMS picker)'}
-              </div>
-            </div>
-            <button
-              onClick={() => setIsEditingContact(true)}
-              className="btn btn-secondary"
-              style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '34px' }}
-            >
-              <UserPlus size={14} />
-              <span>{trustedContact.name ? 'Change Number' : 'Add Contact'}</span>
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSaveContact} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
-              Set Your Trusted Contact (Sister, Friend, or Lawyer):
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
-              <input
-                type="text"
-                className="google-search-input"
-                style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '8px 12px', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: '13.5px' }}
-                placeholder="Contact Name (e.g. Sister / Ate Sarah)"
-                value={contactNameInput}
-                onChange={(e) => setContactNameInput(e.target.value)}
-                required
-              />
-              <input
-                type="tel"
-                className="google-search-input"
-                style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '8px 12px', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: '13.5px' }}
-                placeholder="Phone Number (e.g. 09171234567)"
-                value={contactPhoneInput}
-                onChange={(e) => setContactPhoneInput(e.target.value)}
-                required
-              />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-              <button
-                type="button"
-                onClick={() => setIsEditingContact(false)}
-                style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontSize: '13px', cursor: 'pointer', padding: '6px 12px' }}
-              >
-                Cancel
-              </button>
-              <button type="submit" className="btn btn-primary" style={{ padding: '6px 16px', fontSize: '13px', minHeight: '34px' }}>
-                Save Contact
-              </button>
-            </div>
-          </form>
-        )}
-      </div>
-
-      {/* Main Dispatch Action Buttons */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
-        <a
-          href={smsUrl}
-          className="btn"
-          style={{
-            width: '100%',
-            background: 'var(--google-red)',
-            color: '#ffffff',
-            fontSize: '15.5px',
-            fontWeight: 700,
-            padding: '14px 20px',
-            boxShadow: '0 4px 14px rgba(217, 48, 37, 0.35)',
-            textDecoration: 'none'
-          }}
-        >
-          <Send size={18} />
-          <span>Send Emergency SMS to {trustedContact.name || 'Emergency Contact'}</span>
-        </a>
-
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn btn-secondary" onClick={handleNativeShare} style={{ flex: 1 }}>
-            <Share2 size={16} />
-            <span>Share to Viber / Messenger</span>
-          </button>
-          <button className="btn btn-secondary" onClick={handleCopyMessage} style={{ flex: 1 }}>
-            {copied ? <Check size={16} color="var(--google-green)" /> : <Copy size={16} />}
-            <span>{copied ? 'Copied to Clipboard!' : 'Copy SOS Message'}</span>
-          </button>
+          )}
         </div>
-      </div>
 
-      {/* Direct Philippine Emergency Dials */}
-      <div>
-        <h3 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 10 }}>
-          Instant Emergency Call (Tap to Dial)
-        </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
-          {PHILIPPINE_HOTLINES.slice(0, 4).map((h) => (
+        {/* Primary Action Buttons */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {hasContacts ? (
             <a
-              key={h.id}
-              href={`tel:${h.phone.replace(/[^0-9]/g, '')}`}
+              href={multiSmsUrl}
+              className="btn"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px 14px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--border-subtle)',
+                width: '100%',
+                background: 'var(--google-red)',
+                color: '#ffffff',
+                fontSize: '15px',
+                fontWeight: 700,
+                padding: '13px 20px',
+                boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
                 textDecoration: 'none',
-                color: 'inherit',
-                background: 'var(--bg-surface)'
+                borderRadius: 'var(--radius-sm)'
               }}
             >
-              <div>
-                <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>{h.name}</div>
-                <div style={{ fontSize: '14.5px', fontWeight: 700, color: h.color }}>{h.phone}</div>
-              </div>
-              <Phone size={17} color={h.color} />
+              <Send size={17} />
+              <span>Send SOS SMS to All Contacts ({contacts.length})</span>
             </a>
-          ))}
+          ) : (
+            <a
+              href="tel:911"
+              className="btn"
+              style={{
+                width: '100%',
+                background: 'var(--google-red)',
+                color: '#ffffff',
+                fontSize: '15px',
+                fontWeight: 700,
+                padding: '13px 20px',
+                boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
+                textDecoration: 'none',
+                borderRadius: 'var(--radius-sm)'
+              }}
+            >
+              <PhoneCall size={17} />
+              <span>Call 911 Emergency Hotline (Fallback)</span>
+            </a>
+          )}
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
+            <a
+              href="tel:911"
+              className="btn btn-secondary"
+              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px', color: 'var(--google-red)', borderColor: 'var(--border-subtle)', textDecoration: 'none' }}
+            >
+              <Phone size={15} />
+              <span>Call 911 Directly</span>
+            </a>
+            <button
+              className="btn btn-secondary"
+              onClick={handleNativeShare}
+              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+            >
+              <Share2 size={15} />
+              <span>Share (Viber/Chat)</span>
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={handleCopyMessage}
+              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+            >
+              {copied ? <Check size={15} color="var(--google-green)" /> : <Copy size={15} />}
+              <span>{copied ? 'Copied!' : 'Copy Text'}</span>
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Official 24/7 Hotlines List */}
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+          <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
+            Official Emergency Hotlines (24/7 Direct Call)
+          </span>
+          <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
+            Toll-Free in the Philippines
+          </span>
+        </div>
+
+        <div
+          style={{
+            background: 'var(--bg-primary)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)',
+            overflow: 'hidden',
+            boxShadow: 'var(--shadow-sm)'
+          }}
+        >
+          {PHILIPPINE_HOTLINES.slice(0, 4).map((h, idx) => {
+            const cleanNumber = h.phone.replace(/[^0-9]/g, '');
+            const isEmergency911 = h.phone === '911';
+
+            return (
+              <a
+                key={h.id}
+                href={`tel:${cleanNumber}`}
+                className="hotline-row-item"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '12px 16px',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  background: 'var(--bg-primary)',
+                  borderTop: idx > 0 ? '1px solid var(--border-divider)' : 'none',
+                  transition: 'background-color 0.15s ease',
+                  gap: 12
+                }}
+              >
+                {/* Left: Icon Badge + Name */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                  <div
+                    style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: '8px',
+                      background: isEmergency911 ? 'var(--google-red-surface)' : 'var(--google-blue-surface)',
+                      color: isEmergency911 ? 'var(--google-red)' : 'var(--google-blue)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Phone size={16} />
+                  </div>
+
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: '13.5px',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                    >
+                      {h.name}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
+                      <span
+                        className="brand-badge"
+                        style={{
+                          fontSize: '10.5px',
+                          padding: '1px 6px',
+                          background: 'var(--bg-surface-variant)',
+                          border: '1px solid var(--border-subtle)',
+                          color: 'var(--text-secondary)'
+                        }}
+                      >
+                        {h.badge}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Phone Number Pill Action */}
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '6px 14px',
+                    borderRadius: 'var(--radius-pill)',
+                    background: isEmergency911 ? 'var(--google-red-surface)' : 'var(--bg-surface-variant)',
+                    color: isEmergency911 ? 'var(--google-red)' : 'var(--google-blue)',
+                    fontWeight: 700,
+                    fontSize: '13.5px',
+                    flexShrink: 0,
+                    border: '1px solid var(--border-subtle)'
+                  }}
+                >
+                  <PhoneCall size={13} />
+                  <span>{h.phone}</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Dedicated Contacts Modal */}
+      <ContactsModal
+        isOpen={isContactsModalOpen}
+        onClose={() => setIsContactsModalOpen(false)}
+        contacts={contacts}
+        onContactsChange={setContacts}
+      />
     </div>
   );
 }

@@ -86,8 +86,7 @@ export default function GoBagChecklist({ onBack }) {
       <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
         <input
           type="text"
-          className="google-search-input"
-          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
+          className="haraya-form-input"
           placeholder="Add your own item (e.g. Spare SIM card)..."
           value={customItem}
           onChange={(e) => setCustomItem(e.target.value)}

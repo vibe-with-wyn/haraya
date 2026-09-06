@@ -11,7 +11,7 @@
   --google-red-surface: #fce8e6;
   --google-green: #34a853;
   --google-green-surface: #e6f4ea;
-  --google-yellow: #fbbc04;
+  --google-yellow: #b06000;
   --google-yellow-surface: #fef7e0;
   
   /* Neutral Palette */
@@ -627,6 +627,64 @@ html, body {
 .google-search-input::placeholder {
   color: var(--text-tertiary);
   opacity: 1;
+}
+
+/* Standardized Form Inputs & Textareas */
+.haraya-form-input,
+.haraya-form-textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background-color: var(--bg-surface-variant);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.haraya-form-input {
+  min-height: 42px;
+}
+
+.haraya-form-textarea {
+  min-height: 75px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.haraya-form-input::placeholder,
+.haraya-form-textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+.haraya-form-input:focus,
+.haraya-form-textarea:focus {
+  border-color: var(--google-blue);
+  box-shadow: 0 0 0 2px var(--google-blue-surface);
+  background-color: var(--bg-surface);
+}
+
+[data-theme='dark'] .haraya-form-input,
+[data-theme='dark'] .haraya-form-textarea {
+  background-color: var(--bg-surface-variant);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .haraya-form-input:focus,
+[data-theme='dark'] .haraya-form-textarea:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--google-blue);
+}
+
+.hotline-row-item:hover {
+  background-color: var(--bg-surface-variant) !important;
 }
 
 /* Cards Grid */

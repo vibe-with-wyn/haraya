@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldAlert, Lock, Compass, PhoneCall, CheckSquare, ShieldCheck, ArrowUpRight, UserCheck, HeartHandshake, AlertCircle } from 'lucide-react';
+import { ShieldAlert, Lock, Compass, PhoneCall, CheckSquare, ShieldCheck, ArrowUpRight, UserCheck, HeartHandshake, AlertCircle, Phone, UserPlus, Users } from 'lucide-react';
+import { ContactsService } from '../../domain/contacts/contacts.service';
 
 export default function UserDashboard({ onNavigate }) {
   const [evidenceCount, setEvidenceCount] = useState(0);
   const [checklistProgress, setChecklistProgress] = useState({ packed: 0, total: 8 });
-  const [trustedContact, setTrustedContact] = useState(null);
+  const [contacts, setContacts] = useState([]);
 
   useEffect(() => {
     try {
@@ -23,14 +24,24 @@ export default function UserDashboard({ onNavigate }) {
         }
       }
 
-      const savedContact = localStorage.getItem('haraya_trusted_contact');
-      if (savedContact) {
-        setTrustedContact(JSON.parse(savedContact));
-      }
+      const loadedContacts = ContactsService.getContacts();
+      setContacts(loadedContacts);
     } catch (e) {
       console.error(e);
     }
   }, []);
+
+  const hasContacts = contacts.length > 0;
+
+  const handleOneTapSos = () => {
+    if (contacts.length > 0) {
+      const primary = contacts[0];
+      const phone = primary.phone.replace(/[^0-9+]/g, '');
+      window.location.href = `tel:${phone}`;
+    } else {
+      window.location.href = 'tel:911';
+    }
+  };
 
   return (
     <div style={{ padding: 'clamp(12px, 3.5vw, 20px) clamp(12px, 3.5vw, 20px) 30px clamp(12px, 3.5vw, 20px)', maxWidth: '840px', margin: '0 auto' }}>
@@ -52,65 +63,83 @@ export default function UserDashboard({ onNavigate }) {
         </span>
       </div>
 
-      {/* Emergency SOS Banner Card */}
+      {/* Emergency SOS Banner Card - One Tap Call/Dispatch */}
       <div
-        onClick={() => onNavigate('sos')}
+        onClick={handleOneTapSos}
         style={{
           background: 'linear-gradient(135deg, #d93025, #b31412)',
           color: '#ffffff',
           borderRadius: 'var(--radius-md)',
           padding: 'clamp(14px, 4vw, 20px)',
           marginBottom: 16,
-          cursor: 'pointer',
           boxShadow: 'var(--shadow-md)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          cursor: 'pointer',
           transition: 'transform 0.15s ease',
-          gap: 10
+          gap: 12
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 42, height: 42, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <ShieldAlert size={24} color="#ffffff" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <ShieldAlert size={26} color="#ffffff" />
           </div>
           <div>
             <div style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', fontWeight: 700 }}>One-Tap Emergency SOS</div>
             <div style={{ fontSize: 'clamp(12px, 3vw, 13px)', opacity: 0.9 }}>
-              Send your live map location quietly to {trustedContact?.name || 'people you trust'} or 911
+              {hasContacts
+                ? `Tap to immediately call ${contacts[0].name} (${contacts[0].phone})`
+                : 'Tap to immediately call 911 National Emergency (Fallback)'}
             </div>
           </div>
         </div>
-        <ArrowUpRight size={20} color="#ffffff" style={{ flexShrink: 0 }} />
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, background: 'rgba(255,255,255,0.22)', padding: '8px 16px', borderRadius: 'var(--radius-pill)', fontSize: '13px', fontWeight: 600 }}>
+          <PhoneCall size={15} />
+          <span>Call Now</span>
+        </div>
       </div>
 
-      {/* Trusted Contact Quick Status */}
-      {trustedContact && (
-        <div
-          onClick={() => onNavigate('sos')}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '10px 16px',
-            marginBottom: 20,
-            cursor: 'pointer'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <UserCheck size={16} color="var(--google-green)" />
-            <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
-              Primary Contact: <strong>{trustedContact.name}</strong> ({trustedContact.phone})
-            </span>
-          </div>
-          <span style={{ fontSize: '12px', color: 'var(--google-blue)', fontWeight: 500 }}>
-            Configure &rarr;
+      {/* Trusted Contacts & GPS Dispatcher Trigger */}
+      <div
+        onClick={() => onNavigate('sos')}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          background: 'var(--bg-surface)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 'var(--radius-sm)',
+          padding: '10px 16px',
+          marginBottom: 20,
+          cursor: 'pointer',
+          flexWrap: 'wrap',
+          gap: 10
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <Users size={16} color={hasContacts ? 'var(--google-green)' : 'var(--google-yellow)'} />
+          <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
+            {hasContacts ? (
+              <>
+                Contacts (<strong>{contacts.length}</strong>):{' '}
+                <span style={{ color: 'var(--text-secondary)' }}>
+                  {contacts.map((c) => c.name).join(', ')}
+                </span>
+              </>
+            ) : (
+              <span style={{ color: 'var(--text-secondary)' }}>
+                No emergency contacts added yet (Fallback: <strong>911</strong>)
+              </span>
+            )}
           </span>
         </div>
-      )}
+        <span style={{ fontSize: '12.5px', color: 'var(--google-blue)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span>Live GPS & Dispatcher</span>
+          <ArrowUpRight size={14} />
+        </span>
+      </div>
 
       {/* Quick Dashboard Grid */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
@@ -167,7 +196,7 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-yellow-surface)', color: 'var(--google-yellow)', marginBottom: 0 }}>
               <PhoneCall size={22} />
             </div>
-            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid rgba(251, 188, 4, 0.4)', color: 'var(--google-yellow)' }}>
+            <span className="brand-badge" style={{ background: 'var(--google-yellow-surface)', border: '1px solid rgba(176, 96, 0, 0.25)', color: 'var(--google-yellow)' }}>
               Direct Call
             </span>
           </div>
