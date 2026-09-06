@@ -107,9 +107,10 @@ export default function ToolsCarousel({ onOpenDashboard }) {
               style={{
                 fontSize: '12px',
                 fontWeight: 600,
-                padding: '3px 10px',
+                padding: '2px 9px',
                 borderRadius: '9999px',
-                backgroundColor: currentTool.badgeBg,
+                backgroundColor: 'transparent',
+                border: `1px solid ${currentTool.badgeColor}40`,
                 color: currentTool.badgeColor
               }}
             >

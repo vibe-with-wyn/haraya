@@ -38,7 +38,7 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 'clamp(28px, 6vw, 56px) 16px 40px 16px' }}>
         <div style={{ width: '100%', maxWidth: '780px', textAlign: 'center', marginBottom: 32 }}>
           {/* Badge */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e8f0fe', color: '#1a73e8', padding: '5px 14px', borderRadius: '9999px', fontSize: '12.5px', fontWeight: 500, marginBottom: 16 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'transparent', border: '1px solid #dadce0', color: '#1a73e8', padding: '4px 12px', borderRadius: '9999px', fontSize: '12.5px', fontWeight: 500, marginBottom: 16 }}>
             <HeartHandshake size={15} />
             <span>Safe, Private Help in the Philippines</span>
           </div>
@@ -59,7 +59,7 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
             </button>
             <button className="btn btn-secondary" onClick={onEnterStealth} style={{ fontSize: '14.5px', padding: '12px 24px' }}>
               <EyeOff size={17} />
-              <span>Launch Stealth Mode</span>
+              <span>Hide in Calculator</span>
             </button>
           </div>
 

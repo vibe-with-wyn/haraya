@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Lock, ArrowLeft, Key } from 'lucide-react';
+import { Lock, ArrowLeft, Key } from 'lucide-react';
 import HirayaIcon from '../common/HirayaIcon';
 import LanguageDropdown from '../common/LanguageDropdown';
 
@@ -10,13 +10,7 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
         <div className="brand-icon">
           <HirayaIcon size={24} />
         </div>
-        <div>
-          <span className="brand-title">Haraya</span>
-          <span className="brand-badge" style={{ marginLeft: 8, background: 'var(--google-green-surface)', color: 'var(--google-green)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <ShieldCheck size={12} />
-            <span>Secured</span>
-          </span>
-        </div>
+        <span className="brand-title">Haraya</span>
       </div>
 
       <div className="header-actions">

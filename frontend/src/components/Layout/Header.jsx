@@ -10,10 +10,7 @@ export default function Header({ language, setLanguage, onEnterStealth, activeTa
         <div className="brand-icon">
           <HirayaIcon size={24} />
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span className="brand-title">Haraya</span>
-          <span className="brand-badge">Safe Care</span>
-        </div>
+        <span className="brand-title">Haraya</span>
       </div>
 
       <div className="header-actions">
@@ -23,15 +20,15 @@ export default function Header({ language, setLanguage, onEnterStealth, activeTa
           onLanguageChange={setLanguage}
         />
 
-        {/* Camouflage Stealth Mode Trigger */}
+        {/* Hide App in Calculator Trigger */}
         <button
           className="btn btn-secondary btn-header-stealth"
           onClick={onEnterStealth}
-          title="Disguise as Calculator"
+          title="Hide in Calculator"
           style={{ padding: '8px 16px', fontSize: '13px', minHeight: '38px' }}
         >
           <EyeOff size={15} style={{ flexShrink: 0 }} />
-          <span className="header-btn-text">Stealth Mode</span>
+          <span className="header-btn-text">Hide App</span>
         </button>
       </div>
     </header>

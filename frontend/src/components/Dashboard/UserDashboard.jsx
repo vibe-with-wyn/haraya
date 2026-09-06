@@ -17,7 +17,7 @@ export default function UserDashboard({ onNavigate }) {
             </div>
           </div>
         </div>
-        <span className="brand-badge" style={{ background: '#ffffff', color: 'var(--google-blue)' }}>
+        <span className="brand-badge" style={{ background: 'transparent', border: '1px solid rgba(26, 115, 232, 0.3)', color: 'var(--google-blue)' }}>
           Offline Ready
         </span>
       </div>
@@ -64,7 +64,7 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-blue-surface)', color: 'var(--google-blue)', marginBottom: 0 }}>
               <Lock size={22} />
             </div>
-            <span className="brand-badge">Encrypted</span>
+            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>Encrypted</span>
           </div>
           <div className="card-title">Evidence Vault</div>
           <p className="card-desc">
@@ -81,7 +81,7 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-green-surface)', color: 'var(--google-green)', marginBottom: 0 }}>
               <Compass size={22} />
             </div>
-            <span className="brand-badge" style={{ backgroundColor: 'var(--google-green-surface)', color: 'var(--google-green)' }}>
+            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #ceead6', color: 'var(--google-green)' }}>
               Llama 3.2
             </span>
           </div>
@@ -100,7 +100,7 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-yellow-surface)', color: '#b06000', marginBottom: 0 }}>
               <PhoneCall size={22} />
             </div>
-            <span className="brand-badge" style={{ backgroundColor: 'var(--google-yellow-surface)', color: '#b06000' }}>
+            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #feefc3', color: '#b06000' }}>
               Direct Dial
             </span>
           </div>
@@ -119,7 +119,7 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-blue-surface)', color: 'var(--google-blue)', marginBottom: 0 }}>
               <CheckSquare size={22} />
             </div>
-            <span className="brand-badge">Checklist</span>
+            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>Checklist</span>
           </div>
           <div className="card-title">Emergency Safety Plan</div>
           <p className="card-desc">
