@@ -58,13 +58,15 @@ export default function SosModal({ onClose }) {
   return (
     <div style={{ maxWidth: '600px', margin: '20px auto', padding: '24px', background: 'var(--bg-primary)', borderRadius: 'var(--radius-lg)', border: '2px solid var(--google-red)', boxShadow: 'var(--shadow-lg)' }}>
       {/* Alert Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-        <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--google-red-surface)', color: 'var(--google-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <ShieldAlert size={26} />
-        </div>
-        <div>
-          <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--google-red)' }}>Emergency SOS Dispatch</h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Silent location capture & one-tap emergency broadcast</p>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--google-red-surface)', color: 'var(--google-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ShieldAlert size={26} />
+          </div>
+          <div>
+            <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--google-red)', margin: 0 }}>Emergency SOS</h2>
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>Send your location quietly if you need help</p>
+          </div>
         </div>
       </div>
 
@@ -72,12 +74,12 @@ export default function SosModal({ onClose }) {
       <div style={{ background: 'var(--bg-surface-variant)', padding: '14px', borderRadius: 'var(--radius-md)', marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <MapPin size={18} color="var(--google-blue)" />
-          <strong style={{ fontSize: '14px' }}>Your Current Coordinates:</strong>
+          <strong style={{ fontSize: '14px' }}>Your Current Location:</strong>
         </div>
         {locating ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', color: 'var(--text-secondary)' }}>
             <Compass size={14} color="var(--google-blue)" />
-            <span>Resolving high-accuracy GPS coordinates...</span>
+            <span>Finding your map location...</span>
           </div>
         ) : location ? (
           <div>
@@ -86,7 +88,7 @@ export default function SosModal({ onClose }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '12px', color: 'var(--google-green)', marginTop: 2 }}>
               <Check size={14} />
-              <span>Accuracy: within ±{location.accuracy} meters</span>
+              <span>Accurate to ±{location.accuracy} meters</span>
             </div>
             <a href={mapsUrl} target="_blank" rel="noreferrer" style={{ fontSize: '12.5px', color: 'var(--google-blue)', display: 'inline-block', marginTop: 6 }}>
               Open in Google Maps &rarr;
@@ -95,7 +97,7 @@ export default function SosModal({ onClose }) {
         ) : (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', color: 'var(--google-red)' }}>
             <AlertTriangle size={14} />
-            <span>Geolocation unavailable. Please ensure location permissions are enabled.</span>
+            <span>Location not found. Please allow location access on your browser.</span>
           </div>
         )}
       </div>
@@ -104,7 +106,7 @@ export default function SosModal({ onClose }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
         <a href={smsUrl} className="btn btn-danger" style={{ width: '100%', fontSize: '15px', fontWeight: 600 }}>
           <Phone size={18} />
-          <span>Send Emergency SMS with GPS Link</span>
+          <span>Send Emergency Text Message with Location</span>
         </a>
 
         <div style={{ display: 'flex', gap: 10 }}>
@@ -114,14 +116,14 @@ export default function SosModal({ onClose }) {
           </button>
           <button className="btn btn-secondary" onClick={handleCopyMessage} style={{ flex: 1 }}>
             {copied ? <Check size={16} color="var(--google-green)" /> : <Copy size={16} />}
-            <span>{copied ? 'Copied to Clipboard' : 'Copy Distress Message'}</span>
+            <span>{copied ? 'Copied' : 'Copy Message'}</span>
           </button>
         </div>
       </div>
 
       {/* Direct Emergency Call List */}
       <div>
-        <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: 10 }}>Direct Emergency Hotlines (Click to Call)</h3>
+        <h3 style={{ fontSize: '15px', fontWeight: 600, marginBottom: 10 }}>Emergency Hotlines (Tap to Call)</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
           {PHILIPPINE_HOTLINES.slice(0, 4).map((h) => (
             <a

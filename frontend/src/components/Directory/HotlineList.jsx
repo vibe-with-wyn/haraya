@@ -1,35 +1,56 @@
 import React, { useState } from 'react';
-import { Phone, PhoneCall, Shield, FileText, CheckCircle2 } from 'lucide-react';
+import { Phone, PhoneCall, Shield, ArrowLeft } from 'lucide-react';
 import { PHILIPPINE_HOTLINES, BPO_STEPS } from '../../data/philippineData';
 
-export default function HotlineList() {
+export default function HotlineList({ onBack }) {
   const [filterCategory, setFilterCategory] = useState('ALL');
 
   const filtered = filterCategory === 'ALL'
     ? PHILIPPINE_HOTLINES
     : PHILIPPINE_HOTLINES.filter(h => h.category === filterCategory);
 
+  const categories = [
+    { id: 'ALL', label: 'All Hotlines' },
+    { id: 'EMERGENCY', label: '911 Emergency' },
+    { id: 'POLICE', label: 'Police & Women’s Desk' },
+    { id: 'SOCIAL_WELFARE', label: 'DSWD Crisis' },
+    { id: 'LEGAL_AID', label: 'Free Legal Aid (PAO)' },
+    { id: 'CYBERCRIME', label: 'Cybercrime / Blackmail' }
+  ];
+
   return (
     <div style={{ maxWidth: '820px', margin: '20px auto', padding: '20px' }}>
+      {/* Back Navigation Button */}
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="btn btn-secondary"
+          style={{ marginBottom: 16, padding: '6px 14px', fontSize: '13px' }}
+        >
+          <ArrowLeft size={15} />
+          <span>Back to Dashboard</span>
+        </button>
+      )}
+
       <div style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: 4 }}>
-          Verified Philippine Emergency Hotlines & Agencies
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
+          Emergency Numbers & Barangay Help
         </h2>
-        <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-          Direct official contacts for the Philippine National Police, DSWD, Public Attorney's Office, and NBI.
+        <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: 0 }}>
+          Official contacts for the Philippine National Police, DSWD, Public Attorney's Office, and NBI.
         </p>
       </div>
 
       {/* Category Pills */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-        {['ALL', 'EMERGENCY', 'POLICE', 'SOCIAL_WELFARE', 'LEGAL_AID', 'CYBERCRIME'].map((cat) => (
+        {categories.map((cat) => (
           <button
-            key={cat}
-            className={`btn ${filterCategory === cat ? 'btn-primary' : 'btn-secondary'}`}
+            key={cat.id}
+            className={`btn ${filterCategory === cat.id ? 'btn-primary' : 'btn-secondary'}`}
             style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '36px' }}
-            onClick={() => setFilterCategory(cat)}
+            onClick={() => setFilterCategory(cat.id)}
           >
-            {cat.replace('_', ' ')}
+            {cat.label}
           </button>
         ))}
       </div>
@@ -40,7 +61,7 @@ export default function HotlineList() {
           <div key={hotline.id} className="clean-card" style={{ padding: '18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
               <span style={{ fontSize: '15px', fontWeight: 600 }}>{hotline.name}</span>
-              <span className="brand-badge">{hotline.badge}</span>
+              <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>{hotline.badge}</span>
             </div>
 
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: 14, lineHeight: 1.4 }}>
@@ -75,10 +96,10 @@ export default function HotlineList() {
       <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '24px', boxShadow: 'var(--shadow-sm)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
           <Shield size={22} color="var(--google-blue)" />
-          <h3 style={{ fontSize: '18px', fontWeight: 700 }}>How to Get an Immediate Barangay Protection Order (BPO)</h3>
+          <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>How to Get an Immediate 24-Hour Protection Order</h3>
         </div>
         <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: 16 }}>
-          Under Section 14 of RA 9262, the Punong Barangay or Barangay Kagawad is legally required to issue a protective order within <strong>24 hours</strong> of application. Application is 100% free of charge.
+          Under Philippine law (RA 9262), your local Barangay Captain or official is required to issue a protection order within <strong>24 hours</strong> of your request. It is 100% free.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
@@ -88,7 +109,7 @@ export default function HotlineList() {
                 {s.step}
               </div>
               <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: 4 }}>{s.title}</div>
-              <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{s.description}</p>
+              <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>{s.description}</p>
             </div>
           ))}
         </div>

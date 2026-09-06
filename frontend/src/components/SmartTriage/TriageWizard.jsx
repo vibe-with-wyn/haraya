@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { Compass, Bot, Shield, AlertCircle, ArrowRight, CheckCircle2, MessageSquare, Send } from 'lucide-react';
+import { Compass, Bot, Shield, ArrowRight, MessageSquare, Send, ArrowLeft } from 'lucide-react';
 import { PiiSanitizer } from '../../domain/pii/client-sanitizer';
 
-export default function TriageWizard({ language }) {
+export default function TriageWizard({ language, onBack }) {
   const [activeTab, setActiveTab] = useState('triage');
   const [selectedIssue, setSelectedIssue] = useState(null);
 
-  // AI Chat state
+  // Chat state
   const [chatInput, setChatInput] = useState('');
   const [messages, setMessages] = useState([
     {
       sender: 'ai',
-      text: 'Hello. I am your private first-aid legal companion. You can explain your situation in Tagalog, English, or Bisaya. All personal information is automatically anonymized on your device before processing. How can I help you safely today?'
+      text: 'Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?'
     }
   ]);
   const [isAiLoading, setIsAiLoading] = useState(false);
@@ -19,36 +19,36 @@ export default function TriageWizard({ language }) {
   const triageOptions = [
     {
       id: 'sextortion',
-      title: 'Sextortion / Threat to Post Private Photos',
-      law: 'RA 9995 (Anti-Voyeurism) & RA 10175 (Cybercrime)',
+      title: 'Threats to Post Private Photos or Blackmail',
+      law: 'Anti-Voyeurism (RA 9995) & Cybercrime Law',
       steps: [
-        'DO NOT send money or additional photos. Giving in usually increases demands.',
-        'DO NOT delete the conversation. Take full-screen screenshots showing the sender’s account handle, date, and time.',
-        'Create a hash on StopNCII.org or TakeItDown to prevent the media from spreading across Meta/TikTok/OnlyFans.',
-        'Block the account ONLY after capturing all evidence.',
-        'Report immediately to the PNP Anti-Cybercrime Group (PNP-ACG) or NBI Cybercrime Division.'
+        'DO NOT send money or more photos. Paying usually makes demands worse.',
+        'DO NOT delete the conversation. Take full-screen screenshots showing the sender’s account name, date, and time.',
+        'Block the account ONLY after you have saved all screenshot proof in your locker.',
+        'Visit StopNCII.org or TakeItDown to stop photos from spreading on social media.',
+        'Report to the PNP Anti-Cybercrime Group (177) or NBI Cybercrime Division.'
       ]
     },
     {
       id: 'online-harassment',
-      title: 'Online Sexual Harassment / Cyber Stalking',
-      law: 'RA 11313 (Safe Spaces Act / Bawal Bastos)',
+      title: 'Online Harassment, Stalking, or Unwanted Messages',
+      law: 'Safe Spaces Act (Bawal Bastos Law)',
       steps: [
-        'Document unedited URLs, post links, and exact profile handles.',
-        'File an Online Gender-Based Sexual Harassment (OGBSH) incident report with the platform.',
-        'If the perpetrator is a schoolmate or coworker, notify your institution’s Committee on Decorum and Investigation (CODI).',
-        'You have the legal right to file a criminal complaint punishable by up to 6 years imprisonment.'
+        'Save screenshots of the profiles, links, and messages.',
+        'Report the account directly to Facebook, Instagram, or TikTok.',
+        'If the person is from school or work, inform your school or company committee.',
+        'Under Philippine law, online sexual harassment carries penalties including imprisonment.'
       ]
     },
     {
       id: 'domestic-vawc',
-      title: 'Physical Harm / Threats from Partner or Ex',
-      law: 'RA 9262 (Anti-VAWC Act)',
+      title: 'Physical Harm or Threats from a Partner or Ex',
+      law: 'Anti-VAWC Law (RA 9262)',
       steps: [
-        'Prioritize physical safety: Go to a safe house, trusted relative, or barangay hall.',
-        'Request an emergency Barangay Protection Order (BPO) within 24 hours at the nearest Barangay VAW Desk.',
-        'Obtain a Medico-Legal certificate at a government hospital if physical harm occurred.',
-        'Apply for a Temporary Protection Order (TPO) with the Family Court (free through PAO).'
+        'Your physical safety is the priority: Go to a safe friend, family, or barangay hall.',
+        'Ask for a free 24-hour Barangay Protection Order (BPO) at the nearest Barangay VAW Desk.',
+        'If you were hurt physically, get a free medical checkup at a government hospital.',
+        'You can get free legal help through the Public Attorney’s Office (PAO).'
       ]
     }
   ];
@@ -56,16 +56,13 @@ export default function TriageWizard({ language }) {
   const handleSendMessage = async () => {
     if (!chatInput.trim()) return;
 
-    // 1. Sanitize user input on client side (RA 10173 compliance)
     const sanitizedPrompt = PiiSanitizer.sanitize(chatInput);
-
     const userMsg = { sender: 'user', text: chatInput };
     setMessages((prev) => [...prev, userMsg]);
     setChatInput('');
     setIsAiLoading(true);
 
     try {
-      // 2. Attempt to query local backend AI / Ollama
       const response = await fetch('http://localhost:3001/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -79,23 +76,22 @@ export default function TriageWizard({ language }) {
         throw new Error('Local AI offline');
       }
     } catch (e) {
-      // 3. Deterministic Trauma-Informed Fallback Engine
       setTimeout(() => {
-        let fallbackReply = `Under Philippine law, your safety is protected. Here is immediate guidance:
-1. Preserve all evidence (screenshots, dates, handles) in your Encrypted Locker.
-2. Under RA 9262 and the Safe Spaces Act (RA 11313), threats and harassment are punishable criminal offenses.
-3. If in immediate danger, call PNP-WCPC at 177 or 911. You may also secure a 24-hour Barangay Protection Order (BPO) at your local Barangay hall free of charge.`;
+        let fallbackReply = `Under Philippine law, your safety is protected:
+1. Save all evidence (screenshots, dates, handles) in your Private Locker.
+2. Under RA 9262 and the Safe Spaces Act (RA 11313), threats and harassment are punishable by law.
+3. If in immediate danger, call PNP-WCPC at 177 or 911. You can also get a free 24-hour protection order at your local barangay hall.`;
 
         if (sanitizedPrompt.toLowerCase().includes('photo') || sanitizedPrompt.toLowerCase().includes('blackmail') || sanitizedPrompt.toLowerCase().includes('picture')) {
-          fallbackReply = `SEXTORTION PROTOCOL (RA 9995 & RA 10175):
-• Do not pay or send more photos. Extortionists rarely delete media upon payment.
-• Preserve timestamps and GCash/Maya handles.
-• Visit StopNCII.org to generate a cryptographic hash to block sharing on social platforms.
-• File a formal complaint with the PNP Anti-Cybercrime Group (177) or NBI Cybercrime.`;
+          fallbackReply = `WHAT TO DO FOR PHOTO BLACKMAIL (RA 9995 & RA 10175):
+• Do not pay and do not send more photos.
+• Save screenshots of all messages and GCash/Maya numbers.
+• Visit StopNCII.org to prevent private photos from being uploaded online.
+• Report to the PNP Anti-Cybercrime Group (177) or NBI Cybercrime.`;
         }
 
         setMessages((prev) => [...prev, { sender: 'ai', text: fallbackReply }]);
-      }, 600);
+      }, 500);
     } finally {
       setIsAiLoading(false);
     }
@@ -103,6 +99,18 @@ export default function TriageWizard({ language }) {
 
   return (
     <div style={{ maxWidth: '780px', margin: '20px auto', padding: '20px' }}>
+      {/* Back Navigation Button */}
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="btn btn-secondary"
+          style={{ marginBottom: 16, padding: '6px 14px', fontSize: '13px' }}
+        >
+          <ArrowLeft size={15} />
+          <span>Back to Dashboard</span>
+        </button>
+      )}
+
       {/* Navigation tabs */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
         <button
@@ -110,24 +118,24 @@ export default function TriageWizard({ language }) {
           onClick={() => setActiveTab('triage')}
         >
           <Compass size={16} />
-          <span>Guided Legal Triage</span>
+          <span>Step-by-Step Guide</span>
         </button>
         <button
           className={`btn ${activeTab === 'chat' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('chat')}
         >
           <Bot size={16} />
-          <span>Ollama AI Legal Companion</span>
+          <span>Ask Questions</span>
         </button>
       </div>
 
       {activeTab === 'triage' && (
         <div>
           <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: 6 }}>
-            What best describes your current situation?
+            What best describes your situation?
           </h2>
           <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: 16 }}>
-            Select an incident type for instant step-by-step guidance based on Philippine statutory procedures.
+            Choose an option to see what you can do under Philippine law.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
@@ -138,12 +146,13 @@ export default function TriageWizard({ language }) {
                 onClick={() => setSelectedIssue(opt)}
                 style={{
                   borderColor: selectedIssue?.id === opt.id ? 'var(--google-blue)' : 'var(--border-divider)',
-                  background: selectedIssue?.id === opt.id ? 'var(--google-blue-surface)' : 'var(--bg-primary)'
+                  background: selectedIssue?.id === opt.id ? 'var(--google-blue-surface)' : 'var(--bg-primary)',
+                  cursor: 'pointer'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '16px', fontWeight: 600 }}>{opt.title}</span>
-                  <span className="brand-badge">{opt.law}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <span style={{ fontSize: '15.5px', fontWeight: 600 }}>{opt.title}</span>
+                  <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>{opt.law}</span>
                 </div>
               </div>
             ))}
@@ -153,7 +162,7 @@ export default function TriageWizard({ language }) {
             <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-sm)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
                 <Shield size={20} color="var(--google-blue)" />
-                <h3 style={{ fontSize: '17px', fontWeight: 700 }}>Immediate Action Steps: {selectedIssue.title}</h3>
+                <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0 }}>What To Do: {selectedIssue.title}</h3>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -195,7 +204,7 @@ export default function TriageWizard({ language }) {
             ))}
             {isAiLoading && (
               <div style={{ alignSelf: 'flex-start', background: 'var(--bg-surface-variant)', padding: '10px 16px', borderRadius: '16px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                Ollama Llama 3.2 is analyzing Philippine legal remedies...
+                Checking Philippine legal rights and options...
               </div>
             )}
           </div>
@@ -206,12 +215,12 @@ export default function TriageWizard({ language }) {
               type="text"
               className="google-search-input"
               style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-pill)', padding: '10px 18px', background: 'var(--bg-surface)' }}
-              placeholder="Type in English, Tagalog, or Bisaya..."
+              placeholder="Ask a question in English, Tagalog, or Bisaya..."
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
             />
-            <button className="btn btn-primary" onClick={handleSendMessage} style={{ borderRadius: '50%', width: 44, height: 44, padding: 0 }}>
+            <button className="btn btn-primary" onClick={handleSendMessage} style={{ borderRadius: '50%', width: 44, height: 44, padding: 0 }} aria-label="Send message">
               <Send size={18} />
             </button>
           </div>

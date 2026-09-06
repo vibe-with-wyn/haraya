@@ -174,19 +174,19 @@ export default function App() {
             )}
 
             {dashboardTab === 'evidence' && (
-              <LockerView />
+              <LockerView onBack={() => setDashboardTab('home')} />
             )}
 
             {dashboardTab === 'triage' && (
-              <TriageWizard language={language} />
+              <TriageWizard language={language} onBack={() => setDashboardTab('home')} />
             )}
 
             {dashboardTab === 'directory' && (
-              <HotlineList />
+              <HotlineList onBack={() => setDashboardTab('home')} />
             )}
 
             {dashboardTab === 'safetyPlan' && (
-              <GoBagChecklist />
+              <GoBagChecklist onBack={() => setDashboardTab('home')} />
             )}
           </main>
 

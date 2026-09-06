@@ -10,15 +10,15 @@ export default function UserDashboard({ onNavigate }) {
           <ShieldCheck size={20} color="var(--google-blue)" />
           <div>
             <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--google-blue)' }}>
-              Encrypted Local Session Active
+              Private Session Active
             </div>
             <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-              Zero-knowledge AES-256-GCM • Auto-locks in 60s
+              Saved only inside your phone • Locks when you leave
             </div>
           </div>
         </div>
         <span className="brand-badge" style={{ background: 'transparent', border: '1px solid rgba(26, 115, 232, 0.3)', color: 'var(--google-blue)' }}>
-          Offline Ready
+          Works Offline
         </span>
       </div>
 
@@ -45,7 +45,7 @@ export default function UserDashboard({ onNavigate }) {
           <div>
             <div style={{ fontSize: '18px', fontWeight: 700 }}>One-Tap Emergency SOS</div>
             <div style={{ fontSize: '13px', opacity: 0.9 }}>
-              Broadcast your real-time GPS location via SMS or Viber
+              Send your live map location quietly via text message
             </div>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function UserDashboard({ onNavigate }) {
 
       {/* Quick Dashboard Grid */}
       <h2 style={{ fontSize: '17px', fontWeight: 600, marginBottom: 12, color: 'var(--text-primary)' }}>
-        Your Crisis & Legal Toolkit
+        Your Safety Tools
       </h2>
 
       <div className="card-grid" style={{ marginTop: 0 }}>
@@ -64,14 +64,14 @@ export default function UserDashboard({ onNavigate }) {
             <div className="card-icon-wrapper" style={{ backgroundColor: 'var(--google-blue-surface)', color: 'var(--google-blue)', marginBottom: 0 }}>
               <Lock size={22} />
             </div>
-            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>Encrypted</span>
+            <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>Saved Files</span>
           </div>
-          <div className="card-title">Evidence Vault</div>
+          <div className="card-title">Private Evidence Locker</div>
           <p className="card-desc">
-            Securely save screenshots, chat logs, audio notes, and photos with SHA-256 forensic timestamps.
+            Keep screenshots, photos, and voice notes safe on your phone with recorded dates and times.
           </p>
           <div style={{ fontSize: '12.5px', color: 'var(--google-blue)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginTop: 'auto' }}>
-            <span>Open Vault &rarr;</span>
+            <span>Open Locker &rarr;</span>
           </div>
         </div>
 
@@ -82,15 +82,15 @@ export default function UserDashboard({ onNavigate }) {
               <Compass size={22} />
             </div>
             <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #ceead6', color: 'var(--google-green)' }}>
-              Llama 3.2
+              Legal Help
             </span>
           </div>
-          <div className="card-title">Smart Triage & AI Assistant</div>
+          <div className="card-title">Safety Guide & Legal Rights</div>
           <p className="card-desc">
-            Classify violations under RA 9262, Safe Spaces Act, or Voyeurism and draft formal incident statements.
+            Step-by-step advice under Philippine law if someone is threatening to leak photos or hurting you.
           </p>
           <div style={{ fontSize: '12.5px', color: 'var(--google-green)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginTop: 'auto' }}>
-            <span>Start Triage &rarr;</span>
+            <span>Start Guide &rarr;</span>
           </div>
         </div>
 
@@ -101,15 +101,15 @@ export default function UserDashboard({ onNavigate }) {
               <PhoneCall size={22} />
             </div>
             <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #feefc3', color: '#b06000' }}>
-              Direct Dial
+              Direct Call
             </span>
           </div>
-          <div className="card-title">Hotlines & 24-Hr BPO Guide</div>
+          <div className="card-title">Emergency Hotlines & Barangay Orders</div>
           <p className="card-desc">
-            Official emergency numbers for PNP-WCPC (177), DSWD (1343), PAO legal aid, and Barangay VAW desks.
+            Verified phone numbers for 911, Women’s Police Desks, DSWD, and how to get a free 24-hour protection order.
           </p>
           <div style={{ fontSize: '12.5px', color: '#b06000', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginTop: 'auto' }}>
-            <span>View Directory &rarr;</span>
+            <span>View Hotlines &rarr;</span>
           </div>
         </div>
 
@@ -121,12 +121,12 @@ export default function UserDashboard({ onNavigate }) {
             </div>
             <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>Checklist</span>
           </div>
-          <div className="card-title">Emergency Safety Plan</div>
+          <div className="card-title">Escape & Go-Bag Checklist</div>
           <p className="card-desc">
-            Checklist for vital documents (PhilSys IDs, birth certificates), emergency cash, keys, and safe shelter.
+            A quiet checklist of important documents (IDs, birth certificates), emergency money, and keys.
           </p>
           <div style={{ fontSize: '12.5px', color: 'var(--google-blue)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginTop: 'auto' }}>
-            <span>View Safety Plan &rarr;</span>
+            <span>View Checklist &rarr;</span>
           </div>
         </div>
       </div>
