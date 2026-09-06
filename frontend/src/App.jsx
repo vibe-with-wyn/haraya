@@ -30,6 +30,28 @@ export default function App() {
   const [showSetupModal, setShowSetupModal] = useState(false);
   const [showSecuritySettings, setShowSecuritySettings] = useState(false);
 
+  // Theme state with localStorage persistence (default: light)
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('haraya_theme') || 'light';
+    } catch (e) {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('haraya_theme', theme);
+    } catch (e) {
+      console.error(e);
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   // 2. Authoritative Mode Updater: Keeps the URL completely clean (/)
   const updateAppMode = (mode) => {
     setAppMode(mode);
@@ -90,7 +112,7 @@ export default function App() {
   }, [appMode]);
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${appMode === 'dashboard' ? 'has-bottom-nav' : ''}`}>
       {/* 1. CAMOUFLAGE DECOY MODE (CALCULATOR) */}
       {appMode === 'camouflage' && (
         <CalculatorCover
@@ -120,6 +142,8 @@ export default function App() {
             onEnterStealth={() => updateAppMode('camouflage')}
             activeTab="landing"
             setActiveTab={() => {}}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
           <main style={{ flex: 1 }}>
             <LandingPage
@@ -157,14 +181,12 @@ export default function App() {
             language={language}
             setLanguage={setLanguage}
             onLockSession={() => updateAppMode('camouflage')}
-            onExitToPublic={() => {
-              // Exiting to public counts as a full logout
-              updateAppMode('landing');
-            }}
             onOpenSecuritySettings={() => setShowSecuritySettings(true)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
 
-          <main style={{ flex: 1 }}>
+          <main className="dashboard-main-content">
             {dashboardTab === 'home' && (
               <UserDashboard onNavigate={(tab) => setDashboardTab(tab)} />
             )}

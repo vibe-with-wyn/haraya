@@ -149,7 +149,7 @@ or the local Barangay VAW Desk for protection orders.
           <input
             type="text"
             className="google-search-input"
-            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px' }}
+            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
             placeholder="Title (e.g. Threat Messages on Facebook)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -158,7 +158,7 @@ or the local Barangay VAW Desk for protection orders.
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-primary)', color: 'var(--text-primary)', outline: 'none' }}
+            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)', outline: 'none' }}
           >
             <option value="IMAGE">Screenshot or Photo</option>
             <option value="AUDIO">Voice Recording or Call</option>
@@ -169,7 +169,7 @@ or the local Barangay VAW Desk for protection orders.
 
         <textarea
           className="google-search-input"
-          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', width: '100%', minHeight: '60px', marginBottom: 14 }}
+          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', width: '100%', minHeight: '60px', marginBottom: 14, background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
           placeholder="Notes (name of person, account username, GCash number, or date of threat)..."
           value={notes}
           onChange={(e) => setNotes(e.target.value)}

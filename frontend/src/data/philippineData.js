@@ -125,21 +125,21 @@ export const BPO_STEPS = [
   {
     step: 1,
     title: "Go to the Barangay Hall",
-    description: "Visit the Barangay VAW Desk of the barangay where you currently reside, or where the violence occurred."
+    description: "Visit the Barangay VAW Desk of the barangay where you currently live, or where the incident happened."
   },
   {
     step: 2,
-    title: "Request a Barangay Protection Order (BPO)",
-    description: "State that you are applying for an emergency BPO under Section 14 of RA 9262. Application is completely free of charge."
+    title: "Request a Protection Order (BPO)",
+    description: "State that you are asking for an emergency protection order under RA 9262. It is completely free of charge."
   },
   {
     step: 3,
     title: "Immediate 24-Hour Issuance",
-    description: "The Punong Barangay (or authorized Kagawad) is legally mandated to issue the BPO on the exact day of application (within 24 hours) after ex parte review."
+    description: "The Barangay Captain or official on duty is required by law to issue the protection order within 24 hours."
   },
   {
     step: 4,
     title: "Protection Terms",
-    description: "The BPO legally orders the perpetrator to cease all physical harm, threats, harassment, and stay away from your residence for 15 days while you prepare court TPO/PPO."
+    description: "The order legally commands the person hurting or threatening you to stop all harm, threats, and stay away from your home for 15 days."
   }
 ];

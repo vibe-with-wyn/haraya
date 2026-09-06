@@ -3,10 +3,10 @@ import { LayoutDashboard, ShieldAlert, Lock, Compass, PhoneCall, CheckSquare } f
 
 export default function BottomNav({ activeTab, setActiveTab }) {
   const navItems = [
-    { id: 'home', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'home', label: 'Home', icon: LayoutDashboard },
     { id: 'sos', label: 'SOS', icon: ShieldAlert, alert: true },
     { id: 'evidence', label: 'Locker', icon: Lock },
-    { id: 'triage', label: 'Triage', icon: Compass },
+    { id: 'triage', label: 'Guide', icon: Compass },
     { id: 'directory', label: 'Hotlines', icon: PhoneCall },
     { id: 'safetyPlan', label: 'Plan', icon: CheckSquare }
   ];

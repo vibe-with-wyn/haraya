@@ -1,9 +1,9 @@
 import React from 'react';
-import { EyeOff } from 'lucide-react';
+import { EyeOff, Sun, Moon } from 'lucide-react';
 import HirayaIcon from '../common/HirayaIcon';
 import LanguageDropdown from '../common/LanguageDropdown';
 
-export default function Header({ language, setLanguage, onEnterStealth, activeTab, setActiveTab }) {
+export default function Header({ language, setLanguage, onEnterStealth, activeTab, setActiveTab, theme, onToggleTheme }) {
   return (
     <header className="google-header">
       <div className="brand-wrapper" onClick={() => setActiveTab('landing')}>
@@ -19,6 +19,18 @@ export default function Header({ language, setLanguage, onEnterStealth, activeTa
           currentLanguage={language}
           onLanguageChange={setLanguage}
         />
+
+        {/* Theme Preference Toggle */}
+        <button
+          className="btn btn-secondary"
+          onClick={onToggleTheme}
+          style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          {theme === 'dark' ? <Sun size={15} color="#fdd663" /> : <Moon size={15} color="#5f6368" />}
+          <span className="header-btn-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+        </button>
 
         {/* Hide App in Calculator Trigger */}
         <button

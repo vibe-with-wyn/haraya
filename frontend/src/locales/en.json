@@ -1,6 +1,6 @@
 {
   "appName": "Haraya",
-  "tagline": "Philippine VAWC & Online Abuse Legal & Emergency Support",
+  "tagline": "Private Legal & Emergency Help for Women and Online Safety",
   "quickExit": "Quick Exit",
   "quickExitDesc": "Tap to immediately leave this site and open Google.",
   "searchPlaceholder": "Search legal rights, laws (RA 9262, Safe Spaces), or emergency help...",
@@ -9,17 +9,17 @@
   "emergencyBanner": "If you are in immediate physical danger, call 911 or PNP-WCPC (177) immediately.",
   "installGuide": "Add to Home Screen for quick offline access",
   "sections": {
-    "sos": "Discreet Emergency SOS",
-    "evidence": "Encrypted Evidence Locker",
-    "triage": "Smart Legal Triage",
-    "directory": "Philippine Hotlines & Desks",
-    "safetyPlan": "Safety Plan & Checklist"
+    "sos": "Emergency SOS",
+    "evidence": "Private Evidence Locker",
+    "triage": "Safety Guide & Legal Advice",
+    "directory": "Hotlines & Barangay Help",
+    "safetyPlan": "Escape & Go-Bag Checklist"
   },
   "laws": {
     "title": "Your Rights Under Philippine Law",
     "ra9262": "Anti-VAWC Act (Physical, Emotional, Financial abuse)",
     "ra11313": "Safe Spaces Act / Bawal Bastos (Online & Public harassment)",
-    "ra9995": "Anti-Photo & Video Voyeurism (Sextortion & Leaks)",
+    "ra9995": "Anti-Photo & Video Voyeurism (Photo Leaks & Blackmail)",
     "ra10175": "Cybercrime Prevention (Blackmail & Threats)"
   }
 }

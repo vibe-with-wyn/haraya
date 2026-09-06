@@ -69,14 +69,15 @@ export default function SetupModal({ onClose, onComplete }) {
       zIndex: 1000
     }}>
       <div style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--bg-surface)',
         borderRadius: '24px',
         width: '100%',
         maxWidth: '500px',
         maxHeight: '92vh',
         overflowY: 'auto',
         padding: 'clamp(20px, 4vw, 30px)',
-        boxShadow: '0 20px 50px rgba(0,0,0,0.25)',
+        boxShadow: 'var(--shadow-floating)',
+        border: '1px solid var(--border-subtle)',
         position: 'relative'
       }}>
         {/* Close Button */}
@@ -87,8 +88,8 @@ export default function SetupModal({ onClose, onComplete }) {
             position: 'absolute',
             top: '18px',
             right: '18px',
-            background: '#f3f4f6',
-            border: 'none',
+            background: 'var(--bg-surface-variant)',
+            border: '1px solid var(--border-subtle)',
             borderRadius: '50%',
             width: '32px',
             height: '32px',
@@ -96,7 +97,7 @@ export default function SetupModal({ onClose, onComplete }) {
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: '#6b7280'
+            color: 'var(--text-secondary)'
           }}
           aria-label="Close"
         >
@@ -105,10 +106,10 @@ export default function SetupModal({ onClose, onComplete }) {
 
         {/* Top Header */}
         <div style={{ marginBottom: '20px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#111827', margin: 0, letterSpacing: '-0.01em' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.01em' }}>
             {isCustomizing ? 'Choose Your Own Codes' : 'Secret Calculator Codes'}
           </h2>
-          <p style={{ fontSize: '13.5px', color: '#6b7280', margin: '4px 0 0 0', lineHeight: 1.4 }}>
+          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: '4px 0 0 0', lineHeight: 1.4 }}>
             Type these numbers followed by <strong>=</strong> on the calculator.
           </p>
         </div>
@@ -117,61 +118,61 @@ export default function SetupModal({ onClose, onComplete }) {
         {!isCustomizing ? (
           <div>
             <div style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
+              background: 'var(--bg-surface-variant)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '16px',
               padding: '16px',
               marginBottom: '20px'
             }}>
-              <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '12px' }}>
                 READY-TO-USE CODES:
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {/* Master PIN */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ffffff', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-primary)', padding: '12px 14px', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: '#e0f2fe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Lock size={15} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#0f172a' }}>Safety App & Help</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748b' }}>Opens emergency tools & saved proof</div>
+                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>Safety App & Help</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>Opens emergency tools & saved proof</div>
                     </div>
                   </div>
-                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#0284c7', background: '#f0f9ff', padding: '4px 10px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--google-blue)', background: 'var(--google-blue-surface)', padding: '4px 10px', borderRadius: '8px', border: '1px solid rgba(26, 115, 232, 0.3)' }}>
                     9262=
                   </span>
                 </div>
 
                 {/* Public Return PIN */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ffffff', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-primary)', padding: '12px 14px', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: '#f1f5f9', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: 'var(--bg-surface-variant)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <ArrowLeft size={15} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#0f172a' }}>Public Help Page</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748b' }}>Returns to public numbers & rights</div>
+                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>Public Help Page</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>Returns to public numbers & rights</div>
                     </div>
                   </div>
-                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#475569', background: '#f8fafc', padding: '4px 10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-secondary)', background: 'var(--bg-surface-variant)', padding: '4px 10px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
                     1470=
                   </span>
                 </div>
 
                 {/* Duress Decoy PIN */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ffffff', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-primary)', padding: '12px 14px', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: '#fef3c7', color: '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 30, height: 30, borderRadius: '8px', background: 'var(--google-yellow-surface)', color: 'var(--google-yellow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <FileText size={15} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: '#0f172a' }}>Fake Notes</div>
-                      <div style={{ fontSize: '11.5px', color: '#64748b' }}>Shows grocery and recipe notes</div>
+                      <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>Fake Notes</div>
+                      <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>Shows grocery and recipe notes</div>
                     </div>
                   </div>
-                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#d97706', background: '#fffbeb', padding: '4px 10px', borderRadius: '8px', border: '1px solid #fde68a' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--google-yellow)', background: 'var(--google-yellow-surface)', padding: '4px 10px', borderRadius: '8px', border: '1px solid rgba(251, 188, 4, 0.4)' }}>
                     2580=
                   </span>
                 </div>
@@ -183,17 +184,13 @@ export default function SetupModal({ onClose, onComplete }) {
               <button
                 type="button"
                 onClick={handleQuickStart}
+                className="btn btn-primary"
                 style={{
-                  backgroundColor: '#1d4ed8',
-                  color: '#ffffff',
-                  border: 'none',
+                  width: '100%',
                   borderRadius: '14px',
                   padding: '13px 20px',
                   fontSize: '14.5px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  textAlign: 'center',
-                  boxShadow: '0 2px 8px rgba(29, 78, 216, 0.25)'
+                  fontWeight: 600
                 }}
               >
                 Quick Start with Default Codes (9262=)
@@ -202,16 +199,13 @@ export default function SetupModal({ onClose, onComplete }) {
               <button
                 type="button"
                 onClick={() => setIsCustomizing(true)}
+                className="btn btn-secondary"
                 style={{
-                  backgroundColor: '#ffffff',
-                  color: '#374151',
-                  border: '1px solid #d1d5db',
+                  width: '100%',
                   borderRadius: '14px',
                   padding: '11px 20px',
                   fontSize: '13.5px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  textAlign: 'center'
+                  fontWeight: 500
                 }}
               >
                 Customize My Own Codes
@@ -223,11 +217,11 @@ export default function SetupModal({ onClose, onComplete }) {
           <form onSubmit={handleSaveCustom}>
             {error && (
               <div style={{
-                background: '#fef2f2',
-                border: '1px solid #fee2e2',
+                background: 'var(--google-red-surface)',
+                border: '1px solid var(--google-red)',
                 borderRadius: '12px',
                 padding: '10px 14px',
-                color: '#b91c1c',
+                color: 'var(--google-red)',
                 fontSize: '13px',
                 display: 'flex',
                 alignItems: 'center',
@@ -242,10 +236,10 @@ export default function SetupModal({ onClose, onComplete }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
               {/* Master PIN */}
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#0284c7', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--google-blue)', marginBottom: '4px' }}>
                   1. Code for Safety App
                 </label>
-                <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 6px 0' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>
                   Type this number followed by <strong>=</strong> on the calculator to open your safety tools.
                 </p>
                 <input
@@ -260,7 +254,9 @@ export default function SetupModal({ onClose, onComplete }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1.5px solid #0284c7',
+                    border: '1.5px solid var(--google-blue)',
+                    background: 'var(--bg-primary)',
+                    color: 'var(--text-primary)',
                     fontSize: '16px',
                     fontWeight: 600,
                     outline: 'none',
@@ -272,10 +268,10 @@ export default function SetupModal({ onClose, onComplete }) {
 
               {/* Public Return PIN */}
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '4px' }}>
                   2. Code to Go Back to Public Page
                 </label>
-                <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 6px 0' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>
                   Type this number followed by <strong>=</strong> to return to the public website.
                 </p>
                 <input
@@ -290,7 +286,9 @@ export default function SetupModal({ onClose, onComplete }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #d1d5db',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'var(--bg-primary)',
+                    color: 'var(--text-primary)',
                     fontSize: '16px',
                     fontWeight: 600,
                     outline: 'none',
@@ -302,10 +300,10 @@ export default function SetupModal({ onClose, onComplete }) {
 
               {/* Duress Decoy PIN */}
               <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#d97706', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--google-yellow)', marginBottom: '4px' }}>
                   3. Code to Show Fake Notes
                 </label>
-                <p style={{ fontSize: '12px', color: '#64748b', margin: '0 0 6px 0' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>
                   Type this number if someone forces you to unlock your phone. It shows innocent grocery notes.
                 </p>
                 <input
@@ -320,7 +318,9 @@ export default function SetupModal({ onClose, onComplete }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid #d1d5db',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'var(--bg-primary)',
+                    color: 'var(--text-primary)',
                     fontSize: '16px',
                     fontWeight: 600,
                     outline: 'none',
@@ -339,7 +339,7 @@ export default function SetupModal({ onClose, onComplete }) {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#6b7280',
+                  color: 'var(--text-secondary)',
                   fontSize: '13.5px',
                   fontWeight: 500,
                   cursor: 'pointer'
@@ -350,15 +350,12 @@ export default function SetupModal({ onClose, onComplete }) {
 
               <button
                 type="submit"
+                className="btn btn-primary"
                 style={{
-                  backgroundColor: '#1d4ed8',
-                  color: '#ffffff',
-                  border: 'none',
                   borderRadius: '12px',
                   padding: '11px 22px',
                   fontSize: '14px',
-                  fontWeight: 600,
-                  cursor: 'pointer'
+                  fontWeight: 600
                 }}
               >
                 Save My Codes

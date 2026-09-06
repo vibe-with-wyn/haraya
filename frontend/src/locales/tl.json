@@ -9,17 +9,17 @@
   "emergencyBanner": "Kung ikaw ay nasa agarang panganib, tumawag agad sa 911 o PNP-WCPC (177).",
   "installGuide": "I-install sa Home Screen para magamit kahit walang internet",
   "sections": {
-    "sos": "Lihim na Emergency SOS",
-    "evidence": "Naka-encrypt na Taguan ng Ebidensya",
-    "triage": "Matalinong Gabay sa Sitwasyon",
-    "directory": "Mga Hotline at Barangay VAW Desk",
-    "safetyPlan": "Plano sa Kaligtasan at Gamit"
+    "sos": "Emergency SOS",
+    "evidence": "Lihim na Taguan ng Ebidensya",
+    "triage": "Gabay sa Sitwasyon at Batas",
+    "directory": "Mga Hotline at Barangay Desk",
+    "safetyPlan": "Listahan ng Gamit at Kaligtasan"
   },
   "laws": {
     "title": "Ang Iyong mga Karapatan sa Batas ng Pilipinas",
     "ra9262": "Anti-VAWC Law (Pananakit, Pananakot, Pang-aabusong Pinansyal)",
     "ra11313": "Safe Spaces Act / Bawal Bastos (Bastos sa Online at Publiko)",
-    "ra9995": "Anti-Photo and Video Voyeurism (Sextortion at Pagpapakalat ng Litrato)",
+    "ra9995": "Anti-Photo and Video Voyeurism (Pagpapakalat ng Litrato at Blackmail)",
     "ra10175": "Cybercrime Prevention Law (Pangingikil at Pagbabanta sa Internet)"
   }
 }

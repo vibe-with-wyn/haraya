@@ -9,11 +9,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       id: 'sos',
       title: 'One-Tap Secret SOS Button',
       badge: 'Emergency Help',
-      badgeBg: '#fce8e6',
-      badgeColor: '#d93025',
+      badgeBg: 'var(--google-red-surface)',
+      badgeColor: 'var(--google-red)',
       icon: ShieldAlert,
-      iconBg: '#fce8e6',
-      iconColor: '#ea4335',
+      iconBg: 'var(--google-red-surface)',
+      iconColor: 'var(--google-red)',
       headline: 'Send your live location quietly if you are in danger',
       description: 'If someone is threatening you, press one button. It secretly sends your exact map location and a distress message to people you trust or the police without alerting the person near you.',
       actionText: 'Try Emergency SOS'
@@ -22,11 +22,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       id: 'evidence',
       title: 'Private Evidence Locker',
       badge: 'Protected Proof',
-      badgeBg: '#e8f0fe',
-      badgeColor: '#1a73e8',
+      badgeBg: 'var(--google-blue-surface)',
+      badgeColor: 'var(--google-blue)',
       icon: Lock,
-      iconBg: '#e8f0fe',
-      iconColor: '#1a73e8',
+      iconBg: 'var(--google-blue-surface)',
+      iconColor: 'var(--google-blue)',
       headline: 'Keep screenshots, photos, and voice notes safe on your phone',
       description: 'Save proof of threats, blackmail, or abuse. Everything is locked securely inside your phone with your secret PIN so no one else can see or tamper with it.',
       actionText: 'Open Evidence Locker'
@@ -35,11 +35,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       id: 'triage',
       title: 'Smart Safety Guide & Chat',
       badge: 'Helpful Advice',
-      badgeBg: '#e6f4ea',
-      badgeColor: '#1e8e3e',
+      badgeBg: 'var(--google-green-surface)',
+      badgeColor: 'var(--google-green)',
       icon: Compass,
-      iconBg: '#e6f4ea',
-      iconColor: '#34a853',
+      iconBg: 'var(--google-green-surface)',
+      iconColor: 'var(--google-green)',
       headline: 'Simple step-by-step advice on what to do next',
       description: 'Choose what happened (like someone threatening to leak private photos or hurting you at home). Get clear instructions in Tagalog, Bisaya, Ilocano, or English on how to stop it safely.',
       actionText: 'Start Safety Guide'
@@ -48,11 +48,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       id: 'directory',
       title: 'Emergency Numbers & Protection Orders',
       badge: 'Free Official Help',
-      badgeBg: '#fef7e0',
-      badgeColor: '#b06000',
+      badgeBg: 'var(--google-yellow-surface)',
+      badgeColor: 'var(--google-yellow)',
       icon: PhoneCall,
-      iconBg: '#fef7e0',
-      iconColor: '#b06000',
+      iconBg: 'var(--google-yellow-surface)',
+      iconColor: 'var(--google-yellow)',
       headline: 'One-tap call to 911, Women’s Police Desks, and Barangay orders',
       description: 'Find verified emergency numbers and learn how to get an immediate 24-Hour Barangay Protection Order (BPO) from your local barangay hall for free.',
       actionText: 'View Hotlines & BPO Guide'
@@ -61,11 +61,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       id: 'safetyPlan',
       title: 'Personal Escape & Go-Bag Checklist',
       badge: 'Peace of Mind',
-      badgeBg: '#e8f0fe',
-      badgeColor: '#1a73e8',
+      badgeBg: 'var(--google-blue-surface)',
+      badgeColor: 'var(--google-blue)',
       icon: CheckSquare,
-      iconBg: '#e8f0fe',
-      iconColor: '#1a73e8',
+      iconBg: 'var(--google-blue-surface)',
+      iconColor: 'var(--google-blue)',
       headline: 'Be ready if you ever need to leave quickly',
       description: 'A quiet checklist of essential documents (birth certificates, PhilSys IDs), emergency cash, keys, and medicines to pack in advance if you ever need to leave safely.',
       actionText: 'View Escape Checklist'
@@ -88,11 +88,11 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       {/* Carousel Card */}
       <div
         style={{
-          background: '#ffffff',
-          border: '1px solid #dadce0',
+          background: 'var(--bg-surface)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: '24px',
           padding: 'clamp(20px, 5vw, 36px) clamp(16px, 4vw, 32px)',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+          boxShadow: 'var(--shadow-sm)',
           minHeight: '300px',
           display: 'flex',
           flexDirection: 'column',
@@ -107,16 +107,16 @@ export default function ToolsCarousel({ onOpenDashboard }) {
               style={{
                 fontSize: '12px',
                 fontWeight: 600,
-                padding: '2px 9px',
+                padding: '3px 10px',
                 borderRadius: '9999px',
-                backgroundColor: 'transparent',
-                border: `1px solid ${currentTool.badgeColor}40`,
+                backgroundColor: currentTool.badgeBg,
+                border: '1px solid transparent',
                 color: currentTool.badgeColor
               }}
             >
               {currentTool.badge}
             </span>
-            <span style={{ fontSize: '12.5px', color: '#80868b', fontWeight: 500 }}>
+            <span style={{ fontSize: '12.5px', color: 'var(--text-tertiary)', fontWeight: 500 }}>
               {currentIndex + 1} of {tools.length}
             </span>
           </div>
@@ -139,23 +139,23 @@ export default function ToolsCarousel({ onOpenDashboard }) {
               <IconComponent size={22} />
             </div>
             <div>
-              <h3 style={{ fontSize: 'clamp(18px, 4vw, 22px)', fontWeight: 600, color: '#202124' }}>
+              <h3 style={{ fontSize: 'clamp(18px, 4vw, 22px)', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {currentTool.title}
               </h3>
-              <p style={{ fontSize: 'clamp(13px, 3vw, 14.5px)', color: '#1a73e8', fontWeight: 500, marginTop: 2 }}>
+              <p style={{ fontSize: 'clamp(13px, 3vw, 14.5px)', color: 'var(--google-blue)', fontWeight: 500, marginTop: 2 }}>
                 {currentTool.headline}
               </p>
             </div>
           </div>
 
           {/* User-friendly plain description */}
-          <p style={{ fontSize: 'clamp(14px, 3.5vw, 15.5px)', color: '#5f6368', lineHeight: 1.55, marginTop: 10 }}>
+          <p style={{ fontSize: 'clamp(14px, 3.5vw, 15.5px)', color: 'var(--text-secondary)', lineHeight: 1.55, marginTop: 10 }}>
             {currentTool.description}
           </p>
         </div>
 
         {/* Card Footer Actions */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24, paddingTop: 14, borderTop: '1px solid #f1f3f4', flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24, paddingTop: 14, borderTop: '1px solid var(--border-divider)', flexWrap: 'wrap', gap: 10 }}>
           <button
             className="btn btn-primary"
             onClick={onOpenDashboard}
@@ -198,7 +198,7 @@ export default function ToolsCarousel({ onOpenDashboard }) {
               height: 8,
               borderRadius: 4,
               border: 'none',
-              backgroundColor: index === currentIndex ? '#1a73e8' : '#dadce0',
+              backgroundColor: index === currentIndex ? 'var(--google-blue)' : 'var(--border-subtle)',
               cursor: 'pointer',
               transition: 'all 0.25s ease'
             }}

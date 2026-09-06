@@ -39,6 +39,29 @@
   --min-touch-target: 48px;
 }
 
+/* Dark Mode Theme Tokens */
+[data-theme='dark'] {
+  --bg-primary: #131416;
+  --bg-surface: #1e1f23;
+  --bg-surface-variant: #282a30;
+  --text-primary: #f1f3f5;
+  --text-secondary: #9aa0a6;
+  --text-tertiary: #70757a;
+  --border-subtle: #3c4043;
+  --border-divider: #28292c;
+
+  --google-blue: #8ab4f8;
+  --google-blue-hover: #aecbfa;
+  --google-blue-surface: rgba(138, 180, 248, 0.14);
+  --google-red: #f28b82;
+  --google-red-hover: #ee675c;
+  --google-red-surface: rgba(242, 139, 130, 0.14);
+  --google-green: #81c995;
+  --google-green-surface: rgba(129, 201, 149, 0.14);
+  --google-yellow: #fdd663;
+  --google-yellow-surface: rgba(253, 214, 99, 0.14);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -51,11 +74,87 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme='dark'] .google-header {
+  background-color: var(--bg-primary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+[data-theme='dark'] .brand-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .btn-secondary {
+  background-color: var(--bg-surface-variant);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .btn-secondary:hover {
+  background-color: #35383f;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .clean-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .clean-card:hover {
+  border-color: #5f6368;
+}
+
+[data-theme='dark'] .card-title {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .card-desc {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .mobile-bottom-nav {
+  background: rgba(19, 20, 22, 0.96);
+  border-top-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .bottom-nav-item {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .bottom-nav-item.active {
+  color: var(--google-blue);
+  background-color: var(--google-blue-surface);
+}
+
+[data-theme='dark'] .google-search-input {
+  background: transparent !important;
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .custom-dropdown-trigger {
+  background-color: var(--bg-surface-variant) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme='dark'] .custom-dropdown-menu {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme='dark'] .custom-dropdown-item {
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .custom-dropdown-item:hover {
+  background-color: var(--bg-surface-variant) !important;
 }
 
 /* Full-bleed Root Container (Zero boxed borders/gutters) */
@@ -64,7 +163,7 @@ html, body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: var(--bg-primary);
   position: relative;
 }
 
@@ -76,7 +175,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 12px clamp(16px, 4vw, 48px);
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-divider);
   position: sticky;
   top: 0;
@@ -125,7 +224,7 @@ html, body {
   font-size: clamp(18px, 4vw, 22px);
   font-weight: 500;
   letter-spacing: -0.5px;
-  color: #202124;
+  color: var(--text-primary);
 }
 
 .brand-badge {
@@ -179,14 +278,14 @@ html, body {
 }
 
 .btn-secondary {
-  background-color: #f8f9fa;
-  color: #3c4043;
-  border-color: #dadce0;
+  background-color: var(--bg-surface-variant);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
 }
 
 .btn-secondary:hover {
-  background-color: #f1f3f4;
-  color: #202124;
+  background-color: var(--border-divider);
+  color: var(--text-primary);
 }
 
 /* Floating Quick Escape Button */
@@ -224,14 +323,14 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: #f1f3f4;
-  border: 1px solid transparent;
+  background-color: var(--bg-surface-variant);
+  border: 1px solid var(--border-subtle);
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   font-family: var(--font-family);
   font-size: 13px;
   font-weight: 500;
-  color: #202124;
+  color: var(--text-primary);
   cursor: pointer;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
   min-height: 38px;
@@ -239,7 +338,7 @@ html, body {
 }
 
 .custom-dropdown-trigger:hover {
-  background-color: #e8eaed;
+  background-color: var(--border-divider);
 }
 
 .dropdown-lang-label {
@@ -251,8 +350,8 @@ html, body {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  background-color: #ffffff;
-  border: 1px solid #dadce0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
   padding: 6px;
@@ -299,7 +398,7 @@ html, body {
 }
 
 .dropdown-menu-item:hover {
-  background-color: #f1f3f4;
+  background-color: var(--bg-surface-variant);
 }
 
 .dropdown-menu-item.selected {
@@ -371,7 +470,7 @@ html, body {
 .google-search-card {
   width: 100%;
   max-width: 680px;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 12px 20px;
@@ -398,6 +497,11 @@ html, body {
   color: var(--text-primary);
 }
 
+.google-search-input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
 /* Cards Grid */
 .card-grid {
   display: grid;
@@ -407,7 +511,7 @@ html, body {
 }
 
 .clean-card {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 24px;
@@ -799,16 +903,24 @@ html, body {
 }
 
 /* Mobile-first bottom navigation for User Dashboard */
+.dashboard-main-content {
+  flex: 1;
+  width: 100%;
+  padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
+
 .mobile-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-divider);
   display: flex;
   justify-content: space-around;
-  padding: 8px 12px 14px 12px;
+  padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)) 12px;
   z-index: 90;
   box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
 }
@@ -833,4 +945,9 @@ html, body {
 .bottom-nav-item.active {
   color: var(--google-blue);
   background-color: var(--google-blue-surface);
+}
+
+/* In Dashboard mode, raise floating panic button above mobile bottom nav */
+.has-bottom-nav .floating-panic-bar {
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }

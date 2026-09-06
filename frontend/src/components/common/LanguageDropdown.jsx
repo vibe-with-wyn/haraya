@@ -52,9 +52,9 @@ export default function LanguageDropdown({ currentLanguage, onLanguageChange }) 
         aria-haspopup="true"
         title="Select Language"
       >
-        <Globe size={15} color="#5f6368" style={{ flexShrink: 0 }} />
+        <Globe size={15} color="currentColor" style={{ flexShrink: 0, opacity: 0.8 }} />
         <span className="dropdown-lang-label">{selectedLang.label}</span>
-        <ChevronDown size={14} color="#5f6368" style={{ transition: 'transform 0.2s ease', transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+        <ChevronDown size={14} color="currentColor" style={{ transition: 'transform 0.2s ease', transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', opacity: 0.8 }} />
       </button>
 
       {/* Floating Material Popover Menu */}

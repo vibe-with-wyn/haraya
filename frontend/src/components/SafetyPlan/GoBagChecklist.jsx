@@ -87,7 +87,7 @@ export default function GoBagChecklist({ onBack }) {
         <input
           type="text"
           className="google-search-input"
-          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px' }}
+          style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)' }}
           placeholder="Add your own item (e.g. Spare SIM card)..."
           value={customItem}
           onChange={(e) => setCustomItem(e.target.value)}
