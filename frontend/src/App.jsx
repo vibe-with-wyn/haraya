@@ -12,6 +12,8 @@ import LockerView from './components/EvidenceLocker/LockerView';
 import TriageWizard from './components/SmartTriage/TriageWizard';
 import HotlineList from './components/Directory/HotlineList';
 import GoBagChecklist from './components/SafetyPlan/GoBagChecklist';
+import SetupModal from './components/Onboarding/SetupModal';
+import SecuritySettingsModal from './components/Dashboard/SecuritySettingsModal';
 
 export default function App() {
   // 1. Initialize mode with strict stealth lock from sessionStorage
@@ -25,6 +27,8 @@ export default function App() {
 
   const [dashboardTab, setDashboardTab] = useState('home');
   const [language, setLanguage] = useState('en');
+  const [showSetupModal, setShowSetupModal] = useState(false);
+  const [showSecuritySettings, setShowSecuritySettings] = useState(false);
 
   // 2. Authoritative Mode Updater: Keeps the URL completely clean (/)
   const updateAppMode = (mode) => {
@@ -122,11 +126,27 @@ export default function App() {
               language={language}
               onEnterStealth={() => updateAppMode('camouflage')}
               onOpenDashboard={() => {
-                // Going to the safety app from public requires entering the PIN in the camouflage lock screen
-                updateAppMode('camouflage');
+                // Check if user wants to setup or enter calculator lock
+                const saved = localStorage.getItem('haraya_pin_config');
+                if (!saved) {
+                  setShowSetupModal(true);
+                } else {
+                  updateAppMode('camouflage');
+                }
               }}
             />
           </main>
+
+          {/* First-Time Setup Modal */}
+          {showSetupModal && (
+            <SetupModal
+              onClose={() => setShowSetupModal(false)}
+              onComplete={() => {
+                setShowSetupModal(false);
+                updateAppMode('camouflage');
+              }}
+            />
+          )}
         </>
       )}
 
@@ -141,6 +161,7 @@ export default function App() {
               // Exiting to public counts as a full logout
               updateAppMode('landing');
             }}
+            onOpenSecuritySettings={() => setShowSecuritySettings(true)}
           />
 
           <main style={{ flex: 1 }}>
@@ -168,6 +189,13 @@ export default function App() {
               <GoBagChecklist />
             )}
           </main>
+
+          {/* In-Dashboard Security Settings Modal */}
+          {showSecuritySettings && (
+            <SecuritySettingsModal
+              onClose={() => setShowSecuritySettings(false)}
+            />
+          )}
 
           {/* Mobile Bottom Nav is only visible inside the User Dashboard */}
           <BottomNav activeTab={dashboardTab} setActiveTab={setDashboardTab} />

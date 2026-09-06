@@ -1,9 +1,9 @@
 import React from 'react';
-import { ShieldCheck, Lock, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, Lock, ArrowLeft, Key } from 'lucide-react';
 import HirayaIcon from '../common/HirayaIcon';
 import LanguageDropdown from '../common/LanguageDropdown';
 
-export default function DashboardHeader({ language, setLanguage, onLockSession, onExitToPublic }) {
+export default function DashboardHeader({ language, setLanguage, onLockSession, onExitToPublic, onOpenSecuritySettings }) {
   return (
     <header className="google-header" style={{ borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}>
       <div className="brand-wrapper" onClick={onExitToPublic}>
@@ -25,6 +25,17 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           currentLanguage={language}
           onLanguageChange={setLanguage}
         />
+
+        {/* Security PINs Config */}
+        <button
+          className="btn btn-secondary"
+          onClick={onOpenSecuritySettings}
+          style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
+          title="Security PIN Codes"
+        >
+          <Key size={14} />
+          <span className="header-btn-text">PIN Codes</span>
+        </button>
 
         {/* Lock Session & Camouflage Button */}
         <button

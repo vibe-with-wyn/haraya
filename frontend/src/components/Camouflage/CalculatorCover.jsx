@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Delete, History, X, Trash2 } from 'lucide-react';
+import { PinService } from '../../domain/crypto/pin.service';
 
 export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExitToLanding }) {
   const [display, setDisplay] = useState('0');
@@ -53,20 +54,17 @@ export default function CalculatorCover({ onUnlockRealApp, onUnlockDuress, onExi
   const handleEquals = () => {
     const rawInput = display.trim();
 
-    // 1. Secret PIN to Unlock Real Crisis Dashboard (2004)
-    if (rawInput === '2004') {
+    // 1. Check Secret Security Codes (Defaults: Master 2004, Public 1111, Duress 963)
+    const pinType = PinService.verifyPin(rawInput);
+    if (pinType === 'master') {
       onUnlockRealApp();
       return;
     }
-
-    // 2. Secret PIN to Return to Public Landing Page (1111)
-    if (rawInput === '1111') {
+    if (pinType === 'public') {
       onExitToLanding();
       return;
     }
-
-    // 3. Secret Duress PIN for Coerced Unlock (963)
-    if (rawInput === '963') {
+    if (pinType === 'duress') {
       onUnlockDuress();
       return;
     }
