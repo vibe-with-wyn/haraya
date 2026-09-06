@@ -69,6 +69,43 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Eliminate Page Layout Shift (Scrollbar Gutter Lock) */
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+/* Modern Minimalist Scrollbar Design (Standard & WebKit) */
+html, body, * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 html, body {
   width: 100%;
   height: 100%;
@@ -313,32 +350,67 @@ html, body {
   min-height: 44px;
 }
 
-/* Custom Google Material 3 Dropdown */
-.custom-dropdown-container {
+/* Custom Google Material 3 Dropdown & Select */
+.custom-dropdown-container,
+.custom-select-container {
   position: relative;
   display: inline-block;
 }
 
-.custom-dropdown-trigger {
+.custom-select-container-full {
+  display: block !important;
+  width: 100% !important;
+}
+
+.custom-dropdown-trigger,
+.custom-select-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   background-color: var(--bg-surface-variant);
   border: 1px solid var(--border-subtle);
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
   font-family: var(--font-family);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--text-primary);
   cursor: pointer;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
-  min-height: 38px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
+  box-sizing: border-box;
 }
 
-.custom-dropdown-trigger:hover {
+.custom-select-pill {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  min-height: 38px;
+}
+
+.custom-select-form {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  min-height: 42px;
+}
+
+.custom-dropdown-trigger:hover,
+.custom-select-trigger:hover {
   background-color: var(--border-divider);
+  border-color: var(--border-subtle);
+}
+
+.custom-dropdown-trigger.open,
+.custom-select-trigger.open,
+.custom-dropdown-trigger:focus-visible,
+.custom-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--google-blue) !important;
+  box-shadow: 0 0 0 2px var(--google-blue-surface);
+}
+
+.custom-select-trigger.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .dropdown-lang-label {
@@ -346,21 +418,38 @@ html, body {
 }
 
 /* Floating Popover Menu */
-.custom-dropdown-menu {
+.custom-dropdown-menu,
+.custom-select-menu {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   padding: 6px;
   min-width: 190px;
+  max-height: 320px;
+  overflow-y: auto;
   z-index: 1000;
   animation: dropdownFade 0.15s cubic-bezier(0, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-sizing: border-box;
+}
+
+[data-theme='dark'] .custom-dropdown-trigger,
+[data-theme='dark'] .custom-select-trigger {
+  background-color: var(--bg-surface-variant);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .custom-dropdown-menu,
+[data-theme='dark'] .custom-select-menu {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes dropdownFade {
@@ -417,37 +506,63 @@ html, body {
 /* Mobile Responsive Breakpoints */
 @media (max-width: 580px) {
   .google-header {
-    padding: 10px 14px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .brand-wrapper {
+    gap: 8px;
+    margin-left: 0 !important;
+  }
+
+  .brand-icon {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+  }
+
+  .brand-title {
+    font-size: 18px !important;
   }
 
   .brand-badge {
     display: none;
   }
 
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
   .header-btn-text {
     display: none !important;
   }
 
-  .btn-header-stealth {
-    width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-  }
-
-  /* Collapse custom dropdown trigger to icon-only on mobile */
-  .custom-dropdown-trigger {
-    width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
+  /* Collapse custom dropdown trigger in header to icon-only on mobile */
+  .header-actions .custom-dropdown-trigger,
+  .header-actions .custom-select-pill {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
     padding: 0 !important;
     border-radius: 50% !important;
     justify-content: center !important;
   }
 
-  .dropdown-lang-label,
-  .custom-dropdown-trigger svg:nth-of-type(2) {
+  .header-actions .dropdown-lang-label,
+  .header-actions .custom-select-pill span,
+  .header-actions .custom-dropdown-trigger svg:nth-of-type(2),
+  .header-actions .custom-select-pill svg:nth-of-type(2) {
     display: none !important; /* Hide text and chevron arrow */
   }
 
@@ -456,8 +571,11 @@ html, body {
     bottom: 14px;
   }
 
-  .btn-panic span {
-    font-size: 12.5px;
+  .btn-panic {
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+    min-height: 38px !important;
+    gap: 5px !important;
   }
 
   .hero-cta-group {
@@ -915,7 +1033,7 @@ html, body {
 .dashboard-main-content {
   flex: 1;
   width: 100%;
-  padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
 }
 
 .mobile-bottom-nav {
@@ -923,32 +1041,49 @@ html, body {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border-divider);
-  display: flex;
-  justify-content: space-around;
-  padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)) 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
   z-index: 90;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
 }
 
 .bottom-nav-item {
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  min-height: 44px;
+  padding: 6px 0;
+  border-radius: 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+  user-select: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.bottom-nav-item span {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 10.5px;
+  line-height: 1.2;
 }
 
 .bottom-nav-item.active {
@@ -956,7 +1091,27 @@ html, body {
   background-color: var(--google-blue-surface);
 }
 
+.bottom-nav-item.active span {
+  font-weight: 500;
+}
+
 /* In Dashboard mode, raise floating panic button above mobile bottom nav */
 .has-bottom-nav .floating-panic-bar {
-  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  right: 12px;
+}
+
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .clean-card {
+    padding: 16px !important;
+  }
+
+  .clean-card:hover {
+    transform: none !important;
+  }
 }

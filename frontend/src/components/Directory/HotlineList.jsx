@@ -19,7 +19,7 @@ export default function HotlineList({ onBack }) {
   ];
 
   return (
-    <div style={{ maxWidth: '820px', margin: '20px auto', padding: '20px' }}>
+    <div style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
       {/* Back Navigation Button */}
       {onBack && (
         <button
@@ -32,22 +32,22 @@ export default function HotlineList({ onBack }) {
         </button>
       )}
 
-      <div style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
+      <div style={{ marginBottom: 16 }}>
+        <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
           Emergency Numbers & Barangay Help
         </h2>
-        <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: 0 }}>
+        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
           Official contacts for the Philippine National Police, DSWD, Public Attorney's Office, and NBI.
         </p>
       </div>
 
-      {/* Category Pills */}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
+      {/* Category Pills (Horizontal Scroll on Mobile) */}
+      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6, marginBottom: 18, WebkitOverflowScrolling: 'touch' }}>
         {categories.map((cat) => (
           <button
             key={cat.id}
             className={`btn ${filterCategory === cat.id ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '36px' }}
+            style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '34px', whiteSpace: 'nowrap', flexShrink: 0 }}
             onClick={() => setFilterCategory(cat.id)}
           >
             {cat.label}
@@ -56,12 +56,12 @@ export default function HotlineList({ onBack }) {
       </div>
 
       {/* Hotline Cards Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginBottom: 36 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))', gap: 12, marginBottom: 30 }}>
         {filtered.map((hotline) => (
-          <div key={hotline.id} className="clean-card" style={{ padding: '18px' }}>
+          <div key={hotline.id} className="clean-card" style={{ padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
               <span style={{ fontSize: '15px', fontWeight: 600 }}>{hotline.name}</span>
-              <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>{hotline.badge}</span>
+              <span className="brand-badge" style={{ background: 'transparent', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>{hotline.badge}</span>
             </div>
 
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: 14, lineHeight: 1.4 }}>

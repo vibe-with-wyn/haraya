@@ -98,7 +98,7 @@ export default function TriageWizard({ language, onBack }) {
   };
 
   return (
-    <div style={{ maxWidth: '780px', margin: '20px auto', padding: '20px' }}>
+    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
       {/* Back Navigation Button */}
       {onBack && (
         <button
@@ -116,6 +116,7 @@ export default function TriageWizard({ language, onBack }) {
         <button
           className={`btn ${activeTab === 'triage' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('triage')}
+          style={{ flex: 1, minHeight: '38px', fontSize: '13px', padding: '8px 12px' }}
         >
           <Compass size={16} />
           <span>Step-by-Step Guide</span>
@@ -123,6 +124,7 @@ export default function TriageWizard({ language, onBack }) {
         <button
           className={`btn ${activeTab === 'chat' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('chat')}
+          style={{ flex: 1, minHeight: '38px', fontSize: '13px', padding: '8px 12px' }}
         >
           <Bot size={16} />
           <span>Ask Questions</span>
@@ -131,10 +133,10 @@ export default function TriageWizard({ language, onBack }) {
 
       {activeTab === 'triage' && (
         <div>
-          <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: 6 }}>
+          <h2 style={{ fontSize: 'clamp(18px, 4.5vw, 21px)', fontWeight: 700, marginBottom: 6 }}>
             What best describes your situation?
           </h2>
-          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: 16 }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: 16 }}>
             Choose an option to see what you can do under Philippine law.
           </p>
 
@@ -147,22 +149,23 @@ export default function TriageWizard({ language, onBack }) {
                 style={{
                   borderColor: selectedIssue?.id === opt.id ? 'var(--google-blue)' : 'var(--border-divider)',
                   background: selectedIssue?.id === opt.id ? 'var(--google-blue-surface)' : 'var(--bg-primary)',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  padding: '16px'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                  <span style={{ fontSize: '15.5px', fontWeight: 600 }}>{opt.title}</span>
-                  <span className="brand-badge" style={{ background: 'transparent', border: '1px solid #dadce0', color: 'var(--text-secondary)' }}>{opt.law}</span>
+                  <span style={{ fontSize: '15px', fontWeight: 600 }}>{opt.title}</span>
+                  <span className="brand-badge" style={{ background: 'transparent', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>{opt.law}</span>
                 </div>
               </div>
             ))}
           </div>
 
           {selectedIssue && (
-            <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(16px, 4vw, 20px)', boxShadow: 'var(--shadow-sm)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
                 <Shield size={20} color="var(--google-blue)" />
-                <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0 }}>What To Do: {selectedIssue.title}</h3>
+                <h3 style={{ fontSize: '16.5px', fontWeight: 700, margin: 0 }}>What To Do: {selectedIssue.title}</h3>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -171,7 +174,7 @@ export default function TriageWizard({ language, onBack }) {
                     <div style={{ width: 22, height: 22, borderRadius: '50%', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700, flexShrink: 0, marginTop: 2 }}>
                       {idx + 1}
                     </div>
-                    <span style={{ fontSize: '14px', color: 'var(--text-primary)', lineHeight: 1.4 }}>{step}</span>
+                    <span style={{ fontSize: '13.5px', color: 'var(--text-primary)', lineHeight: 1.4 }}>{step}</span>
                   </div>
                 ))}
               </div>
@@ -181,20 +184,20 @@ export default function TriageWizard({ language, onBack }) {
       )}
 
       {activeTab === 'chat' && (
-        <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', height: '520px', boxShadow: 'var(--shadow-sm)' }}>
+        <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', height: 'clamp(380px, 60vh, 520px)', boxShadow: 'var(--shadow-sm)' }}>
           {/* Chat Messages */}
-          <div style={{ flex: 1, padding: '16px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ flex: 1, padding: '14px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
             {messages.map((m, i) => (
               <div
                 key={i}
                 style={{
                   alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
-                  maxWidth: '85%',
+                  maxWidth: '88%',
                   background: m.sender === 'user' ? 'var(--google-blue)' : 'var(--bg-surface-variant)',
                   color: m.sender === 'user' ? '#ffffff' : 'var(--text-primary)',
-                  padding: '12px 16px',
+                  padding: '10px 14px',
                   borderRadius: '16px',
-                  fontSize: '14px',
+                  fontSize: '13.5px',
                   lineHeight: 1.5,
                   whiteSpace: 'pre-wrap'
                 }}
@@ -203,25 +206,25 @@ export default function TriageWizard({ language, onBack }) {
               </div>
             ))}
             {isAiLoading && (
-              <div style={{ alignSelf: 'flex-start', background: 'var(--bg-surface-variant)', padding: '10px 16px', borderRadius: '16px', fontSize: '13px', color: 'var(--text-secondary)' }}>
+              <div style={{ alignSelf: 'flex-start', background: 'var(--bg-surface-variant)', padding: '10px 14px', borderRadius: '16px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>
                 Checking Philippine legal rights and options...
               </div>
             )}
           </div>
 
           {/* Input box */}
-          <div style={{ padding: '12px', borderTop: '1px solid var(--border-divider)', display: 'flex', gap: 8 }}>
+          <div style={{ padding: '10px 12px', borderTop: '1px solid var(--border-divider)', display: 'flex', gap: 8, alignItems: 'center' }}>
             <input
               type="text"
               className="google-search-input"
-              style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-pill)', padding: '10px 18px', background: 'var(--bg-surface)' }}
+              style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-pill)', padding: '8px 14px', background: 'var(--bg-surface)', fontSize: '13.5px' }}
               placeholder="Ask a question in English, Tagalog, or Bisaya..."
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
             />
-            <button className="btn btn-primary" onClick={handleSendMessage} style={{ borderRadius: '50%', width: 44, height: 44, padding: 0 }} aria-label="Send message">
-              <Send size={18} />
+            <button className="btn btn-primary" onClick={handleSendMessage} style={{ borderRadius: '50%', width: 40, height: 40, padding: 0, flexShrink: 0 }} aria-label="Send message">
+              <Send size={16} />
             </button>
           </div>
         </div>

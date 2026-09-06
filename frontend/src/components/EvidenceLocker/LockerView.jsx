@@ -1,8 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, Upload, FileText, CheckCircle2, ShieldCheck, Download, Trash2, Image, ArrowLeft } from 'lucide-react';
+import { Lock, Upload, FileText, CheckCircle2, ShieldCheck, Download, Trash2, Image, Mic, FileSpreadsheet, StickyNote, ArrowLeft } from 'lucide-react';
 import { CryptoService } from '../../domain/crypto/crypto.service';
+import CustomSelect from '../common/CustomSelect';
 
 const STORAGE_KEY = 'haraya_evidence_items';
+
+const EVIDENCE_CATEGORIES = [
+  { value: 'IMAGE', label: 'Screenshot or Photo', subLabel: 'JPG, PNG, WebP image', icon: Image },
+  { value: 'AUDIO', label: 'Voice Recording or Call', subLabel: 'Audio voice memo or call', icon: Mic },
+  { value: 'DOCUMENT', label: 'Message Export or Receipt', subLabel: 'Chat log, PDF, or receipt', icon: FileSpreadsheet },
+  { value: 'NOTE', label: 'Written Incident Note', subLabel: 'Personal statement or timeline', icon: StickyNote }
+];
 
 const DEFAULT_ITEMS = [
   {
@@ -110,7 +118,7 @@ or the local Barangay VAW Desk for protection orders.
   };
 
   return (
-    <div style={{ maxWidth: '780px', margin: '20px auto', padding: '20px' }}>
+    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
       {/* Back Navigation Button */}
       {onBack && (
         <button
@@ -124,25 +132,25 @@ or the local Barangay VAW Desk for protection orders.
       )}
 
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 18, flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 4px 0' }}>
-            <Lock size={22} color="var(--google-blue)" />
+          <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 4px 0' }}>
+            <Lock size={20} color="var(--google-blue)" />
             <span>Private Evidence Locker</span>
           </h2>
-          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: 0 }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
             Save screenshots, photos, and messages safely on your phone.
           </p>
         </div>
 
-        <button className="btn btn-primary" onClick={handleExportDossier}>
-          <Download size={16} />
+        <button className="btn btn-primary" onClick={handleExportDossier} style={{ padding: '8px 16px', fontSize: '13px', minHeight: '36px' }}>
+          <Download size={15} />
           <span>Download Summary</span>
         </button>
       </div>
 
       {/* Upload Box */}
-      <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '20px', marginBottom: 24, boxShadow: 'var(--shadow-sm)' }}>
+      <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(16px, 4vw, 20px)', marginBottom: 20, boxShadow: 'var(--shadow-sm)' }}>
         <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: 12, marginTop: 0 }}>Add New File or Screenshot</h3>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
@@ -155,16 +163,16 @@ or the local Barangay VAW Desk for protection orders.
             onChange={(e) => setTitle(e.target.value)}
           />
 
-          <select
+          <CustomSelect
+            options={EVIDENCE_CATEGORIES}
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', background: 'var(--bg-surface-variant)', color: 'var(--text-primary)', outline: 'none' }}
-          >
-            <option value="IMAGE">Screenshot or Photo</option>
-            <option value="AUDIO">Voice Recording or Call</option>
-            <option value="DOCUMENT">Message Export or Receipt</option>
-            <option value="NOTE">Written Note</option>
-          </select>
+            onChange={setCategory}
+            placeholder="Select Evidence Type"
+            headerTitle="Select Category"
+            fullWidth
+            variant="form"
+            aria-label="Select Evidence Category"
+          />
         </div>
 
         <textarea

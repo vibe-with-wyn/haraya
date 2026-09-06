@@ -33,21 +33,21 @@ export default function UserDashboard({ onNavigate }) {
   }, []);
 
   return (
-    <div style={{ padding: '20px 16px 80px 16px', maxWidth: '840px', margin: '0 auto' }}>
+    <div style={{ padding: 'clamp(12px, 3.5vw, 20px) clamp(12px, 3.5vw, 20px) 30px clamp(12px, 3.5vw, 20px)', maxWidth: '840px', margin: '0 auto' }}>
       {/* Top Security Status Badge */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--google-blue-surface)', padding: '12px 16px', borderRadius: 'var(--radius-md)', marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--google-blue-surface)', padding: '10px 14px', borderRadius: 'var(--radius-md)', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <ShieldCheck size={20} color="var(--google-blue)" />
+          <ShieldCheck size={18} color="var(--google-blue)" style={{ flexShrink: 0 }} />
           <div>
-            <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--google-blue)' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--google-blue)' }}>
               Private Session Active
             </div>
-            <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
               Saved only inside your phone • Locks when you leave
             </div>
           </div>
         </div>
-        <span className="brand-badge" style={{ background: 'transparent', border: '1px solid rgba(26, 115, 232, 0.3)', color: 'var(--google-blue)' }}>
+        <span className="brand-badge" style={{ background: 'transparent', border: '1px solid rgba(26, 115, 232, 0.3)', color: 'var(--google-blue)', padding: '2px 8px', fontSize: '10.5px' }}>
           Works Offline
         </span>
       </div>
@@ -59,28 +59,29 @@ export default function UserDashboard({ onNavigate }) {
           background: 'linear-gradient(135deg, #d93025, #b31412)',
           color: '#ffffff',
           borderRadius: 'var(--radius-md)',
-          padding: '20px',
-          marginBottom: 20,
+          padding: 'clamp(14px, 4vw, 20px)',
+          marginBottom: 16,
           cursor: 'pointer',
           boxShadow: 'var(--shadow-md)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          transition: 'transform 0.15s ease'
+          transition: 'transform 0.15s ease',
+          gap: 10
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <ShieldAlert size={28} color="#ffffff" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 42, height: 42, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <ShieldAlert size={24} color="#ffffff" />
           </div>
           <div>
-            <div style={{ fontSize: '18px', fontWeight: 700 }}>One-Tap Emergency SOS</div>
-            <div style={{ fontSize: '13px', opacity: 0.9 }}>
+            <div style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', fontWeight: 700 }}>One-Tap Emergency SOS</div>
+            <div style={{ fontSize: 'clamp(12px, 3vw, 13px)', opacity: 0.9 }}>
               Send your live map location quietly to {trustedContact?.name || 'people you trust'} or 911
             </div>
           </div>
         </div>
-        <ArrowUpRight size={22} color="#ffffff" style={{ flexShrink: 0 }} />
+        <ArrowUpRight size={20} color="#ffffff" style={{ flexShrink: 0 }} />
       </div>
 
       {/* Trusted Contact Quick Status */}

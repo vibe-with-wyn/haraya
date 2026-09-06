@@ -49,7 +49,7 @@ export default function GoBagChecklist({ onBack }) {
   const progressPercent = Math.round((completedCount / items.length) * 100);
 
   return (
-    <div style={{ maxWidth: '780px', margin: '20px auto', padding: '20px' }}>
+    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
       {/* Back Navigation Button */}
       {onBack && (
         <button
@@ -62,11 +62,11 @@ export default function GoBagChecklist({ onBack }) {
         </button>
       )}
 
-      <div style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
+      <div style={{ marginBottom: 16 }}>
+        <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
           Escape & Go-Bag Checklist
         </h2>
-        <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: 0 }}>
+        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
           Important items to pack in advance if you ever need to leave quickly and safely.
         </p>
       </div>
