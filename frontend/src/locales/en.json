@@ -4,8 +4,8 @@
   "quickExit": "Quick Exit",
   "quickExitDesc": "Tap to immediately leave this site and open Google.",
   "searchPlaceholder": "Search legal rights, laws (RA 9262, Safe Spaces), or emergency help...",
-  "stealthLauncher": "Open Calculator",
-  "stealthDesc": "Hides as a working calculator with secret access codes.",
+  "stealthLauncher": "Open Quick Notes",
+  "stealthDesc": "Hides as a working Quick Notes app with secret search codes.",
   "emergencyBanner": "If you are in immediate physical danger, call 911 or PNP-WCPC (177) immediately.",
   "installGuide": "Add to Home Screen for quick offline access",
   "sections": {

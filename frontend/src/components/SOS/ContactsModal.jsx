@@ -39,33 +39,10 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
-        backdropFilter: 'blur(3px)',
-        zIndex: 2000,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px'
-      }}
-      onClick={onClose}
-    >
+    <div className="haraya-modal-overlay" onClick={onClose}>
       <div
-        style={{
-          background: 'var(--bg-primary)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-md)',
-          width: '100%',
-          maxWidth: '520px',
-          maxHeight: '90vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: 'var(--shadow-floating)',
-          overflow: 'hidden'
-        }}
+        className="haraya-modal-card"
+        style={{ maxWidth: '520px' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -75,7 +52,8 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 20px',
-            borderBottom: '1px solid var(--border-divider)'
+            borderBottom: '1px solid var(--border-divider)',
+            background: 'var(--bg-surface)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -95,24 +73,26 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
           <button
             onClick={onClose}
             style={{
-              background: 'none',
-              border: 'none',
+              background: 'var(--bg-surface-variant)',
+              border: '1px solid var(--border-subtle)',
               color: 'var(--text-secondary)',
               cursor: 'pointer',
               padding: '6px',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              width: '32px',
+              height: '32px'
             }}
             aria-label="Close"
           >
-            <X size={20} />
+            <X size={16} />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div style={{ padding: '16px 20px', overflowY: 'auto', flex: 1 }}>
+        <div className="haraya-modal-body" style={{ padding: '16px 20px' }}>
           {/* Add Contact Trigger or Form */}
           {!isAdding ? (
             <button

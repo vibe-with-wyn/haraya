@@ -28,15 +28,19 @@ export default function Header({ language, setLanguage, onEnterStealth, activeTa
           title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         >
-          {theme === 'dark' ? <Sun size={15} color="#fdd663" /> : <Moon size={15} color="#5f6368" />}
+          {theme === 'dark' ? (
+            <Sun size={15} color="#fbbf24" fill="#fbbf24" strokeWidth={1.5} />
+          ) : (
+            <Moon size={15} color="#1e293b" fill="#1e293b" strokeWidth={1} />
+          )}
           <span className="header-btn-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
 
-        {/* Hide App in Calculator Trigger */}
+        {/* Hide App in Notes Camouflage Trigger */}
         <button
           className="btn btn-secondary btn-header-stealth"
           onClick={onEnterStealth}
-          title="Hide in Calculator"
+          title="Hide in Notes"
           style={{ padding: '8px 16px', fontSize: '13px', minHeight: '38px' }}
         >
           <EyeOff size={15} style={{ flexShrink: 0 }} />

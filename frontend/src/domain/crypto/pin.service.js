@@ -1,13 +1,14 @@
 const DEFAULT_CONFIG = {
   alias: 'Survivor',
-  masterPin: '9262',   // RA 9262 Anti-VAWC Act -> Crisis Dashboard
-  publicPin: '1470',   // Left column slide -> Public Landing Page
-  duressPin: '2580',   // Center column slide -> Decoy Notes
+  masterPin: '9262',         // Secret code in Notes search bar -> Unlocks Crisis Dashboard
+  lockoutCode: '9999',       // Emergency code -> Triggers Temporary Lockout ("Bricked") Mode
+  lockoutDurationHours: 4,   // Lockout duration in hours (1, 4, 12, 24)
   isCustomized: false,
   createdAt: new Date().toISOString()
 };
 
 const STORAGE_KEY = 'haraya_pin_config';
+const LOCKOUT_KEY = 'haraya_lockout_until';
 
 export class PinService {
   /**
@@ -28,14 +29,14 @@ export class PinService {
   /**
    * Saves or updates the user's PIN configuration
    */
-  static savePinConfig({ alias, masterPin, publicPin, duressPin }) {
+  static savePinConfig({ alias, masterPin, lockoutCode, lockoutDurationHours }) {
     const current = this.getPinConfig();
     const updated = {
       ...current,
       alias: alias?.trim() || current.alias,
       masterPin: (masterPin || current.masterPin).trim(),
-      publicPin: (publicPin || current.publicPin).trim(),
-      duressPin: (duressPin || current.duressPin).trim(),
+      lockoutCode: (lockoutCode || current.lockoutCode || '9999').trim(),
+      lockoutDurationHours: Number(lockoutDurationHours || current.lockoutDurationHours || 4),
       isCustomized: true,
       updatedAt: new Date().toISOString()
     };
@@ -50,19 +51,77 @@ export class PinService {
   }
 
   /**
-   * Verifies an input digit string against configured PINs
-   * @param {string} input - Raw string from calculator
-   * @returns {'master' | 'public' | 'duress' | null}
+   * Checks if the app is currently in Temporary Lockout mode
+   * @returns {boolean}
+   */
+  static isLockedOut() {
+    try {
+      const until = Number(localStorage.getItem(LOCKOUT_KEY) || 0);
+      return until > Date.now();
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * Gets the timestamp when the current lockout expires
+   * @returns {number}
+   */
+  static getLockoutUntil() {
+    try {
+      return Number(localStorage.getItem(LOCKOUT_KEY) || 0);
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  /**
+   * Triggers the temporary lockout for a specified number of hours
+   * @param {number} [hours]
+   */
+  static triggerLockout(hours) {
+    const config = this.getPinConfig();
+    const durationHours = hours || config.lockoutDurationHours || 4;
+    const until = Date.now() + durationHours * 60 * 60 * 1000;
+    try {
+      localStorage.setItem(LOCKOUT_KEY, until.toString());
+    } catch (e) {
+      console.error('Failed to set lockout:', e);
+    }
+    return until;
+  }
+
+  /**
+   * Clears an active lockout (used for master reset)
+   */
+  static clearLockout() {
+    try {
+      localStorage.removeItem(LOCKOUT_KEY);
+    } catch (e) {
+      console.error('Failed to clear lockout:', e);
+    }
+  }
+
+  /**
+   * Verifies an input search string against configured PINs
+   * @param {string} input - Raw string from search input
+   * @returns {'master' | 'lockout' | 'locked_out' | null}
    */
   static verifyPin(input) {
+    if (this.isLockedOut()) {
+      return 'locked_out';
+    }
+
     const trimmed = (input || '').trim();
     if (!trimmed) return null;
 
     const config = this.getPinConfig();
 
     if (trimmed === config.masterPin) return 'master';
-    if (trimmed === config.publicPin) return 'public';
-    if (trimmed === config.duressPin) return 'duress';
+    if (trimmed === config.lockoutCode) {
+      this.triggerLockout(config.lockoutDurationHours);
+      return 'lockout';
+    }
 
     return null;
   }
@@ -73,6 +132,7 @@ export class PinService {
   static resetToDefaults() {
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LOCKOUT_KEY);
     } catch (e) {
       console.error('Failed to reset PIN configuration:', e);
     }

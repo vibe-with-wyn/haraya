@@ -28,7 +28,11 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         >
-          {theme === 'dark' ? <Sun size={15} color="#fdd663" /> : <Moon size={15} color="#5f6368" />}
+          {theme === 'dark' ? (
+            <Sun size={15} color="#fbbf24" fill="#fbbf24" strokeWidth={1.5} />
+          ) : (
+            <Moon size={15} color="#1e293b" fill="#1e293b" strokeWidth={1} />
+          )}
           <span className="header-btn-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
 
@@ -37,10 +41,10 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           className="btn btn-secondary"
           onClick={onOpenSecuritySettings}
           style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
-          title="Secret Calculator Codes"
+          title="Secret Code Settings"
         >
-          <Key size={14} />
-          <span className="header-btn-text">PIN Codes</span>
+          <Key size={15} color="var(--google-blue)" />
+          <span className="header-btn-text">Security</span>
         </button>
 
         {/* Lock Session & Camouflage Button */}
@@ -48,7 +52,7 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           className="btn btn-secondary"
           onClick={onLockSession}
           style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
-          title="Lock and hide inside Calculator"
+          title="Lock and hide inside Notes"
         >
           <Lock size={14} />
           <span className="header-btn-text">Lock App</span>

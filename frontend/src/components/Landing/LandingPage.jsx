@@ -59,7 +59,7 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
             </button>
             <button className="btn btn-secondary" onClick={onEnterStealth} style={{ fontSize: '14.5px', padding: '12px 24px' }}>
               <EyeOff size={17} />
-              <span>Hide in Calculator</span>
+              <span>Hide in Notes</span>
             </button>
           </div>
 
@@ -183,7 +183,7 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
             </h2>
           </div>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: 20 }}>
-            You can install this to your home screen. It will look like a normal <strong>"Daily Notes & Calculator"</strong> icon so nobody looking at your phone will notice.
+            You can install this to your home screen. It will look like a normal <strong>"Quick Notes"</strong> icon so nobody looking at your phone will notice.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>

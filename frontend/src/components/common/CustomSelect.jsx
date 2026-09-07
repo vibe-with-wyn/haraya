@@ -127,9 +127,10 @@ export default function CustomSelect({
         aria-label={ariaLabel || placeholder}
         disabled={disabled}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
+        <div className="custom-select-label-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
           {DisplayIcon && (
             <DisplayIcon
+              className="custom-select-icon"
               size={16}
               style={{
                 flexShrink: 0,
@@ -139,6 +140,7 @@ export default function CustomSelect({
             />
           )}
           <span
+            className="custom-select-label-text"
             style={{
               whiteSpace: 'nowrap',
               overflow: 'hidden',
@@ -153,6 +155,7 @@ export default function CustomSelect({
         </div>
 
         <ChevronDown
+          className="custom-select-chevron"
           size={15}
           color="currentColor"
           style={{
