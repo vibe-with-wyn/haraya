@@ -1,24 +1,49 @@
 import React, { useState, useEffect } from 'react';
-import { CheckSquare, Check, Plus, ArrowLeft } from 'lucide-react';
+import { CheckSquare, Check, Plus, ArrowLeft, Trash2, ShieldCheck, Briefcase } from 'lucide-react';
 
-const STORAGE_KEY = 'haraya_safety_checklist';
+const STORAGE_KEY = 'haraya_safety_checklist_v2';
 
 const DEFAULT_ITEMS = [
-  { id: 1, title: 'Valid IDs (National ID, Passport, Driver’s License, UMID)', checked: false, category: 'DOCUMENTS' },
-  { id: 2, title: 'PSA Birth Certificates (Yours & Children’s)', checked: false, category: 'DOCUMENTS' },
-  { id: 3, title: 'Marriage Certificate / Custody Papers / Title Deeds', checked: false, category: 'DOCUMENTS' },
-  { id: 4, title: 'ATM Cards, Passbooks, and Emergency Cash in Small Bills (₱1,000–₱5,000)', checked: false, category: 'FINANCIAL' },
-  { id: 5, title: 'Spare Keys (House, Room, Vehicle, Padlocks)', checked: false, category: 'ESSENTIALS' },
-  { id: 6, title: 'Fully Charged Power Bank & Spare Charging Cables', checked: false, category: 'ESSENTIALS' },
-  { id: 7, title: 'Essential Maintenance Medications / First Aid Kit / Child Formula', checked: false, category: 'MEDICAL' },
-  { id: 8, title: 'Pre-identified Safe Shelter Location (Trusted friend, relative, or shelter)', checked: false, category: 'SHELTER' }
+  { id: 1, title: 'Valid Government IDs (National ID, PhilHealth, Passport, Driver’s License, UMID, Postal ID)', checked: false, category: 'DOCUMENTS' },
+  { id: 2, title: 'PSA Birth Certificates (Yours & Children’s) and Marriage Certificate', checked: false, category: 'DOCUMENTS' },
+  { id: 3, title: 'Legal & Protection Orders (BPO, TPO, PPO, Custody Papers, Lease/Title Deeds)', checked: false, category: 'DOCUMENTS' },
+  { id: 4, title: 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks', checked: false, category: 'FINANCIAL' },
+  { id: 5, title: 'House, Gate, Room, Locker, and Vehicle Spare Keys', checked: false, category: 'ESSENTIALS' },
+  { id: 6, title: 'Fully Charged Power Bank, Charging Cables, and Spare Phone or SIM Card', checked: false, category: 'ESSENTIALS' },
+  { id: 7, title: 'Prescription Medicines, First Aid Supplies, and Sanitary/Hygiene Essentials', checked: false, category: 'MEDICAL' },
+  { id: 8, title: '1–2 Sets of Lightweight Clothes, Underwear, and Comfortable Footwear', checked: false, category: 'ESSENTIALS' },
+  { id: 9, title: 'Children’s Essentials (Milk/Formula, Diapers, Extra Clothes, if applicable)', checked: false, category: 'FAMILY' },
+  { id: 10, title: 'Pre-identified Safe Destination (Trusted friend, family, Barangay VAW Desk, or Shelter)', checked: false, category: 'SHELTER' }
 ];
 
 export default function GoBagChecklist({ onBack }) {
   const [items, setItems] = useState(() => {
     try {
+      // Clean up legacy storage key
+      localStorage.removeItem('haraya_safety_checklist');
+
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Auto-sanitize any stale cached items containing specific amounts or old text
+          return parsed.map((item) => {
+            if (
+              item.id === 4 ||
+              item.title?.includes('₱1,000') ||
+              item.title?.includes('₱5,000') ||
+              (item.title?.includes('Small Bills') && !item.title?.includes('coins'))
+            ) {
+              return {
+                ...item,
+                title: 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks',
+                category: 'FINANCIAL'
+              };
+            }
+            return item;
+          });
+        }
+      }
     } catch (e) {
       console.error('Failed to load safety checklist:', e);
     }
@@ -37,6 +62,11 @@ export default function GoBagChecklist({ onBack }) {
 
   const toggleItem = (id) => {
     setItems(items.map(i => i.id === id ? { ...i, checked: !i.checked } : i));
+  };
+
+  const deleteItem = (id, e) => {
+    e.stopPropagation();
+    setItems(items.filter(i => i.id !== id));
   };
 
   const addCustomItem = () => {
@@ -107,6 +137,7 @@ export default function GoBagChecklist({ onBack }) {
             style={{
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: 12,
               padding: '12px 16px',
               borderRadius: 'var(--radius-sm)',
@@ -117,32 +148,55 @@ export default function GoBagChecklist({ onBack }) {
               transition: 'background-color 0.15s ease'
             }}
           >
-            <div
-              style={{
-                width: 22,
-                height: 22,
-                borderRadius: 6,
-                border: '1.5px solid',
-                borderColor: item.checked ? 'var(--google-green)' : 'var(--border-subtle)',
-                background: item.checked ? 'var(--google-green)' : 'transparent',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}
-            >
-              {item.checked && <Check size={14} color="#ffffff" />}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1 }}>
+              <div
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 6,
+                  border: '1.5px solid',
+                  borderColor: item.checked ? 'var(--google-green)' : 'var(--border-subtle)',
+                  background: item.checked ? 'var(--google-green)' : 'transparent',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                {item.checked && <Check size={14} color="#ffffff" />}
+              </div>
+              <span
+                style={{
+                  fontSize: '13.5px',
+                  color: item.checked ? 'var(--text-tertiary)' : 'var(--text-primary)',
+                  textDecoration: item.checked ? 'line-through' : 'none',
+                  lineHeight: 1.45
+                }}
+              >
+                {item.title}
+              </span>
             </div>
-            <span
-              style={{
-                fontSize: '14px',
-                color: item.checked ? 'var(--text-tertiary)' : 'var(--text-primary)',
-                textDecoration: item.checked ? 'line-through' : 'none',
-                lineHeight: 1.4
-              }}
-            >
-              {item.title}
-            </span>
+
+            {item.category === 'CUSTOM' && (
+              <button
+                type="button"
+                onClick={(e) => deleteItem(item.id, e)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-tertiary)',
+                  cursor: 'pointer',
+                  padding: '4px',
+                  borderRadius: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+                title="Remove item"
+              >
+                <Trash2 size={15} />
+              </button>
+            )}
           </div>
         ))}
       </div>

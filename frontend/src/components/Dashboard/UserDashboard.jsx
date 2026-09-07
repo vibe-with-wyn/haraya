@@ -15,7 +15,7 @@ export default function UserDashboard({ onNavigate }) {
         setEvidenceCount(Array.isArray(items) ? items.length : 0);
       }
 
-      const savedChecklist = localStorage.getItem('haraya_safety_checklist');
+      const savedChecklist = localStorage.getItem('haraya_safety_checklist_v2') || localStorage.getItem('haraya_safety_checklist');
       if (savedChecklist) {
         const list = JSON.parse(savedChecklist);
         if (Array.isArray(list) && list.length > 0) {
