@@ -194,10 +194,10 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
         }}
       >
         <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginBottom: 12 }}>
             <div
               onClick={handleLogoSecretClick}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', userSelect: 'none' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', userSelect: 'none', flexShrink: 0 }}
               title="Quick Notes"
             >
               <div
@@ -209,23 +209,26 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
                   color: 'var(--google-yellow)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
+                  flexShrink: 0
                 }}
               >
                 <StickyNote size={18} />
               </div>
-              <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <span className="quick-notes-brand-text" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
                 Quick Notes
               </span>
             </div>
 
             <button
               onClick={() => setIsCreating(true)}
-              className="btn btn-primary"
-              style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '34px' }}
+              className="btn btn-primary quick-notes-new-btn"
+              style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '34px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+              title="Create New Note"
+              aria-label="New Note"
             >
-              <Plus size={15} />
-              <span>New Note</span>
+              <Plus size={16} />
+              <span className="quick-notes-btn-text">New Note</span>
             </button>
           </div>
 

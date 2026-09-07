@@ -1249,3 +1249,33 @@ html, body {
     transform: none !important;
   }
 }
+
+@media (max-width: 420px) {
+  .quick-notes-brand-text {
+    display: none !important;
+  }
+}
+
+@media (max-width: 300px) {
+  .brand-title {
+    display: none !important;
+  }
+}
+
+@media (max-width: 200px) {
+  .quick-notes-btn-text {
+    display: none !important;
+  }
+
+  .quick-notes-new-btn {
+    padding: 0 !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+  }
+}
+
+
