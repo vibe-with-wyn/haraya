@@ -98,9 +98,20 @@ export class CryptoService {
   /**
    * Generates SHA-256 digital fingerprint hash for electronic evidence integrity
    */
-  static async generateSha256Hash(bufferOrString) {
-    const encoder = new TextEncoder();
-    const buffer = typeof bufferOrString === 'string' ? encoder.encode(bufferOrString) : bufferOrString;
+  static async generateSha256Hash(input) {
+    let buffer;
+    if (typeof input === 'string') {
+      buffer = new TextEncoder().encode(input);
+    } else if (input instanceof Blob) {
+      buffer = await input.arrayBuffer();
+    } else if (input instanceof ArrayBuffer) {
+      buffer = input;
+    } else if (ArrayBuffer.isView(input)) {
+      buffer = input.buffer;
+    } else {
+      buffer = new TextEncoder().encode(String(input));
+    }
+
     const hashBuffer = await window.crypto.subtle.digest('SHA-256', buffer);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');

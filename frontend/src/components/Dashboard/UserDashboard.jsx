@@ -147,7 +147,7 @@ export default function UserDashboard({ onNavigate }) {
           Your Safety Tools
         </h2>
         <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-          Encrypted on Device
+          100% Private on Device
         </span>
       </div>
 
@@ -159,12 +159,12 @@ export default function UserDashboard({ onNavigate }) {
               <Lock size={22} />
             </div>
             <span className="brand-badge" style={{ background: 'transparent', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
-              {evidenceCount > 0 ? `${evidenceCount} Protected` : 'Saved Files'}
+              {evidenceCount > 0 ? `${evidenceCount} Saved` : 'Saved Files'}
             </span>
           </div>
           <div className="card-title">Private Evidence Locker</div>
           <p className="card-desc">
-            Keep screenshots, photos, and voice notes safe on your phone with recorded dates and digital hash codes.
+            Keep screenshots, photos, and voice notes safe on your phone with recorded dates and proof of authenticity.
           </p>
           <div style={{ fontSize: '12.5px', color: 'var(--google-blue)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginTop: 'auto' }}>
             <span>Open Locker &rarr;</span>
