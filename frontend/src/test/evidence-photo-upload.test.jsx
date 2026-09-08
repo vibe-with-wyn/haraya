@@ -82,7 +82,7 @@ describe('Item 1: Photo / Screenshot Upload in Private Evidence Locker', () => {
 
     // Verify success banner appears
     await waitFor(() => {
-      expect(screen.getByText(/✓ Verified Authentic: This record is original and has not been modified\./i)).toBeInTheDocument();
+      expect(screen.getByText(/Verified Authentic: This record is original and has not been modified\./i)).toBeInTheDocument();
     });
   });
 });

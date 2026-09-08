@@ -168,7 +168,7 @@ describe('Private Evidence Locker Production & Edge-Case Test Suite', () => {
       fireEvent.click(verifyBtn);
 
       await waitFor(() => {
-        expect(screen.getByText(/Warning: This record may have been changed or modified/i)).toBeInTheDocument();
+        expect(screen.getByText(/Warning: Digital integrity mismatch\. This record may have been altered or modified\./i)).toBeInTheDocument();
       });
     });
   });
@@ -220,9 +220,7 @@ describe('Private Evidence Locker Production & Edge-Case Test Suite', () => {
    * 5. Record Deletion & Dossier Export
    * ------------------------------------------------------------------ */
   describe('Record Deletion & Official Report Export', () => {
-    it('deletes an evidence item when confirmed', async () => {
-      window.confirm = vi.fn().mockReturnValue(true);
-
+    it('opens confirmation modal and deletes evidence item when confirmed', async () => {
       localStorage.setItem('haraya_evidence_items_v2', JSON.stringify([
         { id: 'ev-del-1', title: 'Item To Delete', type: 'NOTE', notes: 'delete me', sha256: '123' }
       ]));
@@ -230,8 +228,17 @@ describe('Private Evidence Locker Production & Edge-Case Test Suite', () => {
       render(<LockerView onBack={vi.fn()} />);
       expect(screen.getByText('Item To Delete')).toBeInTheDocument();
 
+      // Click delete trash icon
       const deleteBtn = screen.getByTitle('Delete record');
       fireEvent.click(deleteBtn);
+
+      // Verify custom confirmation dialog appears
+      expect(screen.getByText(/Permanently Delete Record\?/i)).toBeInTheDocument();
+      expect(screen.getByText(/This record and its digital verification code will be permanently removed/i)).toBeInTheDocument();
+
+      // Click confirm delete button
+      const confirmDeleteBtn = screen.getByRole('button', { name: /Delete Permanently/i });
+      fireEvent.click(confirmDeleteBtn);
 
       await waitFor(() => {
         expect(screen.queryByText('Item To Delete')).not.toBeInTheDocument();
@@ -239,15 +246,16 @@ describe('Private Evidence Locker Production & Edge-Case Test Suite', () => {
       expect(screen.getByText('Saved Evidence Records (0)')).toBeInTheDocument();
     });
 
-    it('alerts user if attempting to export report when 0 records exist', () => {
-      window.alert = vi.fn();
-
+    it('displays custom info modal when attempting to export with 0 records', () => {
       render(<LockerView onBack={vi.fn()} />);
 
       const exportBtn = screen.getByRole('button', { name: /Download Evidence Report/i });
       fireEvent.click(exportBtn);
 
-      expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('No evidence records saved yet'));
+      // Verify custom info modal appears
+      expect(screen.getByRole('heading', { name: /No Evidence Records Saved Yet/i })).toBeInTheDocument();
+      expect(screen.getByText(/No evidence records saved yet\. Add your first record to generate an official evidence report\./i)).toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: /Add New Evidence/i }).length).toBeGreaterThanOrEqual(2);
     });
   });
 });
