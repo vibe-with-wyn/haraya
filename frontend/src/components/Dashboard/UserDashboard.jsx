@@ -60,13 +60,13 @@ export default function UserDashboard({ onNavigate }) {
   };
 
   return (
-    <div style={{ padding: 'clamp(12px, 3.5vw, 20px) clamp(12px, 3.5vw, 20px) 30px clamp(12px, 3.5vw, 20px)', maxWidth: '840px', margin: '0 auto' }}>
+    <div className="dashboard-container">
       {/* Top Security Status Badge */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--google-blue-surface)', padding: '10px 14px', borderRadius: 'var(--radius-md)', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div className="dashboard-security-banner">
+        <div className="dashboard-security-info">
           <ShieldCheck size={18} color="var(--google-blue)" style={{ flexShrink: 0 }} />
           <div>
-            <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--google-blue)' }}>
+            <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--google-blue)' }}>
               Private Session Active
             </div>
             <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
@@ -80,30 +80,14 @@ export default function UserDashboard({ onNavigate }) {
       </div>
 
       {/* Emergency SOS Banner Card - One Tap Silent SMS */}
-      <div
-        onClick={handleOneTapSos}
-        style={{
-          background: 'linear-gradient(135deg, #d93025, #b31412)',
-          color: '#ffffff',
-          borderRadius: 'var(--radius-md)',
-          padding: 'clamp(14px, 4vw, 20px)',
-          marginBottom: 16,
-          boxShadow: 'var(--shadow-md)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          cursor: 'pointer',
-          transition: 'transform 0.15s ease',
-          gap: 12
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Send size={22} color="#ffffff" />
+      <div className="dashboard-sos-card" onClick={handleOneTapSos}>
+        <div className="dashboard-sos-main">
+          <div className="dashboard-sos-icon">
+            <Send size={20} color="#ffffff" />
           </div>
           <div>
-            <div style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', fontWeight: 700 }}>One-Tap Emergency SOS Message</div>
-            <div style={{ fontSize: 'clamp(12px, 3vw, 13px)', opacity: 0.9 }}>
+            <div className="dashboard-sos-title">One-Tap Emergency SOS Message</div>
+            <div className="dashboard-sos-subtitle">
               {hasContacts
                 ? `Tap to immediately send distress SMS with live GPS to ${contacts[0].name} (${contacts[0].phone || 'Primary'})`
                 : 'Tap to send emergency distress SMS with live GPS (Fallback: 911)'}
@@ -111,32 +95,17 @@ export default function UserDashboard({ onNavigate }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, background: 'rgba(255,255,255,0.22)', padding: '8px 16px', borderRadius: 'var(--radius-pill)', fontSize: '13px', fontWeight: 600 }}>
+        <div className="dashboard-sos-action">
           <Send size={14} />
           <span>Send SMS</span>
         </div>
       </div>
 
       {/* Trusted Contacts & GPS Dispatcher Trigger */}
-      <div
-        onClick={() => onNavigate('sos')}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-sm)',
-          padding: '10px 16px',
-          marginBottom: 20,
-          cursor: 'pointer',
-          flexWrap: 'wrap',
-          gap: 10
-        }}
-      >
+      <div className="dashboard-contacts-bar" onClick={() => onNavigate('sos')}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <Users size={16} color={hasContacts ? 'var(--google-green)' : 'var(--google-yellow)'} />
-          <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
+          <span style={{ fontSize: '12.5px', color: 'var(--text-primary)' }}>
             {hasContacts ? (
               <>
                 Contacts (<strong>{contacts.length}</strong>):{' '}
@@ -151,9 +120,9 @@ export default function UserDashboard({ onNavigate }) {
             )}
           </span>
         </div>
-        <span style={{ fontSize: '12.5px', color: 'var(--google-blue)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ fontSize: '12px', color: 'var(--google-blue)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
           <span>Live GPS & Dispatcher</span>
-          <ArrowUpRight size={14} />
+          <ArrowUpRight size={13} />
         </span>
       </div>
 
