@@ -376,22 +376,17 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
                         ))}
                       </div>
 
-                      {/* 1-Tap Action Links & Close Button Row */}
-                      <div
-                        style={{
-                          borderTop: '1px solid var(--border-divider)',
-                          paddingTop: 12,
-                          marginTop: 4,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: 10
-                        }}
-                      >
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-                          {opt.actions &&
-                            opt.actions.map((act, actIdx) => {
+                      {/* 1-Tap Action Links */}
+                      {opt.actions && opt.actions.length > 0 && (
+                        <div
+                          style={{
+                            borderTop: '1px solid var(--border-divider)',
+                            paddingTop: 12,
+                            marginTop: 4
+                          }}
+                        >
+                          <div className="guide-actions-list">
+                            {opt.actions.map((act, actIdx) => {
                               const IconComponent = act.icon || Shield;
                               return (
                                 <button
@@ -401,40 +396,16 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
                                     e.stopPropagation();
                                     handleActionClick(act);
                                   }}
-                                  className={`btn ${act.variant === 'primary' ? 'btn-primary' : 'btn-secondary'}`}
-                                  style={{
-                                    padding: '5px 12px',
-                                    fontSize: '12px',
-                                    minHeight: '32px',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: 5
-                                  }}
+                                  className={`btn guide-action-btn ${act.variant === 'primary' ? 'btn-primary' : 'btn-secondary'}`}
                                 >
-                                  <IconComponent size={13} />
+                                  <IconComponent size={14} />
                                   <span>{act.label}</span>
                                 </button>
                               );
                             })}
+                          </div>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedIssue(null);
-                          }}
-                          className="btn btn-secondary"
-                          style={{
-                            padding: '4px 10px',
-                            fontSize: '11.5px',
-                            minHeight: '28px',
-                            color: 'var(--text-secondary)'
-                          }}
-                        >
-                          Close Guide
-                        </button>
-                      </div>
+                      )}
                     </div>
                   )}
                 </div>

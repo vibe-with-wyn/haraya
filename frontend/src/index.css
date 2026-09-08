@@ -834,6 +834,37 @@ html, body {
   }
 }
 
+.guide-actions-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.guide-action-btn {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .guide-actions-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .guide-action-btn {
+    width: 100%;
+    min-height: 38px;
+    font-size: 13px;
+    justify-content: center;
+  }
+}
+
 .card-icon-wrapper {
   width: 44px;
   height: 44px;
