@@ -1,0 +1,52 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="appBgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fdf8e2" />
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="512" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f9ab00" />
+      <stop offset="100%" stop-color="#e37400" />
+    </linearGradient>
+    <filter id="softShadow" x="30" y="30" width="452" height="452" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Base Icon Squircle Canvas -->
+  <rect width="512" height="512" rx="115" fill="url(#appBgGrad)" />
+
+  <!-- Notepad Body with Shadow -->
+  <g filter="url(#softShadow)">
+    <rect x="56" y="56" width="400" height="400" rx="42" fill="#ffffff" stroke="#e8eaed" stroke-width="4" />
+    
+    <!-- Classic Warm Amber Top Binding -->
+    <path d="M56 98C56 74.804 74.804 56 98 56H414C437.196 56 456 74.804 456 98V132H56V98Z" fill="url(#headerGrad)" />
+    
+    <!-- Top Binding Stitching / Perforations -->
+    <circle cx="112" cy="94" r="6" fill="#ffffff" opacity="0.8" />
+    <circle cx="184" cy="94" r="6" fill="#ffffff" opacity="0.8" />
+    <circle cx="256" cy="94" r="6" fill="#ffffff" opacity="0.8" />
+    <circle cx="328" cy="94" r="6" fill="#ffffff" opacity="0.8" />
+    <circle cx="400" cy="94" r="6" fill="#ffffff" opacity="0.8" />
+
+    <!-- Classic Yellow/Red Left Margin Rule -->
+    <line x1="130" y1="132" x2="130" y2="452" stroke="#f28b82" stroke-width="5" stroke-opacity="0.65" />
+
+    <!-- Clean Ruled Horizontal Lines -->
+    <line x1="160" y1="190" x2="410" y2="190" stroke="#d2e3fc" stroke-width="8" stroke-linecap="round" />
+    <line x1="160" y1="246" x2="410" y2="246" stroke="#d2e3fc" stroke-width="8" stroke-linecap="round" />
+    <line x1="160" y1="302" x2="380" y2="302" stroke="#d2e3fc" stroke-width="8" stroke-linecap="round" />
+    <line x1="160" y1="358" x2="340" y2="358" stroke="#d2e3fc" stroke-width="8" stroke-linecap="round" />
+    <line x1="160" y1="414" x2="260" y2="414" stroke="#d2e3fc" stroke-width="8" stroke-linecap="round" />
+
+    <!-- Sleek Pencil Icon Accent in Lower Right -->
+    <g transform="translate(340, 340) rotate(-45) scale(1.4)">
+      <rect x="0" y="0" width="16" height="48" rx="4" fill="#fbbc04" />
+      <polygon points="0,48 16,48 8,62" fill="#d7ccc8" />
+      <polygon points="6,58 10,58 8,62" fill="#3c4043" />
+      <rect x="0" y="0" width="16" height="10" rx="3" fill="#ea4335" />
+      <rect x="0" y="10" width="16" height="4" fill="#bdc1c6" />
+    </g>
+  </g>
+</svg>

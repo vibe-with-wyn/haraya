@@ -1,17 +1,40 @@
 {
-  "short_name": "Daily Notes",
-  "name": "Daily Notes & Calculator",
+  "id": "/?app=notes",
+  "name": "Notes",
+  "short_name": "Notes",
+  "description": "Simple offline notes and checklist.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/notes-icon.svg",
       "type": "image/svg+xml",
       "sizes": "any",
       "purpose": "any maskable"
     }
-  ],
-  "start_url": "/",
-  "background_color": "#ffffff",
-  "theme_color": "#1a73e8",
-  "display": "standalone",
-  "orientation": "portrait"
+  ]
 }
