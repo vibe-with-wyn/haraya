@@ -228,7 +228,7 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
   };
 
   return (
-    <div style={{ maxWidth: '840px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 36px clamp(10px, 2.5vw, 18px)' }}>
+    <div style={{ maxWidth: '840px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 80px clamp(10px, 2.5vw, 18px)' }}>
       {/* Back Navigation Button */}
       {onBack && (
         <button
@@ -242,19 +242,17 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
       )}
 
       {/* Navigation tabs */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+      <div className="guide-nav-tabs">
         <button
-          className={`btn ${activeTab === 'triage' ? 'btn-primary' : 'btn-secondary'}`}
+          className={`btn guide-nav-tab-btn ${activeTab === 'triage' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('triage')}
-          style={{ flex: 1, minHeight: '36px', fontSize: '13px', padding: '7px 12px' }}
         >
           <Compass size={15} />
           <span>Step-by-Step Guide</span>
         </button>
         <button
-          className={`btn ${activeTab === 'chat' ? 'btn-primary' : 'btn-secondary'}`}
+          className={`btn guide-nav-tab-btn ${activeTab === 'chat' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('chat')}
-          style={{ flex: 1, minHeight: '36px', fontSize: '13px', padding: '7px 12px' }}
         >
           <Bot size={15} />
           <span>Ask Questions</span>
