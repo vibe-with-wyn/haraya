@@ -541,17 +541,17 @@ export default function SosModal({ onClose }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '12px 16px',
+                  padding: '12px 14px',
                   textDecoration: 'none',
                   color: 'inherit',
                   background: 'var(--bg-primary)',
                   borderTop: idx > 0 ? '1px solid var(--border-divider)' : 'none',
                   transition: 'background-color 0.15s ease',
-                  gap: 12
+                  gap: 10
                 }}
               >
                 {/* Left: Icon Badge + Name */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
                   <div
                     style={{
                       width: 36,
@@ -568,20 +568,19 @@ export default function SosModal({ onClose }) {
                     <Phone size={16} />
                   </div>
 
-                  <div style={{ minWidth: 0 }}>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <div
                       style={{
-                        fontSize: '13.5px',
+                        fontSize: '13px',
                         fontWeight: 600,
                         color: 'var(--text-primary)',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis'
+                        lineHeight: 1.35,
+                        wordBreak: 'break-word'
                       }}
                     >
                       {h.name}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
                       <span
                         className="brand-badge"
                         style={{
@@ -603,13 +602,13 @@ export default function SosModal({ onClose }) {
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 6,
-                    padding: '6px 14px',
+                    gap: 5,
+                    padding: '6px 12px',
                     borderRadius: 'var(--radius-pill)',
                     background: isEmergency911 ? 'var(--google-red-surface)' : 'var(--bg-surface-variant)',
                     color: isEmergency911 ? 'var(--google-red)' : 'var(--google-blue)',
                     fontWeight: 700,
-                    fontSize: '13.5px',
+                    fontSize: '13px',
                     flexShrink: 0,
                     border: '1px solid var(--border-subtle)'
                   }}
