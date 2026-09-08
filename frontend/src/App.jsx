@@ -212,7 +212,7 @@ export default function App() {
             )}
 
             {dashboardTab === 'triage' && (
-              <TriageWizard language={language} onBack={() => setDashboardTab('home')} />
+              <TriageWizard language={language} onBack={() => setDashboardTab('home')} onNavigate={(tab) => setDashboardTab(tab)} />
             )}
 
             {dashboardTab === 'directory' && (
