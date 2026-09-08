@@ -150,10 +150,12 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
         </section>
 
         {/* 24-Hour Barangay Protection Order (BPO) Guide */}
-        <section style={{ width: '100%', maxWidth: '1120px', margin: '50px auto 30px auto', background: 'var(--bg-surface)', borderRadius: '20px', padding: '36px 32px', border: '1px solid var(--border-subtle)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-            <BookOpen size={22} color="var(--google-blue)" />
-            <h2 style={{ fontSize: '20px', fontWeight: 500, color: 'var(--text-primary)' }}>
+        <section style={{ width: '100%', maxWidth: '1120px', margin: '50px auto 30px auto', background: 'var(--bg-surface)', borderRadius: '20px', padding: 'clamp(20px, 4vw, 36px) clamp(16px, 3.5vw, 32px)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <BookOpen size={20} />
+            </div>
+            <h2 style={{ fontSize: 'clamp(18px, 4vw, 21px)', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               How to Get an Immediate 24-Hour Protection Order
             </h2>
           </div>
@@ -175,10 +177,12 @@ export default function LandingPage({ language, onEnterStealth, onOpenDashboard 
         </section>
 
         {/* PWA Installation Guide */}
-        <section style={{ width: '100%', maxWidth: '1120px', margin: '0 auto 40px auto', background: 'var(--bg-surface)', borderRadius: '20px', padding: '32px', border: '1px solid var(--border-subtle)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <Smartphone size={22} color="var(--google-blue)" />
-            <h2 style={{ fontSize: '20px', fontWeight: 500, color: 'var(--text-primary)' }}>
+        <section style={{ width: '100%', maxWidth: '1120px', margin: '0 auto 40px auto', background: 'var(--bg-surface)', borderRadius: '20px', padding: 'clamp(20px, 4vw, 32px) clamp(16px, 3.5vw, 32px)', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Smartphone size={20} />
+            </div>
+            <h2 style={{ fontSize: 'clamp(18px, 4vw, 21px)', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               Add to Your Phone Secretly
             </h2>
           </div>

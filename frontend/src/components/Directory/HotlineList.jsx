@@ -81,10 +81,12 @@ export default function HotlineList({ onBack }) {
       </div>
 
       {/* 24-Hour BPO (Barangay Protection Order) Step-by-Step Guide */}
-      <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '24px', boxShadow: 'var(--shadow-sm)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-          <Shield size={22} color="var(--google-blue)" />
-          <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>How to Get an Immediate 24-Hour Protection Order</h3>
+      <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'clamp(16px, 3.5vw, 24px)', boxShadow: 'var(--shadow-sm)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+          <div style={{ width: 38, height: 38, borderRadius: '50%', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Shield size={20} />
+          </div>
+          <h3 style={{ fontSize: 'clamp(16px, 3.5vw, 18px)', fontWeight: 700, margin: 0 }}>How to Get an Immediate 24-Hour Protection Order</h3>
         </div>
         <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: 16 }}>
           Under Philippine law (RA 9262), your local Barangay Captain or official is required to issue a protection order within <strong>24 hours</strong> of your request. It is 100% free.

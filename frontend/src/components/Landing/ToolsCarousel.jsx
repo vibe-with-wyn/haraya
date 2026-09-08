@@ -155,33 +155,30 @@ export default function ToolsCarousel({ onOpenDashboard }) {
         </div>
 
         {/* Card Footer Actions */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 24, paddingTop: 14, borderTop: '1px solid var(--border-divider)', flexWrap: 'wrap', gap: 10 }}>
+        <div className="carousel-footer-actions">
           <button
-            className="btn btn-primary"
+            className="btn btn-primary carousel-cta-btn"
             onClick={onOpenDashboard}
-            style={{ padding: '8px 18px', fontSize: '13.5px' }}
           >
             <span>{currentTool.actionText}</span>
             <ArrowRight size={15} />
           </button>
 
           {/* Navigation Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="carousel-nav-controls">
             <button
               onClick={prevSlide}
-              className="btn btn-secondary"
-              style={{ width: 40, height: 40, padding: 0, borderRadius: '50%' }}
+              className="btn btn-secondary carousel-arrow-btn"
               aria-label="Previous safety tool"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </button>
             <button
               onClick={nextSlide}
-              className="btn btn-secondary"
-              style={{ width: 40, height: 40, padding: 0, borderRadius: '50%' }}
+              className="btn btn-secondary carousel-arrow-btn"
               aria-label="Next safety tool"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
           </div>
         </div>
