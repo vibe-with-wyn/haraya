@@ -670,18 +670,6 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
   return (
     <div className="locker-container">
-      {/* Back Navigation Button */}
-      {onBack && (
-        <button
-          onClick={onBack}
-          className="btn btn-secondary"
-          style={{ marginBottom: 10, padding: '5px 12px', fontSize: '12.5px', minHeight: '30px' }}
-        >
-          <ArrowLeft size={14} />
-          <span>Back to Dashboard</span>
-        </button>
-      )}
-
       {/* Header */}
       <div className="locker-header-container">
         <div className="locker-header-info">

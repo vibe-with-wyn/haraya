@@ -80,18 +80,6 @@ export default function GoBagChecklist({ onBack }) {
 
   return (
     <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
-      {/* Back Navigation Button */}
-      {onBack && (
-        <button
-          onClick={onBack}
-          className="btn btn-secondary"
-          style={{ marginBottom: 16, padding: '6px 14px', fontSize: '13px' }}
-        >
-          <ArrowLeft size={15} />
-          <span>Back to Dashboard</span>
-        </button>
-      )}
-
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
           Escape & Go-Bag Checklist

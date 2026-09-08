@@ -229,18 +229,6 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
 
   return (
     <div style={{ maxWidth: '840px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 80px clamp(10px, 2.5vw, 18px)' }}>
-      {/* Back Navigation Button */}
-      {onBack && (
-        <button
-          onClick={onBack}
-          className="btn btn-secondary"
-          style={{ marginBottom: 12, padding: '5px 12px', fontSize: '12.5px', minHeight: '30px' }}
-        >
-          <ArrowLeft size={14} />
-          <span>Back to Dashboard</span>
-        </button>
-      )}
-
       {/* Navigation tabs */}
       <div className="guide-nav-tabs">
         <button

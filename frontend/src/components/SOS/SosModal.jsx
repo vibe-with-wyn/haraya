@@ -100,18 +100,6 @@ export default function SosModal({ onClose }) {
 
   return (
     <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
-      {/* Back Navigation Button */}
-      {onClose && (
-        <button
-          onClick={onClose}
-          className="btn btn-secondary"
-          style={{ marginBottom: 16, padding: '6px 14px', fontSize: '13px' }}
-        >
-          <ArrowLeft size={15} />
-          <span>Back to Dashboard</span>
-        </button>
-      )}
-
       {/* Header Banner */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18, flexWrap: 'wrap', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
