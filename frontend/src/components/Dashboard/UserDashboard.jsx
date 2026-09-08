@@ -10,7 +10,7 @@ export default function UserDashboard({ onNavigate }) {
 
   useEffect(() => {
     try {
-      const savedEvidence = localStorage.getItem('haraya_evidence_items');
+      const savedEvidence = localStorage.getItem('haraya_evidence_items_v2') || localStorage.getItem('haraya_evidence_items');
       if (savedEvidence) {
         const items = JSON.parse(savedEvidence);
         setEvidenceCount(Array.isArray(items) ? items.length : 0);

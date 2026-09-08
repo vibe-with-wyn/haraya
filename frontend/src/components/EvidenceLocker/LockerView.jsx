@@ -29,6 +29,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { CryptoService } from '../../domain/crypto/crypto.service';
+import { EvidenceStorageService } from '../../domain/evidence/evidence-storage.service';
 import CustomSelect from '../common/CustomSelect';
 
 const STORAGE_KEY = 'haraya_evidence_items_v2';
@@ -48,36 +49,84 @@ const FILTER_TABS = [
   { value: 'NOTE', label: 'Incident Statements' }
 ];
 
-const DEFAULT_ITEMS = [
-  {
-    id: 'demo-1',
-    title: 'Harassment & Threat Messages (FB Messenger)',
-    type: 'IMAGE',
-    incidentDate: '2026-09-02 21:15',
-    timestamp: 'Sep 2, 2026, 9:20 PM',
-    perpetrator: 'Mark Reyes (@markreyes_ph)',
-    platform: 'Facebook Messenger',
-    sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    notes: 'Threatened to leak private photos and showed up outside the apartment unannounced.',
-    fileName: 'Messenger_Screenshot_20260902.png',
-    size: '142.5 KB',
-    verified: true
-  }
-];
+const DEFAULT_ITEMS = [];
+
+/**
+ * Resizes and compresses image files before storing as Base64 to prevent storage quota exhaustion.
+ * @param {File} file
+ * @param {number} maxDimension
+ * @param {number} quality
+ * @returns {Promise<{ dataUrl: string, sizeKb: string }>}
+ */
+const compressImageFile = (file, maxDimension = 1200, quality = 0.85) => {
+  return new Promise((resolve) => {
+    if (!file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        resolve({
+          dataUrl: e.target.result,
+          sizeKb: (file.size / 1024).toFixed(1) + ' KB'
+        });
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxDimension || height > maxDimension) {
+          if (width > height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const approxSizeKb = ((dataUrl.length * 3) / 4 / 1024).toFixed(1) + ' KB';
+        resolve({ dataUrl, sizeKb: approxSizeKb });
+      };
+      img.onerror = () => {
+        resolve({
+          dataUrl: event.target.result,
+          sizeKb: (file.size / 1024).toFixed(1) + ' KB'
+        });
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+};
 
 export default function LockerView({ onBack }) {
+  // Synchronous initial state from localStorage, enriched asynchronously by IndexedDB
   const [items, setItems] = useState(() => {
-    try {
-      // Legacy migration
-      const legacy = localStorage.getItem('haraya_evidence_items');
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-      if (legacy) return JSON.parse(legacy);
-    } catch (e) {
-      console.error('Failed to load saved evidence:', e);
-    }
-    return DEFAULT_ITEMS;
+    return EvidenceStorageService.loadFromLocalStorage();
   });
+
+  // Load from IndexedDB on mount
+  useEffect(() => {
+    EvidenceStorageService.getAll().then((loaded) => {
+      if (Array.isArray(loaded)) {
+        setItems(loaded);
+      }
+    }).catch((err) => {
+      console.warn('Error loading from IndexedDB:', err);
+    });
+  }, []);
 
   // Form states
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -95,6 +144,8 @@ export default function LockerView({ onBack }) {
   const [selectedFileName, setSelectedFileName] = useState('');
   const [selectedFileSize, setSelectedFileSize] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [storageError, setStorageError] = useState('');
+  const [dismissIncognitoTip, setDismissIncognitoTip] = useState(false);
 
   // Audio recording states
   const [isRecording, setIsRecording] = useState(false);
@@ -114,28 +165,37 @@ export default function LockerView({ onBack }) {
   const [verificationResult, setVerificationResult] = useState(null);
   const [copiedHashId, setCopiedHashId] = useState(null);
 
-  // Persist items
+  // Persist items with storage quota safety
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      setStorageError('');
     } catch (e) {
-      console.error('Failed to persist evidence items:', e);
+      console.error('Storage quota exceeded or storage error:', e);
+      setStorageError('Device storage limit reached. Please export your evidence report and delete older items.');
     }
   }, [items]);
 
-  // Handle File Selection with Base64 Preview
-  const handleFileChange = (e) => {
+  // Handle File Selection with Base64 Preview and Image Compression
+  const handleFileChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     setSelectedFileName(file.name);
-    setSelectedFileSize((file.size / 1024).toFixed(1) + ' KB');
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      setSelectedFileData(event.target.result);
-    };
-    reader.readAsDataURL(file);
+    try {
+      const { dataUrl, sizeKb } = await compressImageFile(file);
+      setSelectedFileData(dataUrl);
+      setSelectedFileSize(sizeKb);
+    } catch (err) {
+      console.error('Error reading file:', err);
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setSelectedFileData(event.target.result);
+        setSelectedFileSize((file.size / 1024).toFixed(1) + ' KB');
+      };
+      reader.readAsDataURL(file);
+    }
 
     if (!title) {
       setTitle(file.name.replace(/\.[^/.]+$/, ''));
@@ -233,6 +293,7 @@ export default function LockerView({ onBack }) {
         verified: true
       };
 
+      await EvidenceStorageService.save(newItem);
       setItems([newItem, ...items]);
 
       // Reset form
@@ -253,9 +314,10 @@ export default function LockerView({ onBack }) {
     }
   };
 
-  const handleDelete = (id, e) => {
+  const handleDelete = async (id, e) => {
     if (e) e.stopPropagation();
     if (window.confirm('Are you sure you want to permanently delete this evidence item from your device?')) {
+      await EvidenceStorageService.delete(id);
       setItems(items.filter((item) => item.id !== id));
       if (inspectingItem?.id === id) {
         setInspectingItem(null);
@@ -294,6 +356,11 @@ export default function LockerView({ onBack }) {
 
   // Export Court-Ready Dossier
   const handleExportDossier = () => {
+    if (items.length === 0) {
+      alert('No evidence records saved yet. Add your first record to generate an official evidence report.');
+      return;
+    }
+
     const dossierText = `================================================================================
 OFFICIAL INCIDENT EVIDENCE REPORT
 For Barangay VAW Desks, Public Attorney's Office (PAO), or Police Assistance
@@ -410,6 +477,70 @@ END OF OFFICIAL EVIDENCE DOSSIER
           </button>
         </div>
       </div>
+
+      {/* Storage Quota Warning Alert if applicable */}
+      {storageError && (
+        <div
+          style={{
+            background: 'var(--google-yellow-surface)',
+            border: '1px solid rgba(251, 188, 4, 0.4)',
+            borderRadius: 'var(--radius-md)',
+            padding: '12px 16px',
+            marginBottom: 16,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10
+          }}
+        >
+          <AlertCircle size={18} color="#b06000" style={{ flexShrink: 0 }} />
+          <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
+            {storageError}
+          </span>
+        </div>
+      )}
+
+      {/* Incognito / Private Browsing Safety Reminder Banner */}
+      {!dismissIncognitoTip && (
+        <div
+          style={{
+            background: 'var(--google-blue-surface)',
+            border: '1px solid rgba(26, 115, 232, 0.25)',
+            borderRadius: 'var(--radius-md)',
+            padding: '12px 16px',
+            marginBottom: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 10
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
+            <ShieldCheck size={18} color="var(--google-blue)" style={{ flexShrink: 0 }} />
+            <div style={{ fontSize: '12.5px', color: 'var(--text-primary)', lineHeight: 1.4 }}>
+              <strong>Private Browsing Reminder:</strong> If you are using a Private or Incognito tab, tap <strong>Download Evidence Report</strong> before closing your browser to keep an offline copy.
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <button
+              onClick={handleExportDossier}
+              className="btn btn-primary"
+              style={{ padding: '4px 10px', fontSize: '12px', minHeight: '28px' }}
+            >
+              <Download size={13} />
+              <span>Download Backup</span>
+            </button>
+            <button
+              onClick={() => setDismissIncognitoTip(true)}
+              style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 4 }}
+              title="Dismiss tip"
+              aria-label="Dismiss private browsing reminder"
+            >
+              <X size={15} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Add Evidence Modal */}
       {isFormOpen && (
