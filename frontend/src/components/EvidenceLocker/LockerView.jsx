@@ -1270,31 +1270,33 @@ END OF OFFICIAL EVIDENCE DOSSIER
               )}
 
               {/* Metadata Details Table */}
-              <div style={{ background: 'var(--bg-surface-variant)', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-sm)', padding: '10px 12px', marginBottom: 14, fontSize: '12.5px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary)' }}>Category:</span>
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inspectingItem.type}</span>
+              <div className="locker-detail-card">
+                <div className="locker-detail-row">
+                  <span className="locker-detail-label">Category:</span>
+                  <span className="locker-detail-value">{inspectingItem.type}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary)' }}>Date of Incident:</span>
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inspectingItem.incidentDate || inspectingItem.timestamp}</span>
+                <div className="locker-detail-row">
+                  <span className="locker-detail-label">Date of Incident:</span>
+                  <span className="locker-detail-value">{inspectingItem.incidentDate || inspectingItem.timestamp}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary)' }}>Person Involved:</span>
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inspectingItem.perpetrator || 'Unspecified'}</span>
+                <div className="locker-detail-row">
+                  <span className="locker-detail-label">Person Involved:</span>
+                  <span className="locker-detail-value">{inspectingItem.perpetrator || 'Unspecified'}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary)' }}>Location or App:</span>
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{inspectingItem.platform || 'General'}</span>
+                <div className="locker-detail-row">
+                  <span className="locker-detail-label">Location or App:</span>
+                  <span className="locker-detail-value">{inspectingItem.platform || 'General'}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary)' }}>Date Saved:</span>
-                  <span style={{ color: 'var(--text-primary)' }}>{inspectingItem.timestamp}</span>
+                <div className="locker-detail-row">
+                  <span className="locker-detail-label">Date Saved:</span>
+                  <span className="locker-detail-value">{inspectingItem.timestamp}</span>
                 </div>
                 {inspectingItem.fileName && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ color: 'var(--text-secondary)' }}>Attached File:</span>
-                    <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{inspectingItem.fileName} ({inspectingItem.size})</span>
+                  <div className="locker-detail-row">
+                    <span className="locker-detail-label">Attached File:</span>
+                    <span className="locker-detail-value">
+                      {inspectingItem.fileName}{inspectingItem.size ? ` (${inspectingItem.size})` : ''}
+                    </span>
                   </div>
                 )}
               </div>
@@ -1304,7 +1306,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                   Notes & Details:
                 </div>
-                <div style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.45, background: 'var(--bg-primary)', padding: '10px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)', whiteSpace: 'pre-wrap' }}>
+                <div style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.45, background: 'var(--bg-primary)', padding: '10px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                   {inspectingItem.notes}
                 </div>
               </div>
@@ -1345,6 +1347,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                       className="btn btn-secondary"
                       style={{ padding: '6px 12px', fontSize: '12px', minHeight: '32px' }}
                       title="Download saved file attachment"
+                      aria-label="Download Original File"
                     >
                       <Download size={13} />
                       <span>Download Saved File</span>
