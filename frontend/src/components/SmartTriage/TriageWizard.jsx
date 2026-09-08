@@ -228,7 +228,7 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
   };
 
   return (
-    <div style={{ maxWidth: '840px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 80px clamp(10px, 2.5vw, 18px)' }}>
+    <div style={{ maxWidth: '840px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
       {/* Navigation tabs */}
       <div className="guide-nav-tabs">
         <button

@@ -19,7 +19,7 @@ export default function HotlineList({ onBack }) {
   ];
 
   return (
-    <div style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(14px, 3.5vw, 20px)' }}>
+    <div style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
           Emergency Numbers & Barangay Help
