@@ -3,7 +3,7 @@
   "name": "Notes",
   "short_name": "Notes",
   "description": "Simple offline notes and checklist.",
-  "start_url": "/",
+  "start_url": "/?app=notes",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

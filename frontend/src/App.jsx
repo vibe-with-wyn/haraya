@@ -17,7 +17,7 @@ import SecuritySettingsModal from './components/Dashboard/SecuritySettingsModal'
 import { PinService } from './domain/crypto/pin.service';
 
 export default function App() {
-  // 1. Initialize mode with strict stealth check and persistent lockout check
+  // 1. Initialize mode: Installed PWA opens directly in Camouflage "Notes"
   const [appMode, setAppMode] = useState(() => {
     if (PinService.isLockedOut()) {
       return 'lockout';
@@ -26,6 +26,18 @@ export default function App() {
     if (savedMode === 'camouflage' || savedMode === 'lockout') {
       return savedMode;
     }
+
+    // Check if launched as an installed PWA (Standalone mode or via start_url)
+    const isStandalone =
+      (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      (typeof window !== 'undefined' && window.navigator && window.navigator.standalone === true) ||
+      (typeof window !== 'undefined' && window.location.search.includes('app=notes'));
+
+    if (isStandalone) {
+      return 'camouflage';
+    }
+
+    // Default web browser first-visit displays the landing page
     return 'landing';
   });
 
