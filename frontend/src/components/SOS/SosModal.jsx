@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Share2, AlertTriangle, Check, Copy, ShieldAlert, RotateCw, Users, Send, ExternalLink, ArrowLeft, PhoneCall, AlertCircle, Settings } from 'lucide-react';
+import { MapPin, Phone, Share2, AlertTriangle, Check, Copy, ShieldAlert, RotateCw, Users, Send, ExternalLink, ArrowLeft, PhoneCall, AlertCircle, MessageSquare, Smartphone, MessageCircle } from 'lucide-react';
 import { PHILIPPINE_HOTLINES } from '../../data/philippineData';
 import { ContactsService } from '../../domain/contacts/contacts.service';
 import CustomSelect from '../common/CustomSelect';
@@ -8,19 +8,19 @@ import ContactsModal from './ContactsModal';
 const SITUATION_OPTIONS = [
   {
     value: 'danger',
-    label: '🚨 Immediate Danger (Call PNP / 911)',
+    label: 'Immediate Danger (Call PNP / 911)',
     subLabel: 'Requests urgent police or emergency dispatch',
     text: 'EMERGENCY! I am in danger right now. Please send help or call PNP / 911 immediately. My live GPS location:'
   },
   {
     value: 'stalked',
-    label: '👁️ Being Followed / Stalked',
+    label: 'Being Followed / Stalked',
     subLabel: 'Alerts contact to stay on standby or call immediately',
     text: 'URGENT: Someone is following/stalking me. Please stay on standby or call me. My live GPS location:'
   },
   {
     value: 'pickup',
-    label: '🚗 Need Immediate Safe Pick-up',
+    label: 'Need Immediate Safe Pick-up',
     subLabel: 'Requests urgent ride away from current location',
     text: 'URGENT: I need to leave safely now. Please pick me up as soon as possible. My live GPS location:'
   }
@@ -135,7 +135,7 @@ export default function SosModal({ onClose }) {
           style={{ padding: '7px 14px', fontSize: '13px', minHeight: '36px' }}
         >
           <Users size={15} color="var(--google-blue)" />
-          <span>Contacts ({contacts.length})</span>
+          <span>Manage Contacts ({contacts.length})</span>
         </button>
       </div>
 
@@ -158,7 +158,7 @@ export default function SosModal({ onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <AlertCircle size={18} color="#b06000" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
-              <strong>911 Fallback Active:</strong> No trusted contacts set. Tap to add recipients.
+              <strong>911 Fallback Active:</strong> No trusted contacts set. Tap to add emergency recipients.
             </span>
           </div>
           <button
@@ -171,7 +171,7 @@ export default function SosModal({ onClose }) {
         </div>
       )}
 
-      {/* Main SOS Action Card */}
+      {/* Main SOS Control Card */}
       <div
         style={{
           background: 'var(--bg-primary)',
@@ -279,8 +279,8 @@ export default function SosModal({ onClose }) {
           )}
         </div>
 
-        {/* Primary Action Buttons */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {/* Primary Multi-Recipient Broadcast Action */}
+        <div style={{ marginBottom: 18 }}>
           {hasContacts ? (
             <a
               href={multiSmsUrl}
@@ -294,7 +294,11 @@ export default function SosModal({ onClose }) {
                 padding: '13px 20px',
                 boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
                 textDecoration: 'none',
-                borderRadius: 'var(--radius-sm)'
+                borderRadius: 'var(--radius-sm)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8
               }}
             >
               <Send size={17} />
@@ -313,40 +317,206 @@ export default function SosModal({ onClose }) {
                 padding: '13px 20px',
                 boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
                 textDecoration: 'none',
-                borderRadius: 'var(--radius-sm)'
+                borderRadius: 'var(--radius-sm)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8
               }}
             >
               <PhoneCall size={17} />
               <span>Call 911 Emergency Hotline (Fallback)</span>
             </a>
           )}
+        </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
-            <a
-              href="tel:911"
-              className="btn btn-secondary"
-              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px', color: 'var(--google-red)', borderColor: 'var(--border-subtle)', textDecoration: 'none' }}
-            >
-              <Phone size={15} />
-              <span>Call 911 Directly</span>
-            </a>
-            <button
-              className="btn btn-secondary"
-              onClick={handleNativeShare}
-              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
-            >
-              <Share2 size={15} />
-              <span>Share (Viber/Chat)</span>
-            </button>
-            <button
-              className="btn btn-secondary"
-              onClick={handleCopyMessage}
-              style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
-            >
-              {copied ? <Check size={15} color="var(--google-green)" /> : <Copy size={15} />}
-              <span>{copied ? 'Copied!' : 'Copy Text'}</span>
-            </button>
+        {/* Individual Multi-Channel Contact Cards */}
+        {hasContacts && (
+          <div style={{ marginBottom: 18 }}>
+            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span>Direct Channels per Contact:</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', fontWeight: 400 }}>
+                Tap SMS or Chat to send without calling
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {contacts.map((c, idx) => {
+                const messengerId = c.messengerHandle || c.messenger;
+                const viberNum = c.viberNumber || c.viber;
+                const whatsappNum = c.whatsappNumber || c.whatsapp;
+
+                const singleSmsUrl = ContactsService.buildSmsUri(c.phone || '', emergencyMessage);
+                const messengerUrl = ContactsService.buildMessengerUri(messengerId);
+                const whatsappUrl = whatsappNum ? ContactsService.buildWhatsAppUri(whatsappNum, emergencyMessage) : null;
+                const viberUrl = viberNum ? ContactsService.buildViberUri(viberNum, emergencyMessage) : null;
+                const cleanPhone = (c.phone || '').replace(/[^0-9+]/g, '');
+
+                return (
+                  <div
+                    key={c.id}
+                    style={{
+                      background: 'var(--bg-surface-variant)',
+                      border: '1px solid var(--border-divider)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '12px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: 10
+                    }}
+                  >
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                          {c.name}
+                        </span>
+                        {idx === 0 && (
+                          <span className="brand-badge" style={{ fontSize: '10px', padding: '1px 6px', background: 'var(--google-green-surface)', color: 'var(--google-green)', border: 'none' }}>
+                            Primary
+                          </span>
+                        )}
+                        {c.relationship && (
+                          <span className="brand-badge" style={{ fontSize: '10px', padding: '1px 6px', background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                            {c.relationship}
+                          </span>
+                        )}
+                      </div>
+                      <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                        {c.phone ? (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                            <Smartphone size={12} />
+                            {c.phone}
+                          </span>
+                        ) : (
+                          <span>No phone set</span>
+                        )}
+                        {messengerId && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--google-blue)' }}>
+                            <MessageSquare size={12} />
+                            Messenger
+                          </span>
+                        )}
+                        {viberNum && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#7360F2' }}>
+                            <MessageCircle size={12} />
+                            Viber
+                          </span>
+                        )}
+                        {whatsappNum && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#25D366' }}>
+                            <MessageSquare size={12} />
+                            WhatsApp
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Action Channel Buttons */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      {/* Cellular SMS Button */}
+                      {c.phone && (
+                        <a
+                          href={singleSmsUrl}
+                          className="btn btn-primary"
+                          style={{ padding: '6px 12px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          title={`Send emergency SMS to ${c.name}`}
+                        >
+                          <Send size={12} />
+                          <span>SMS</span>
+                        </a>
+                      )}
+
+                      {/* Direct Call Button */}
+                      {cleanPhone && (
+                        <a
+                          href={`tel:${cleanPhone}`}
+                          className="btn btn-secondary"
+                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: 'var(--google-green)', borderColor: 'rgba(52, 168, 83, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          title={`Call ${c.name}`}
+                        >
+                          <Phone size={12} />
+                          <span>Call</span>
+                        </a>
+                      )}
+
+                      {/* Facebook Messenger Button (Works on Free Data / Wi-Fi) */}
+                      {messengerUrl && (
+                        <a
+                          href={messengerUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-secondary"
+                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: 'var(--google-blue)', borderColor: 'rgba(26, 115, 232, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          title={`Open Messenger chat with ${c.name}`}
+                        >
+                          <MessageSquare size={12} />
+                          <span>Messenger</span>
+                        </a>
+                      )}
+
+                      {/* Viber Button */}
+                      {viberUrl && (
+                        <a
+                          href={viberUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-secondary"
+                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: '#7360F2', borderColor: 'rgba(115, 96, 242, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          title={`Open Viber chat with ${c.name}`}
+                        >
+                          <span>Viber</span>
+                        </a>
+                      )}
+
+                      {/* WhatsApp Button */}
+                      {whatsappUrl && (
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn btn-secondary"
+                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: '#25D366', borderColor: 'rgba(37, 211, 102, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          title={`Open WhatsApp chat with ${c.name}`}
+                        >
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
+        )}
+
+        {/* Instant Multi-App Share & Fallback Toolbar */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
+          <button
+            className="btn btn-secondary"
+            onClick={handleNativeShare}
+            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+          >
+            <Share2 size={15} />
+            <span>Share (Viber/Chat)</span>
+          </button>
+          <button
+            className="btn btn-secondary"
+            onClick={handleCopyMessage}
+            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+          >
+            {copied ? <Check size={15} color="var(--google-green)" /> : <Copy size={15} />}
+            <span>{copied ? 'Copied!' : 'Copy Text'}</span>
+          </button>
+          <a
+            href="tel:911"
+            className="btn btn-secondary"
+            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px', color: 'var(--google-red)', borderColor: 'var(--border-subtle)', textDecoration: 'none' }}
+          >
+            <Phone size={15} />
+            <span>Call 911 Directly</span>
+          </a>
         </div>
       </div>
 

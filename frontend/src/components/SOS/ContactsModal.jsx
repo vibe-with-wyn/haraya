@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, UserPlus, Trash2, Phone, Users, ShieldCheck, Check } from 'lucide-react';
+import { X, UserPlus, Trash2, Phone, Users, ShieldCheck, Check, MessageSquare, ExternalLink, Smartphone, MessageCircle } from 'lucide-react';
 import { ContactsService } from '../../domain/contacts/contacts.service';
 
 const RELATIONSHIP_TAGS = ['Sister', 'Family', 'Friend', 'Lawyer', 'Barangay', 'Work'];
@@ -7,19 +7,29 @@ const RELATIONSHIP_TAGS = ['Sister', 'Family', 'Friend', 'Lawyer', 'Barangay', '
 export default function ContactsModal({ isOpen, onClose, contacts, onContactsChange }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [messengerHandle, setMessengerHandle] = useState('');
+  const [viberNumber, setViberNumber] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
   const [tag, setTag] = useState('Family');
+  const [showMorePlatforms, setShowMorePlatforms] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
 
   if (!isOpen) return null;
 
   const handleAdd = (e) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
+    if (!name.trim() || (!phone.trim() && !messengerHandle.trim())) {
+      alert('Please enter at least a phone number or a Facebook Messenger username.');
+      return;
+    }
 
     const newContact = {
       id: 'c-' + Date.now(),
       name: name.trim(),
       phone: phone.trim().replace(/\s+/g, ''),
+      messengerHandle: messengerHandle.trim().replace(/^@/, ''),
+      viberNumber: viberNumber.trim() || phone.trim(),
+      whatsappNumber: whatsappNumber.trim() || phone.trim(),
       relationship: tag
     };
 
@@ -29,6 +39,10 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
 
     setName('');
     setPhone('');
+    setMessengerHandle('');
+    setViberNumber('');
+    setWhatsappNumber('');
+    setShowMorePlatforms(false);
     setIsAdding(false);
   };
 
@@ -42,7 +56,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
     <div className="haraya-modal-overlay" onClick={onClose}>
       <div
         className="haraya-modal-card"
-        style={{ maxWidth: '520px' }}
+        style={{ maxWidth: '540px' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -65,7 +79,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                 Trusted Emergency Contacts
               </h3>
               <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0 }}>
-                {contacts.length} contact{contacts.length !== 1 ? 's' : ''} saved privately on device
+                {contacts.length} contact{contacts.length !== 1 ? 's' : ''} saved privately on this device
               </p>
             </div>
           </div>
@@ -108,34 +122,98 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
               onSubmit={handleAdd}
               style={{
                 background: 'var(--bg-surface-variant)',
-                padding: '14px',
-                borderRadius: 'var(--radius-sm)',
+                padding: '16px',
+                borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border-subtle)',
                 marginBottom: 16
               }}
             >
-              <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 10 }}>
-                Add Contact Details:
+              <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 10 }}>
+                Add Trusted Contact:
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 12 }}>
-                <input
-                  type="text"
-                  className="haraya-form-input"
-                  placeholder="Full Name (e.g. Ate Sarah / Atty. Cruz)"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  autoFocus
-                />
-                <input
-                  type="tel"
-                  className="haraya-form-input"
-                  placeholder="Phone Number (e.g. 09171234567)"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                />
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                    Contact Name *
+                  </label>
+                  <input
+                    type="text"
+                    className="haraya-form-input"
+                    placeholder="Full Name (e.g. Ate Sarah / Atty. Cruz / Mama)"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    autoFocus
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                    Mobile Number (for Cellular SMS & Call)
+                  </label>
+                  <input
+                    type="tel"
+                    className="haraya-form-input"
+                    placeholder="e.g. 09171234567"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                    Facebook Messenger Username or Link (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    className="haraya-form-input"
+                    placeholder="e.g. m.me/sarah_cruz or username (Works on Free Data / Wi-Fi)"
+                    value={messengerHandle}
+                    onChange={(e) => setMessengerHandle(e.target.value)}
+                  />
+                  <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: 2, display: 'block' }}>
+                    Allows 1-tap emergency dispatch over Messenger even if you have no mobile load.
+                  </span>
+                </div>
+
+                {/* More Channels Toggle */}
+                {!showMorePlatforms ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowMorePlatforms(true)}
+                    style={{ background: 'none', border: 'none', color: 'var(--google-blue)', fontSize: '12px', cursor: 'pointer', textAlign: 'left', padding: '2px 0', fontWeight: 600 }}
+                  >
+                    + Add Viber or WhatsApp numbers (optional)
+                  </button>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                        Viber Number
+                      </label>
+                      <input
+                        type="tel"
+                        className="haraya-form-input"
+                        placeholder="e.g. 09171234567"
+                        value={viberNumber}
+                        onChange={(e) => setViberNumber(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
+                        WhatsApp Number
+                      </label>
+                      <input
+                        type="tel"
+                        className="haraya-form-input"
+                        placeholder="e.g. 09171234567"
+                        value={whatsappNumber}
+                        onChange={(e) => setWhatsappNumber(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Tag Chips */}
@@ -181,11 +259,11 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
           {contacts.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--text-tertiary)' }}>
               <Users size={32} style={{ opacity: 0.4, marginBottom: 8 }} />
-              <p style={{ fontSize: '13.5px', margin: '0 0 4px 0', color: 'var(--text-secondary)' }}>
+              <p style={{ fontSize: '13.5px', margin: '0 0 4px 0', color: 'var(--text-primary)', fontWeight: 600 }}>
                 No emergency contacts added yet
               </p>
-              <p style={{ fontSize: '12px', margin: 0 }}>
-                When no contacts are added, emergency alerts automatically fallback to 911.
+              <p style={{ fontSize: '12px', margin: 0, color: 'var(--text-secondary)' }}>
+                When no contacts are added, emergency alerts automatically fallback to 911 dispatch.
               </p>
             </div>
           ) : (
@@ -197,10 +275,12 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 14px',
+                    padding: '12px 14px',
                     background: 'var(--bg-surface-variant)',
                     borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border-divider)'
+                    border: '1px solid var(--border-divider)',
+                    flexWrap: 'wrap',
+                    gap: 8
                   }}
                 >
                   <div>
@@ -219,20 +299,45 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginTop: 2 }}>
-                      {c.phone}
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      {c.phone && (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <Smartphone size={12} />
+                          {c.phone}
+                        </span>
+                      )}
+                      {c.messengerHandle && (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--google-blue)' }}>
+                          <MessageSquare size={12} />
+                          Messenger
+                        </span>
+                      )}
+                      {c.viberNumber && (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#7360f2' }}>
+                          <MessageCircle size={12} />
+                          Viber
+                        </span>
+                      )}
+                      {c.whatsappNumber && (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#25D366' }}>
+                          <MessageSquare size={12} />
+                          WhatsApp
+                        </span>
+                      )}
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <a
-                      href={`tel:${c.phone.replace(/[^0-9+]/g, '')}`}
-                      className="btn btn-secondary"
-                      style={{ padding: '4px 8px', minHeight: '28px', fontSize: '12px' }}
-                      title={`Call ${c.name}`}
-                    >
-                      <Phone size={13} />
-                    </a>
+                    {c.phone && (
+                      <a
+                        href={`tel:${c.phone.replace(/[^0-9+]/g, '')}`}
+                        className="btn btn-secondary"
+                        style={{ padding: '4px 8px', minHeight: '28px', fontSize: '12px' }}
+                        title={`Call ${c.name}`}
+                      >
+                        <Phone size={13} />
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleDelete(c.id)}

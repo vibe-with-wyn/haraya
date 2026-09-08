@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldAlert, Lock, Compass, PhoneCall, CheckSquare, ShieldCheck, ArrowUpRight, UserCheck, HeartHandshake, AlertCircle, Phone, UserPlus, Users } from 'lucide-react';
+import { ShieldAlert, Lock, Compass, PhoneCall, CheckSquare, ShieldCheck, ArrowUpRight, UserCheck, HeartHandshake, AlertCircle, Phone, UserPlus, Users, Send } from 'lucide-react';
 import { ContactsService } from '../../domain/contacts/contacts.service';
 
 export default function UserDashboard({ onNavigate }) {
   const [evidenceCount, setEvidenceCount] = useState(0);
   const [checklistProgress, setChecklistProgress] = useState({ packed: 0, total: 8 });
   const [contacts, setContacts] = useState([]);
+  const [location, setLocation] = useState(null);
 
   useEffect(() => {
     try {
@@ -26,6 +27,22 @@ export default function UserDashboard({ onNavigate }) {
 
       const loadedContacts = ContactsService.getContacts();
       setContacts(loadedContacts);
+
+      // Pre-fetch GPS for instant One-Tap SMS dispatch
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            setLocation({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            });
+          },
+          (err) => {
+            console.log('GPS pre-fetch skipped or denied:', err);
+          },
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+        );
+      }
     } catch (e) {
       console.error(e);
     }
@@ -34,13 +51,12 @@ export default function UserDashboard({ onNavigate }) {
   const hasContacts = contacts.length > 0;
 
   const handleOneTapSos = () => {
-    if (contacts.length > 0) {
-      const primary = contacts[0];
-      const phone = primary.phone.replace(/[^0-9+]/g, '');
-      window.location.href = `tel:${phone}`;
-    } else {
-      window.location.href = 'tel:911';
-    }
+    const mapsUrl = location ? `https://maps.google.com/?q=${location.lat},${location.lng}` : '';
+    const distressMessage = `EMERGENCY! I am in danger right now. Please send help immediately.${mapsUrl ? ` My live GPS location: ${mapsUrl}` : ''} (Sent via Haraya Safety Network)`;
+
+    const targetContact = contacts.length > 0 ? contacts[0] : '911';
+    const smsUri = ContactsService.buildSmsUri(targetContact, distressMessage);
+    window.location.href = smsUri;
   };
 
   return (
@@ -63,7 +79,7 @@ export default function UserDashboard({ onNavigate }) {
         </span>
       </div>
 
-      {/* Emergency SOS Banner Card - One Tap Call/Dispatch */}
+      {/* Emergency SOS Banner Card - One Tap Silent SMS */}
       <div
         onClick={handleOneTapSos}
         style={{
@@ -83,21 +99,21 @@ export default function UserDashboard({ onNavigate }) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
           <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <ShieldAlert size={26} color="#ffffff" />
+            <Send size={22} color="#ffffff" />
           </div>
           <div>
-            <div style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', fontWeight: 700 }}>One-Tap Emergency SOS</div>
+            <div style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', fontWeight: 700 }}>One-Tap Emergency SOS Message</div>
             <div style={{ fontSize: 'clamp(12px, 3vw, 13px)', opacity: 0.9 }}>
               {hasContacts
-                ? `Tap to immediately call ${contacts[0].name} (${contacts[0].phone})`
-                : 'Tap to immediately call 911 National Emergency (Fallback)'}
+                ? `Tap to immediately send distress SMS with live GPS to ${contacts[0].name} (${contacts[0].phone || 'Primary'})`
+                : 'Tap to send emergency distress SMS with live GPS (Fallback: 911)'}
             </div>
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, background: 'rgba(255,255,255,0.22)', padding: '8px 16px', borderRadius: 'var(--radius-pill)', fontSize: '13px', fontWeight: 600 }}>
-          <PhoneCall size={15} />
-          <span>Call Now</span>
+          <Send size={14} />
+          <span>Send SMS</span>
         </div>
       </div>
 
