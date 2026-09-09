@@ -84,13 +84,13 @@ YOUR CORE BEHAVIOR & RULES:
       }
     };
 
-    // Candidate model list to ensure maximum compatibility across API versions
+    // Candidate model list (Google recommends gemini-3.6-flash)
     const candidateModels = [
-      'gemini-1.5-flash',
-      'gemini-1.5-flash-latest',
-      'gemini-2.0-flash',
+      'gemini-3.6-flash',
+      'gemini-3.6-pro',
       'gemini-2.5-flash',
-      'gemini-1.5-pro'
+      'gemini-2.0-flash',
+      'gemini-1.5-flash'
     ];
 
     let lastError = null;
