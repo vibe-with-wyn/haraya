@@ -105,31 +105,90 @@ export class AiTriageService {
       return this.matchOfflineLegalTemplate(sanitizedPrompt);
     }
 
-    // 3. Try Vercel Serverless Gemini endpoint (/api/ai/chat)
-    try {
-      const response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: sanitizedPrompt, language })
-      });
+    // 3. Try Serverless Gemini endpoints (/api/ai/chat or /api/chat)
+    const endpoints = ['/api/ai/chat', '/api/chat'];
+    for (const endpoint of endpoints) {
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: sanitizedPrompt, language })
+        });
 
-      if (response.ok) {
-        const data = await response.json();
-        if (data && data.reply) {
-          return {
-            reply: data.reply,
-            actions: data.actions || [],
-            source: 'gemini-online',
-            isOffline: false
-          };
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.reply) {
+            return {
+              reply: data.reply,
+              actions: data.actions || [],
+              source: 'gemini-online',
+              isOffline: false
+            };
+          }
         }
+      } catch (err) {
+        // Continue to next endpoint or fallback
       }
-    } catch (err) {
-      console.warn('Online AI endpoint unavailable, falling back to local engine:', err);
     }
 
-    // 4. Fallback to local rule engine if network request fails or returns fallbackRequired
+    // 4. Optional Direct Client Gemini Fallback (if VITE_GEMINI_API_KEY is configured)
+    const clientApiKey = import.meta.env?.VITE_GEMINI_API_KEY;
+    if (clientApiKey) {
+      try {
+        const directReply = await this.queryDirectGemini(sanitizedPrompt, clientApiKey, language);
+        if (directReply) return directReply;
+      } catch (err) {
+        console.warn('Direct Gemini call failed:', err);
+      }
+    }
+
+    // 5. Fallback to local rule engine if network endpoints fail or return fallbackRequired
     return this.matchOfflineLegalTemplate(sanitizedPrompt);
+  }
+
+  /**
+   * Direct client-side Gemini fallback with sanitized prompt
+   */
+  static async queryDirectGemini(prompt, apiKey, language) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+    const payload = {
+      system_instruction: {
+        parts: [{
+          text: `You are Haraya's automated Emergency Legal Navigator for women and crisis victims in the Philippines. Cite real Philippine laws (RA 9262, RA 9995, RA 10175, RA 11313). Never tell victims to pay sextortionists or delete chats. Be trauma-informed and provide 3-4 actionable steps.`
+        }]
+      },
+      contents: [{
+        role: 'user',
+        parts: [{ text: `User query: "${prompt}". Language: ${language || 'auto'}` }]
+      }],
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens: 600
+      }
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        return {
+          reply: text,
+          actions: [
+            { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+            { label: 'Call PNP Hotline (177)', href: 'tel:177' }
+          ],
+          source: 'gemini-direct',
+          isOffline: false
+        };
+      }
+    }
+    return null;
   }
 
   /**

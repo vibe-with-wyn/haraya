@@ -1,0 +1,153 @@
+// Vercel Serverless API Function: Google Gemini 1.5 Flash Legal Triage
+export default async function handler(req, res) {
+  // 1. CORS Headers for web & PWA
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method Not Allowed' });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch (e) {
+      body = {};
+    }
+  }
+  const { prompt, language } = body || {};
+
+  if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
+    return res.status(400).json({ error: 'Prompt is required' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({
+      error: 'GEMINI_API_KEY not configured on server',
+      fallbackRequired: true
+    });
+  }
+
+  const SYSTEM_INSTRUCTION = `You are Haraya's automated Emergency Legal Navigator & Incident Triager for women and victims of domestic abuse, online sexual exploitation, blackmail, and harassment in the Philippines.
+
+YOUR CORE BEHAVIOR & RULES:
+1. TRAUMA-INFORMED & CALM: Begin with immediate reassurance and emotional safety. Validate the user ("You are not at fault. This is illegal under Philippine law.").
+2. STRICT PHILIPPINE LEGAL GROUNDING: You must cite only real Philippine laws and protections:
+   - RA 9262: Anti-Violence Against Women and Their Children (Physical, Psychological, and Economic Abuse / Sustento).
+   - RA 9995: Anti-Photo & Video Voyeurism Act (Non-consensual taking, possessing, or distributing intimate photos/videos).
+   - RA 10175: Cybercrime Prevention Act (Cyber-blackmail, extortion, threats, computer identity theft).
+   - RA 11313: Safe Spaces Act / Bawal Bastos Law (Online sexual harassment, cyberstalking, unwanted sexual remarks).
+   - RA 7610: Special Protection of Children Against Abuse (if minors are involved).
+3. SEXTORTION / PHOTO THREAT RULE: ALWAYS tell the victim NEVER to send money, NEVER to send more pictures, and NEVER to delete the chat history. Instruct them to take full screenshots with dates/handles, and use StopNCII.org (or TakeItDown for minors).
+4. PHYSICAL DANGER RULE: If the user indicates immediate physical peril ("he is outside", "sinasaktan ako ngayon", "may patalim"), tell them to prioritize physical escape and immediately call 911 or PNP-WCPC at 177.
+5. CONCISE & ACTIONABLE: Keep answers to 3-4 numbered steps. Avoid long walls of text.
+6. LANGUAGE MIRRORING: If the user speaks in Tagalog, respond in Tagalog. If in Bisaya, respond in Bisaya. If in Taglish, respond in warm, natural Taglish. If in English, respond in English.
+7. NOT A LAWYER DISCLAIMER: Always present advice as an automated emergency guide based on official Philippine laws and PNP/Barangay protocols, not a licensed attorney.`;
+
+  try {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+    const payload = {
+      system_instruction: {
+        parts: [{ text: SYSTEM_INSTRUCTION }]
+      },
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: `User query: "${prompt}". User selected language: ${language || 'auto'}` }]
+        }
+      ],
+      generationConfig: {
+        temperature: 0.2, // Low temperature for high accuracy and consistency
+        maxOutputTokens: 600,
+        topP: 0.95
+      }
+    };
+
+    const response = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Gemini API Error:', response.status, errorText);
+      return res.status(response.status).json({
+        error: 'Gemini upstream error',
+        fallbackRequired: true
+      });
+    }
+
+    const data = await response.json();
+    const candidateText =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.';
+
+    // Detect contextual 1-tap actions to return alongside reply
+    const lowerPrompt = prompt.toLowerCase();
+    const actions = [];
+
+    if (
+      lowerPrompt.includes('photo') ||
+      lowerPrompt.includes('picture') ||
+      lowerPrompt.includes('video') ||
+      lowerPrompt.includes('blackmail') ||
+      lowerPrompt.includes('scam') ||
+      lowerPrompt.includes('leak')
+    ) {
+      actions.push(
+        { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+        { label: 'Open StopNCII.org', href: 'https://stopncii.org', external: true },
+        { label: 'Call PNP Cybercrime (177)', href: 'tel:177' }
+      );
+    } else if (
+      lowerPrompt.includes('support') ||
+      lowerPrompt.includes('sustento') ||
+      lowerPrompt.includes('money') ||
+      lowerPrompt.includes('pera')
+    ) {
+      actions.push(
+        { label: 'Save Financial Proof', tab: 'evidence', variant: 'primary' },
+        { label: 'Call PAO Legal Aid', href: 'tel:0289299436' }
+      );
+    } else if (
+      lowerPrompt.includes('order') ||
+      lowerPrompt.includes('bpo') ||
+      lowerPrompt.includes('tpo') ||
+      lowerPrompt.includes('barangay') ||
+      lowerPrompt.includes('asawa') ||
+      lowerPrompt.includes('partner') ||
+      lowerPrompt.includes('abuse')
+    ) {
+      actions.push(
+        { label: 'One-Tap SOS', tab: 'sos', variant: 'primary' },
+        { label: 'View Hotlines & BPO Guide', tab: 'directory' }
+      );
+    } else {
+      actions.push(
+        { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+        { label: 'Call PNP Emergency (177)', href: 'tel:177' }
+      );
+    }
+
+    return res.status(200).json({
+      reply: candidateText,
+      actions,
+      source: 'gemini-1.5-flash'
+    });
+  } catch (err) {
+    console.error('Serverless AI Exception:', err);
+    return res.status(500).json({
+      error: 'Internal server error while contacting Gemini',
+      fallbackRequired: true
+    });
+  }
+}
