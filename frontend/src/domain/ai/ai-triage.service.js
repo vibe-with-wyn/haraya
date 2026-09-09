@@ -105,8 +105,8 @@ export class AiTriageService {
       return this.matchOfflineLegalTemplate(sanitizedPrompt);
     }
 
-    // 3. Try Serverless Gemini endpoints (/api/ai/chat or /api/chat)
-    const endpoints = ['/api/ai/chat', '/api/chat'];
+    // 3. Try Serverless Gemini endpoints (/api/chat or /api/ai/chat)
+    const endpoints = ['/api/chat', '/api/ai/chat'];
     for (const endpoint of endpoints) {
       try {
         const response = await fetch(endpoint, {
@@ -147,10 +147,9 @@ export class AiTriageService {
   }
 
   /**
-   * Direct client-side Gemini fallback with sanitized prompt
+   * Direct client-side Gemini fallback with sanitized prompt and candidate models loop
    */
   static async queryDirectGemini(prompt, apiKey, language) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
     const payload = {
       system_instruction: {
         parts: [{
@@ -167,25 +166,39 @@ export class AiTriageService {
       }
     };
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    const candidateModels = [
+      'gemini-1.5-flash',
+      'gemini-1.5-flash-latest',
+      'gemini-2.0-flash',
+      'gemini-2.5-flash'
+    ];
 
-    if (res.ok) {
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) {
-        return {
-          reply: text,
-          actions: [
-            { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
-            { label: 'Call PNP Hotline (177)', href: 'tel:177' }
-          ],
-          source: 'gemini-direct',
-          isOffline: false
-        };
+    for (const model of candidateModels) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            return {
+              reply: text,
+              actions: [
+                { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+                { label: 'Call PNP Hotline (177)', href: 'tel:177' }
+              ],
+              source: 'gemini-direct',
+              isOffline: false
+            };
+          }
+        }
+      } catch (e) {
+        // Try next model
       }
     }
     return null;

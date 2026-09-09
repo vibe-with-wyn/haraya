@@ -1,26 +1,41 @@
-// Vercel Serverless API Function: Google Gemini 1.5 Flash Legal Triage
+// Helper to parse body from either pre-parsed object or incoming raw stream
+async function parseBody(req) {
+  if (req.body) {
+    if (typeof req.body === 'string') {
+      try { return JSON.parse(req.body); } catch (e) { return {}; }
+    }
+    return req.body;
+  }
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', (chunk) => { data += chunk; });
+    req.on('end', () => {
+      try { resolve(data ? JSON.parse(data) : {}); } catch (e) { resolve({}); }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
+// Vercel Serverless API Function: Google Gemini Legal Triage
 export default async function handler(req, res) {
   // 1. CORS Headers for web & PWA
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
+  if (req.method === 'GET') {
+    return res.status(200).json({ status: 'ok', service: 'Haraya Legal AI Assistant' });
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  let body = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch (e) {
-      body = {};
-    }
-  }
+  const body = await parseBody(req);
   const { prompt, language } = body || {};
 
   if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
@@ -52,8 +67,6 @@ YOUR CORE BEHAVIOR & RULES:
 7. NOT A LAWYER DISCLAIMER: Always present advice as an automated emergency guide based on official Philippine laws and PNP/Barangay protocols, not a licensed attorney.`;
 
   try {
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-
     const payload = {
       system_instruction: {
         parts: [{ text: SYSTEM_INSTRUCTION }]
@@ -65,28 +78,54 @@ YOUR CORE BEHAVIOR & RULES:
         }
       ],
       generationConfig: {
-        temperature: 0.2, // Low temperature for high accuracy and consistency
+        temperature: 0.2,
         maxOutputTokens: 600,
         topP: 0.95
       }
     };
 
-    const response = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    // Candidate model list to ensure maximum compatibility across API versions
+    const candidateModels = [
+      'gemini-1.5-flash',
+      'gemini-1.5-flash-latest',
+      'gemini-2.0-flash',
+      'gemini-2.5-flash',
+      'gemini-1.5-pro'
+    ];
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Gemini API Error:', response.status, errorText);
-      return res.status(response.status).json({
-        error: 'Gemini upstream error',
+    let lastError = null;
+    let successfulData = null;
+
+    for (const model of candidateModels) {
+      try {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const response = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          successfulData = await response.json();
+          break;
+        } else {
+          lastError = await response.text();
+          console.warn(`Gemini model ${model} failed with status ${response.status}:`, lastError);
+        }
+      } catch (e) {
+        lastError = e.message;
+      }
+    }
+
+    if (!successfulData) {
+      return res.status(502).json({
+        error: 'Gemini upstream error across candidate models',
+        details: lastError,
         fallbackRequired: true
       });
     }
 
-    const data = await response.json();
+    const data = successfulData;
     const candidateText =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
       'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.';
@@ -141,7 +180,7 @@ YOUR CORE BEHAVIOR & RULES:
     return res.status(200).json({
       reply: candidateText,
       actions,
-      source: 'gemini-1.5-flash'
+      source: 'gemini-online'
     });
   } catch (err) {
     console.error('Serverless AI Exception:', err);
