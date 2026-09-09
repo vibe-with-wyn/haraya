@@ -1,0 +1,170 @@
+import { PiiSanitizer } from '../pii/client-sanitizer';
+
+// Curated Offline Philippine Legal Fallback Engine
+const OFFLINE_LEGAL_TEMPLATES = [
+  {
+    keywords: ['photo', 'picture', 'larawan', 'nude', 'hubad', 'video', 'blackmail', 'leak', 'sextortion', 'scam'],
+    lawBadge: 'RA 9995 & RA 10175',
+    reply: `Huwag magbayad at huwag magpadala ng dagdag na litrato o video. Nasa ilalim ka ng proteksyon ng batas:
+
+1. Huwag i-delete ang usapan: Kunin ang buong screenshot kasama ang username, profile link, numero, at oras ng banta.
+2. Itago ang ebidensya: I-save agad sa iyong Private Evidence Locker bago i-block ang nananakot.
+3. Pumunta sa StopNCII.org (o TakeItDown para sa menor de edad): Gumagawa ito ng digital hash upang hindi ma-upload o kumalat ang litrato sa social media.
+4. I-report sa PNP Anti-Cybercrime Group (WCPC/ACG: 177) o NBI Cybercrime Division para sa pagsasampa ng kaso.`,
+    actions: [
+      { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+      { label: 'Open StopNCII.org', href: 'https://stopncii.org', external: true },
+      { label: 'Call PNP Cybercrime (177)', href: 'tel:177' }
+    ]
+  },
+  {
+    keywords: ['deepfake', 'ai', 'edited', 'in-edit', 'fake nude', 'peke'],
+    lawBadge: 'RA 9995 & RA 10175',
+    reply: `Kahit gawa o in-edit ng AI ang maseselang litrato o mukha mo, krimen pa rin ito sa batas ng Pilipinas:
+
+1. I-screen record o i-screenshot ang post, account link, group chat, at mga mensahe ng pananakot.
+2. I-save sa Evidence Locker para maitala ang tamang security hash at petsa.
+3. Mag-file ng takedown request sa platform at mag-report sa PNP Cybercrime (177). Ang pagpapakalat ng pekeng explicit media nang walang pahintulot ay may kulong at multa.`,
+    actions: [
+      { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+      { label: 'Call PNP Cybercrime (177)', href: 'tel:177' }
+    ]
+  },
+  {
+    keywords: ['doxx', 'doxxing', 'post address', 'pinost', 'contact number', 'harass', 'bastos', 'chat', 'pm'],
+    lawBadge: 'RA 10175 & RA 11313',
+    reply: `Ang pag-post ng iyong personal na impormasyon o pambabastos online ay labag sa Safe Spaces Act (RA 11313) at Cybercrime Law:
+
+1. Kumuha ng buong screenshot bago i-report o i-delete ang post. Siguraduhing kita ang timestamp at URL.
+2. Itago sa Private Locker bilang opisyal na rekord.
+3. I-lockdown ang iyong privacy settings at magpalit ng passwords.
+4. Maaari kang mag-file ng reklamo sa Barangay VAW Desk o PNP Women's Desk para sa legal protection order.`,
+    actions: [
+      { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+      { label: 'Call 911 Emergency', href: 'tel:911' }
+    ]
+  },
+  {
+    keywords: ['support', 'sustento', 'money', 'pera', 'anak', 'child', 'alimony', 'baon'],
+    lawBadge: 'RA 9262 Sec. 5(e)',
+    reply: `Ang hindi pagbibigay ng sustento sa asawa o anak ay isang pormang Economic Abuse sa ilalim ng Section 5 ng RA 9262:
+
+1. Itago ang lahat ng resibo ng gastusin sa anak (gatas, gamot, tuition, pagkain) at mga screenshot ng paghingi ng sustento.
+2. Mag-file ng Barangay Protection Order (BPO) o Temporary Protection Order (TPO) sa Family Court upang i-utos ng batas ang kagyat na sustento.
+3. Libre ang tulong legal sa Public Attorney's Office (PAO) para sa mga biktima ng VAWC.`,
+    actions: [
+      { label: 'Save Financial Proof', tab: 'evidence', variant: 'primary' },
+      { label: 'Call PAO Legal Aid', href: 'tel:0289299436' }
+    ]
+  },
+  {
+    keywords: ['bpo', 'tpo', 'protection order', 'order', 'barangay hall', 'kapitan', 'vaw desk', 'layo'],
+    lawBadge: 'RA 9262 Protection Orders',
+    reply: `Maaari kang makakuha ng agarang proteksyon laban sa nananakit sa pamamagitan ng Barangay Protection Order (BPO):
+
+1. Pumunta sa pinakamalapit na Barangay Hall sa inyong lugar at hanapin ang VAW Desk Officer o Barangay Captain.
+2. Sabihin ang mga naganap na pananakit o banta. 100% libre ang aplikasyon at walang bayad.
+3. Obligado ang Barangay na mag-isyu ng BPO sa loob ng 24 oras na may bisa ng 15 araw.
+4. Ipagbabawal sa kanya ang paglapit sa iyo, sa iyong bahay, o sa iyong trabaho.`,
+    actions: [
+      { label: 'View Hotlines & BPO Guide', tab: 'directory', variant: 'primary' },
+      { label: 'One-Tap Emergency SOS', tab: 'sos' }
+    ]
+  },
+  {
+    keywords: ['asawa', 'partner', 'bf', 'boyfriend', 'sinaktan', 'sinasaktan', 'suntok', 'sampal', 'sigaw', 'bahay', 'banta', 'pulis'],
+    lawBadge: 'RA 9262 Anti-VAWC',
+    reply: `Kung ikaw ay sinasaktan sa loob ng inyong tahanan o relasyon, hindi mo kasalanan ito at may batas na magpoprotekta sa iyo:
+
+1. Unahin ang iyong kaligtasan: Kung may agarang panganib, pumunta sa ligtas na kwarto o kapitbahay at tumawag sa 911 o 177.
+2. Ihanda ang iyong Escape & Go-Bag (mga ID, birth certificate, pera, susi).
+3. Magpatingin sa pinakamalapit na pampublikong ospital para sa Medico-Legal certificate bilang patunay ng pasa o sugat.
+4. Kumuha ng 24-Hour BPO sa Barangay o humingi ng tulong sa DSWD (Hotline 1343).`,
+    actions: [
+      { label: 'One-Tap Emergency SOS', tab: 'sos', variant: 'primary' },
+      { label: 'View Escape Checklist', tab: 'safetyPlan' },
+      { label: 'Call PNP Women Desk (177)', href: 'tel:177' }
+    ]
+  }
+];
+
+export class AiTriageService {
+  /**
+   * Main query handler with client-side sanitization and hybrid offline fallback
+   */
+  static async askLegalAssistant(rawInput, language = 'auto') {
+    if (!rawInput || !rawInput.trim()) {
+      throw new Error('Input is empty');
+    }
+
+    // 1. Client-Side Privacy Sanitization: Strip names, numbers, handles
+    const sanitizedPrompt = PiiSanitizer.sanitize(rawInput);
+
+    // 2. If browser is offline, instantly use the local engine
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      return this.matchOfflineLegalTemplate(sanitizedPrompt);
+    }
+
+    // 3. Try Vercel Serverless Gemini endpoint (/api/ai/chat)
+    try {
+      const response = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: sanitizedPrompt, language })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.reply) {
+          return {
+            reply: data.reply,
+            actions: data.actions || [],
+            source: 'gemini-online',
+            isOffline: false
+          };
+        }
+      }
+    } catch (err) {
+      console.warn('Online AI endpoint unavailable, falling back to local engine:', err);
+    }
+
+    // 4. Fallback to local rule engine if network request fails or returns fallbackRequired
+    return this.matchOfflineLegalTemplate(sanitizedPrompt);
+  }
+
+  /**
+   * High-fidelity local offline matcher
+   */
+  static matchOfflineLegalTemplate(prompt) {
+    const lower = prompt.toLowerCase();
+
+    for (const item of OFFLINE_LEGAL_TEMPLATES) {
+      const isMatch = item.keywords.some((kw) => lower.includes(kw));
+      if (isMatch) {
+        return {
+          reply: item.reply,
+          actions: item.actions,
+          source: 'local-offline-rules',
+          isOffline: true,
+          lawBadge: item.lawBadge
+        };
+      }
+    }
+
+    // Default safe response if query doesn't match specific keyword
+    return {
+      reply: `Nasa ilalim ka ng proteksyon ng batas ng Pilipinas (RA 9262, RA 9995, RA 10175, at RA 11313):
+
+1. Itago ang lahat ng ebidensya (mga screenshot, petsa, numero, at mensahe) sa iyong Private Evidence Locker.
+2. Huwag magbayad o makipagnegosasyon kung may banta ng extortion o blackmail.
+3. Para sa agarang panganib, tumawag sa PNP Women's Desk sa 177 o 911. Maaari ka ring humingi ng libreng 24-Oras na Barangay Protection Order (BPO) sa inyong barangay hall.`,
+      actions: [
+        { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+        { label: 'Call PNP Hotline (177)', href: 'tel:177' }
+      ],
+      source: 'local-offline-rules',
+      isOffline: true,
+      lawBadge: 'Philippine Safety Law'
+    };
+  }
+}

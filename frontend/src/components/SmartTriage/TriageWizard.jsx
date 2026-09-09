@@ -164,52 +164,41 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
     }
   ];
 
-  const handleSendMessage = async () => {
-    if (!chatInput.trim()) return;
+  const handleSendMessage = async (customPrompt) => {
+    const promptToSend = typeof customPrompt === 'string' ? customPrompt : chatInput;
+    if (!promptToSend || !promptToSend.trim()) return;
 
-    const sanitizedPrompt = PiiSanitizer.sanitize(chatInput);
-    const userMsg = { sender: 'user', text: chatInput };
+    const userMsg = { sender: 'user', text: promptToSend };
     setMessages((prev) => [...prev, userMsg]);
     setChatInput('');
     setIsAiLoading(true);
 
     try {
-      const response = await fetch('http://localhost:3001/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: sanitizedPrompt, language })
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setMessages((prev) => [...prev, { sender: 'ai', text: data.reply }]);
-      } else {
-        throw new Error('Local AI offline');
-      }
+      const result = await AiTriageService.askLegalAssistant(promptToSend, language);
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: 'ai',
+          text: result.reply,
+          actions: result.actions || [],
+          isOffline: result.isOffline,
+          lawBadge: result.lawBadge
+        }
+      ]);
     } catch (e) {
-      setTimeout(() => {
-        let fallbackReply = `Under Philippine law, your safety is protected:
-1. Save all evidence (screenshots, dates, handles) in your Private Locker.
-2. Under RA 9262 and the Safe Spaces Act (RA 11313), threats, abuse, and harassment are punishable by law.
-3. If in immediate danger, call PNP-WCPC at 177 or 911. You can also get a free 24-hour protection order at your local barangay hall.`;
-
-        if (sanitizedPrompt.toLowerCase().includes('photo') || sanitizedPrompt.toLowerCase().includes('blackmail') || sanitizedPrompt.toLowerCase().includes('picture') || sanitizedPrompt.toLowerCase().includes('nude')) {
-          fallbackReply = `WHAT TO DO FOR PHOTO BLACKMAIL (RA 9995 & RA 10175):
-• Do not pay and do not send more photos.
-• Save screenshots of all messages and payment numbers into your Evidence Locker.
-• Visit StopNCII.org to generate hashes and stop images from spreading online.
-• Report to the PNP Anti-Cybercrime Group (177) or NBI Cybercrime Division.`;
+      console.error('AI query error:', e);
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: 'ai',
+          text: 'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.',
+          actions: [
+            { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+            { label: 'Call PNP Hotline (177)', href: 'tel:177' }
+          ],
+          isOffline: true
         }
-
-        if (sanitizedPrompt.toLowerCase().includes('support') || sanitizedPrompt.toLowerCase().includes('money') || sanitizedPrompt.toLowerCase().includes('sustento')) {
-          fallbackReply = `WHAT TO DO FOR WITHHELD CHILD / FINANCIAL SUPPORT (RA 9262):
-• Depriving financial support is a criminal offense under Section 5 of RA 9262.
-• Keep records of all child expenses and communications.
-• You can apply for a Protection Order at your Barangay VAW Desk or Family Court with free legal help from PAO (Public Attorney's Office).`;
-        }
-
-        setMessages((prev) => [...prev, { sender: 'ai', text: fallbackReply }]);
-      }, 500);
+      ]);
     } finally {
       setIsAiLoading(false);
     }
@@ -424,7 +413,7 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
           </div>
 
           {/* Chat Messages */}
-          <div style={{ flex: 1, padding: '12px 14px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ flex: 1, padding: '12px 14px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
             {messages.map((m, i) => (
               <div
                 key={i}
@@ -433,14 +422,45 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
                   maxWidth: '88%',
                   background: m.sender === 'user' ? 'var(--google-blue)' : 'var(--bg-surface-variant)',
                   color: m.sender === 'user' ? '#ffffff' : 'var(--text-primary)',
-                  padding: '9px 13px',
+                  padding: '10px 14px',
                   borderRadius: '14px',
                   fontSize: '13px',
-                  lineHeight: 1.45,
-                  whiteSpace: 'pre-wrap'
+                  lineHeight: 1.5,
+                  whiteSpace: 'pre-wrap',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8
                 }}
               >
-                {m.text}
+                <div>{m.text}</div>
+
+                {/* 1-Tap Action Recommendations */}
+                {m.actions && m.actions.length > 0 && (
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
+                    {m.actions.map((act, actIdx) => (
+                      <button
+                        key={actIdx}
+                        type="button"
+                        onClick={() => handleActionClick(act)}
+                        className={`btn ${act.variant === 'primary' ? 'btn-primary' : 'btn-secondary'}`}
+                        style={{
+                          padding: '4px 10px',
+                          fontSize: '11.5px',
+                          minHeight: '28px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4
+                        }}
+                      >
+                        {act.tab === 'evidence' && <Lock size={12} />}
+                        {act.tab === 'sos' && <ShieldAlert size={12} />}
+                        {act.href?.startsWith('tel:') && <PhoneCall size={12} />}
+                        {act.external && <ExternalLink size={12} />}
+                        <span>{act.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
             {isAiLoading && (
@@ -449,6 +469,34 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
               </div>
             )}
           </div>
+
+          {/* Quick Prompt Starter Chips for new chats */}
+          {messages.length <= 1 && (
+            <div style={{ padding: '8px 12px', background: 'var(--bg-surface-variant)', borderTop: '1px solid var(--border-divider)' }}>
+              <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
+                Common Questions (Tap to ask):
+              </div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {QUICK_PROMPT_CHIPS.map((chip, chipIdx) => (
+                  <button
+                    key={chipIdx}
+                    type="button"
+                    onClick={() => handleSendMessage(chip.query)}
+                    className="btn btn-secondary"
+                    style={{
+                      padding: '4px 10px',
+                      fontSize: '11.5px',
+                      minHeight: '28px',
+                      borderRadius: 'var(--radius-pill)',
+                      textAlign: 'left'
+                    }}
+                  >
+                    <span>{chip.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Input box */}
           <div style={{ padding: '8px 10px', borderTop: '1px solid var(--border-divider)', display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -461,7 +509,7 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
             />
-            <button className="btn btn-primary" onClick={handleSendMessage} style={{ borderRadius: '50%', width: 36, height: 36, padding: 0, flexShrink: 0, minHeight: '36px' }} aria-label="Send message">
+            <button className="btn btn-primary" onClick={() => handleSendMessage()} style={{ borderRadius: '50%', width: 36, height: 36, padding: 0, flexShrink: 0, minHeight: '36px' }} aria-label="Send message">
               <Send size={15} />
             </button>
           </div>
