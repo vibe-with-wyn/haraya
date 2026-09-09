@@ -202,6 +202,44 @@ export class AiTriageService {
         // Try next model
       }
     }
+
+    // Dynamic discovery fallback
+    try {
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        const availableModels = (listData.models || [])
+          .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+          .map((m) => m.name.replace(/^models\//, ''));
+
+        for (const modelName of availableModels) {
+          const dynUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+          const dynRes = await fetch(dynUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (dynRes.ok) {
+            const data = await dynRes.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              return {
+                reply: text,
+                actions: [
+                  { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+                  { label: 'Call PNP Hotline (177)', href: 'tel:177' }
+                ],
+                source: 'gemini-direct',
+                isOffline: false
+              };
+            }
+          }
+        }
+      }
+    } catch (e) {
+      // Offline fallback will catch this
+    }
+
     return null;
   }
 

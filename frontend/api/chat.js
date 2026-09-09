@@ -117,6 +117,42 @@ YOUR CORE BEHAVIOR & RULES:
       }
     }
 
+    // Dynamic Discovery Fallback: Query ListModels API for the exact active models on this project
+    if (!successfulData) {
+      try {
+        console.log('Querying ListModels API for available models...');
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+        if (listRes.ok) {
+          const listData = await listRes.json();
+          const availableModels = (listData.models || [])
+            .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+            .map((m) => m.name.replace(/^models\//, ''));
+
+          console.log('Available models from ListModels:', availableModels);
+
+          for (const modelName of availableModels) {
+            const dynUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+            const dynRes = await fetch(dynUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (dynRes.ok) {
+              successfulData = await dynRes.json();
+              break;
+            } else {
+              lastError = await dynRes.text();
+            }
+          }
+        } else {
+          lastError = await listRes.text();
+        }
+      } catch (discoverErr) {
+        console.error('Model discovery error:', discoverErr);
+      }
+    }
+
     if (!successfulData) {
       return res.status(502).json({
         error: 'Gemini upstream error across candidate models',
