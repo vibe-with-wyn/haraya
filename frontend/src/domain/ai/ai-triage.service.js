@@ -105,30 +105,27 @@ export class AiTriageService {
       return this.matchOfflineLegalTemplate(sanitizedPrompt);
     }
 
-    // 3. Try Serverless Gemini endpoints (/api/chat or /api/ai/chat)
-    const endpoints = ['/api/chat', '/api/ai/chat'];
-    for (const endpoint of endpoints) {
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: sanitizedPrompt, language })
-        });
+    // 3. Try Serverless Gemini endpoint (/api/chat)
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: sanitizedPrompt, language })
+      });
 
-        if (response.ok) {
-          const data = await response.json();
-          if (data && data.reply) {
-            return {
-              reply: data.reply,
-              actions: data.actions || [],
-              source: 'gemini-online',
-              isOffline: false
-            };
-          }
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.reply) {
+          return {
+            reply: data.reply,
+            actions: data.actions || [],
+            source: 'gemini-online',
+            isOffline: false
+          };
         }
-      } catch (err) {
-        // Continue to next endpoint or fallback
       }
+    } catch (err) {
+      // Continue to direct key or offline fallback
     }
 
     // 4. Optional Direct Client Gemini Fallback (if VITE_GEMINI_API_KEY is configured)
