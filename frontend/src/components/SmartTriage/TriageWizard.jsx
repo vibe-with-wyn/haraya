@@ -17,6 +17,14 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { PiiSanitizer } from '../../domain/pii/client-sanitizer';
+import { AiTriageService } from '../../domain/ai/ai-triage.service';
+
+const QUICK_PROMPT_CHIPS = [
+  { label: '🛡️ Sextortion / Leaked Photos', query: 'Someone is threatening to post my private photos unless I pay or send more. What should I do?' },
+  { label: '⚠️ BPO Protection Order', query: 'Paano kumuha ng Barangay Protection Order (BPO) para pigilan ang pananakot?' },
+  { label: '⚖️ Child Support / Sustento', query: 'Hindi nagbibigay ng sustento ang tatay ng anak ko. Ano ang legal kong karapatan?' },
+  { label: '📱 Online Harassment / Doxxing', query: 'Someone posted my phone number and home address online without my consent.' }
+];
 
 export default function TriageWizard({ language, onBack, onNavigate }) {
   const [activeTab, setActiveTab] = useState('triage');
