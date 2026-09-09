@@ -50,10 +50,10 @@ describe('AES-256-GCM Encrypted Vault Backup & Restore System', () => {
   describe('VaultBackupService Core Cryptography', () => {
     it('validates PIN requirements before encrypting', async () => {
       await expect(VaultBackupService.createEncryptedVault(sampleEvidenceItems, ''))
-        .rejects.toThrow(/PIN must be at least 4 characters/i);
+        .rejects.toThrow(/passcode must be at least 4 characters/i);
 
       await expect(VaultBackupService.createEncryptedVault(sampleEvidenceItems, '123'))
-        .rejects.toThrow(/PIN must be at least 4 characters/i);
+        .rejects.toThrow(/passcode must be at least 4 characters/i);
     });
 
     it('rejects exporting empty evidence list', async () => {
@@ -89,7 +89,7 @@ describe('AES-256-GCM Encrypted Vault Backup & Restore System', () => {
       const encryptedJson = await VaultBackupService.createEncryptedVault(sampleEvidenceItems, correctPin);
 
       await expect(VaultBackupService.decryptAndRestoreVault(encryptedJson, wrongPin))
-        .rejects.toThrow(/Decryption failed\. Incorrect PIN or corrupted vault file\./i);
+        .rejects.toThrow(/Decryption failed\. Incorrect passcode or corrupted vault file\./i);
     });
 
     it('successfully decrypts and restores full records, images, and audio with the correct PIN', async () => {
@@ -143,11 +143,11 @@ describe('AES-256-GCM Encrypted Vault Backup & Restore System', () => {
 
       // Verify modal opens
       expect(screen.getByRole('heading', { name: /Download Safe Backup/i })).toBeInTheDocument();
-      expect(screen.getByText(/Private & Locked with Your PIN/i)).toBeInTheDocument();
+      expect(screen.getByText(/Private & Locked with Your Passcode/i)).toBeInTheDocument();
 
       // Enter PIN and confirmation
-      const pinField = screen.getByPlaceholderText(/Enter at least 4 numbers or letters/i);
-      const confirmPinField = screen.getByPlaceholderText(/Re-enter secret PIN/i);
+      const pinField = screen.getByPlaceholderText(/Enter at least 4 characters/i);
+      const confirmPinField = screen.getByPlaceholderText(/Re-enter secret passcode/i);
 
       fireEvent.change(pinField, { target: { value: '8888' } });
       fireEvent.change(confirmPinField, { target: { value: '8888' } });
@@ -184,7 +184,7 @@ describe('AES-256-GCM Encrypted Vault Backup & Restore System', () => {
       fireEvent.change(fileInput);
 
       // Enter PIN
-      const pinInput = screen.getByPlaceholderText(/Enter secret PIN/i);
+      const pinInput = screen.getByPlaceholderText(/Enter secret passcode/i);
       fireEvent.change(pinInput, { target: { value: pin } });
 
       // Submit restore

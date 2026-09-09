@@ -549,11 +549,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
   const handleConfirmExportVault = async (e) => {
     if (e) e.preventDefault();
     if (!vaultPin || vaultPin.trim().length < 4) {
-      setVaultError('PIN must be at least 4 digits or characters.');
+      setVaultError('Secret passcode must be at least 4 characters.');
       return;
     }
     if (vaultPin !== vaultPinConfirm) {
-      setVaultError('PIN confirmation does not match. Please re-enter your PIN.');
+      setVaultError('Passcode confirmation does not match. Please re-enter your secret passcode.');
       return;
     }
 
@@ -573,7 +573,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
       setDialog({
         type: 'info',
         title: 'Safe Backup Downloaded',
-        message: 'Your backup file is safely locked with your secret PIN. If anyone opens this file on your device, it will show only scrambled random letters. Remember your PIN to unlock it anytime.',
+        message: 'Your backup file is safely locked with your secret passcode. If anyone opens this file on your device, it will show only scrambled random letters. Remember your passcode to unlock it anytime.',
         confirmText: 'Understood',
         onConfirm: () => setDialog(null)
       });
@@ -602,7 +602,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
       return;
     }
     if (!restorePin || restorePin.trim().length < 4) {
-      setRestoreError('Please enter your secret PIN (at least 4 characters).');
+      setRestoreError('Please enter your secret passcode (at least 4 characters).');
       return;
     }
 
@@ -647,7 +647,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
       });
     } catch (err) {
       console.error('Vault restore error:', err);
-      setRestoreError(err.message || 'Could not unlock file. Please check your PIN.');
+      setRestoreError(err.message || 'Could not unlock file. Please check your secret passcode.');
     } finally {
       setIsProcessingVault(false);
     }
@@ -704,7 +704,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
             <button
               className="btn btn-secondary locker-btn locker-btn-safe-backup"
               onClick={handleOpenExportVaultModal}
-              title="Download a private backup file locked with a PIN"
+              title="Download a private backup file locked with a secret passcode"
             >
               <Shield size={15} />
               <span>Download Safe Backup</span>
@@ -1404,7 +1404,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                   </h2>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Save a private copy of your evidence locked with a secret PIN.
+                  Save a private copy of your evidence locked with a secret passcode.
                 </p>
               </div>
 
@@ -1424,9 +1424,9 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 <div style={{ background: 'var(--google-blue-surface)', border: '1px solid rgba(26, 115, 232, 0.25)', borderRadius: 'var(--radius-sm)', padding: '12px 14px', marginBottom: 16, fontSize: '12.5px', color: 'var(--text-primary)', lineHeight: 1.45 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, marginBottom: 4, color: 'var(--google-blue)' }}>
                     <Lock size={14} />
-                    <span>Private & Locked with Your PIN</span>
+                    <span>Private & Locked with Your Passcode</span>
                   </div>
-                  All your photos, voice recordings, and notes will be saved into a private locked backup file. If anyone opens this file on your device, it will show only scrambled random letters. No one can read it without your secret PIN.
+                  All your photos, voice recordings, and notes will be saved into a private locked backup file. If anyone opens this file on your device, it will show only scrambled random letters. No one can read it without your secret passcode.
                 </div>
 
                 {vaultError && (
@@ -1437,7 +1437,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                 <div style={{ marginBottom: 14 }}>
                   <label htmlFor="vault-pin-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Choose a Secret PIN *
+                    Choose a Secret Passcode *
                   </label>
                   <input
                     id="vault-pin-input"
@@ -1445,14 +1445,14 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={vaultPin}
                     onChange={(e) => setVaultPin(e.target.value)}
-                    placeholder="Enter at least 4 numbers or letters"
+                    placeholder="Enter at least 4 characters (letters, numbers, or symbols)"
                     required
                   />
                 </div>
 
                 <div style={{ marginBottom: 10 }}>
                   <label htmlFor="vault-pin-confirm-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Confirm Secret PIN *
+                    Confirm Secret Passcode *
                   </label>
                   <input
                     id="vault-pin-confirm-input"
@@ -1460,7 +1460,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={vaultPinConfirm}
                     onChange={(e) => setVaultPinConfirm(e.target.value)}
-                    placeholder="Re-enter secret PIN"
+                    placeholder="Re-enter secret passcode"
                     required
                   />
                 </div>
@@ -1509,7 +1509,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                   </h2>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Open your saved backup file and enter your PIN to restore your evidence records.
+                  Open your saved backup file and enter your secret passcode to restore your evidence records.
                 </p>
               </div>
 
@@ -1563,7 +1563,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                 <div style={{ marginBottom: 10 }}>
                   <label htmlFor="restore-pin-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Enter Your Secret PIN *
+                    Enter Your Secret Passcode *
                   </label>
                   <input
                     id="restore-pin-input"
@@ -1571,7 +1571,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={restorePin}
                     onChange={(e) => setRestorePin(e.target.value)}
-                    placeholder="Enter secret PIN"
+                    placeholder="Enter secret passcode"
                     required
                   />
                 </div>

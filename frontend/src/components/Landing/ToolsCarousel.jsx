@@ -28,7 +28,7 @@ export default function ToolsCarousel({ onOpenDashboard }) {
       iconBg: 'var(--google-blue-surface)',
       iconColor: 'var(--google-blue)',
       headline: 'Keep screenshots, photos, and voice notes safe on your phone',
-      description: 'Save proof of threats, blackmail, or abuse. Everything is locked securely inside your phone with your secret PIN so no one else can see or tamper with it.',
+      description: 'Save proof of threats, blackmail, or abuse. Everything is locked securely inside your phone with your secret passcode so no one else can see or tamper with it.',
       actionText: 'Open Evidence Locker'
     },
     {

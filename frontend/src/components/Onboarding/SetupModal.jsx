@@ -231,12 +231,15 @@ export default function SetupModal({ onClose, onComplete }) {
                 <input
                   type="text"
                   className="haraya-form-input"
-                  placeholder="e.g. 7392 or mypin"
+                  placeholder="e.g. 9262 or secret#code"
                   value={masterPin}
                   onChange={(e) => setMasterPin(e.target.value)}
                   required
                   autoFocus
                 />
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block', marginTop: 4 }}>
+                  Typing this in the search bar unlocks Haraya. You can use numbers, words, or symbols.
+                </span>
               </div>
 
               <div>

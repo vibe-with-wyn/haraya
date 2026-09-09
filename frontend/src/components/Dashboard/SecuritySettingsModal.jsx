@@ -164,14 +164,14 @@ export default function SecuritySettingsModal({ onClose }) {
           /* View Mode */
           <div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
-              {/* Unlock PIN */}
+              {/* Unlock Secret Code */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-primary)', padding: '12px 14px', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Search size={16} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>Unlock Search PIN</div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>Unlock Secret Code</div>
                     <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>Type in Notes search to open Haraya</div>
                   </div>
                 </div>

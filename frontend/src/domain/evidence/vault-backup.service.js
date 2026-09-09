@@ -10,12 +10,12 @@ export class VaultBackupService {
   /**
    * Creates an encrypted .haraya vault package
    * @param {Array} items - Array of evidence records
-   * @param {string} pin - Secret PIN or passphrase chosen by user
+   * @param {string} pin - Secret passcode chosen by user
    * @returns {Promise<string>} JSON string of the encrypted envelope
    */
   static async createEncryptedVault(items, pin) {
     if (!pin || pin.trim().length < 4) {
-      throw new Error('PIN must be at least 4 characters/digits.');
+      throw new Error('Secret passcode must be at least 4 characters.');
     }
     if (!Array.isArray(items) || items.length === 0) {
       throw new Error('No evidence items to export in vault.');
@@ -52,12 +52,12 @@ export class VaultBackupService {
   /**
    * Decrypts and unpacks a .haraya vault package
    * @param {string|object} fileContent - Raw content of the .haraya vault file
-   * @param {string} pin - Secret PIN or passphrase entered by user
+   * @param {string} pin - Secret passcode entered by user
    * @returns {Promise<Array>} Decrypted array of evidence records
    */
   static async decryptAndRestoreVault(fileContent, pin) {
     if (!pin || pin.trim().length < 4) {
-      throw new Error('Please enter a valid PIN (minimum 4 characters).');
+      throw new Error('Please enter a valid secret passcode (minimum 4 characters).');
     }
 
     let envelope;
@@ -86,7 +86,7 @@ export class VaultBackupService {
       return parsedPayload.items;
     } catch (err) {
       console.error('Decryption failed:', err);
-      throw new Error('Decryption failed. Incorrect PIN or corrupted vault file.');
+      throw new Error('Decryption failed. Incorrect passcode or corrupted vault file.');
     }
   }
 }
