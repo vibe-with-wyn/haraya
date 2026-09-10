@@ -2,35 +2,20 @@ import React, { useState, useEffect } from 'react';
 import { Search, Plus, Trash2, CheckSquare, Square, StickyNote, Tag, X, Edit3, Check, Filter, ShoppingCart, ListTodo, FileText } from 'lucide-react';
 import { PinService } from '../../domain/crypto/pin.service';
 
-const STORAGE_KEY = 'haraya_camouflage_notes_v3';
+const STORAGE_KEY = 'haraya_camouflage_notes_v4';
 
 const INITIAL_NOTES = [
   {
     id: 'note-1',
-    title: 'Grocery & Palengke List',
-    category: 'Groceries',
-    items: [
-      { text: 'Bigas (5 kg / 10 kg)', checked: true },
-      { text: 'Bawang, sibuyas, kamatis, luya', checked: true },
-      { text: 'Itlog (1 tray / 30 pcs)', checked: false },
-      { text: 'Cooking oil, toyo, at suka', checked: false },
-      { text: 'Kape, gatas, at asukal', checked: true },
-      { text: 'Sabon panlaba & dishwashing liquid', checked: false }
-    ],
-    updatedAt: 'Today, 9:15 AM'
-  },
-  {
-    id: 'note-2',
-    title: 'Household Tasks & Reminders',
+    title: 'Daily Reminders & Checklist',
     category: 'Tasks',
     items: [
-      { text: 'Labada (Puting damit & bedsheets)', checked: true },
-      { text: 'Palit ng punda at kurtina', checked: false },
-      { text: 'Linis ng electric fan at ref', checked: false },
-      { text: 'Tapon ng basura bago mag-kolekta', checked: true },
-      { text: 'Mag-check ng pantry supplies', checked: false }
+      { text: 'Check daily schedule & reminders', checked: true },
+      { text: 'Buy pantry essentials & groceries', checked: true },
+      { text: 'Review household bills & expenses', checked: false },
+      { text: 'Reply to pending messages & calls', checked: false }
     ],
-    updatedAt: 'Yesterday, 4:30 PM'
+    updatedAt: 'Today, 9:15 AM'
   }
 ];
 
@@ -60,8 +45,15 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
   const [newTitle, setNewTitle] = useState('');
   const [newContent, setNewContent] = useState('');
   const [isChecklistMode, setIsChecklistMode] = useState(true);
-  const [newCategory, setNewCategory] = useState('Groceries');
+  const [newCategory, setNewCategory] = useState('Tasks');
   const [logoClicks, setLogoClicks] = useState(0);
+
+  // Edit Note State
+  const [editingNoteId, setEditingNoteId] = useState(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editContent, setEditContent] = useState('');
+  const [editIsChecklistMode, setEditIsChecklistMode] = useState(true);
+  const [editCategory, setEditCategory] = useState('Tasks');
 
   // Save notes to local storage
   useEffect(() => {
@@ -117,7 +109,80 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
   };
 
   const handleDeleteNote = (id) => {
+    if (editingNoteId === id) {
+      setEditingNoteId(null);
+    }
     setNotes(notes.filter((n) => n.id !== id));
+  };
+
+  const handleStartEdit = (note) => {
+    setEditingNoteId(note.id);
+    setEditTitle(note.title);
+    if (note.items && note.items.length > 0) {
+      setEditIsChecklistMode(true);
+      setEditContent(note.items.map((i) => i.text).join('\n'));
+    } else {
+      setEditIsChecklistMode(false);
+      setEditContent(note.content || '');
+    }
+    setEditCategory(note.category || 'Tasks');
+  };
+
+  const handleCancelEdit = () => {
+    setEditingNoteId(null);
+    setEditTitle('');
+    setEditContent('');
+  };
+
+  const handleSaveEdit = (e) => {
+    e.preventDefault();
+    if (!editTitle.trim()) return;
+
+    const currentNote = notes.find((n) => n.id === editingNoteId);
+    const existingStatusMap = new Map();
+    if (currentNote?.items) {
+      currentNote.items.forEach((item) => {
+        existingStatusMap.set(item.text.trim().toLowerCase(), item.checked);
+      });
+    }
+
+    let items = null;
+    let content = null;
+
+    if (editIsChecklistMode) {
+      items = editContent
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .map((text) => ({
+          text,
+          checked: existingStatusMap.get(text.toLowerCase()) || false
+        }));
+
+      if (items.length === 0) {
+        items = [{ text: editTitle.trim(), checked: false }];
+      }
+    } else {
+      content = editContent.trim();
+    }
+
+    setNotes(notes.map((n) => {
+      if (n.id === editingNoteId) {
+        return {
+          ...n,
+          title: editTitle.trim(),
+          category: editCategory,
+          items,
+          content,
+          updatedAt: 'Just now'
+        };
+      }
+      return n;
+    }));
+
+    setEditingNoteId(null);
+    setEditTitle('');
+    setEditContent('');
   };
 
   const handleCreateNote = (e) => {
@@ -402,90 +467,208 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
               gap: 14
             }}
           >
-            {filteredNotes.map((note) => (
-              <div
-                key={note.id}
-                style={{
-                  background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '16px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: 'var(--shadow-sm)',
-                  position: 'relative',
-                  transition: 'box-shadow 0.15s ease'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 8 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    {getNoteIcon(note.category, !!note.items)}
-                    <span style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3 }}>
-                      {note.title}
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => handleDeleteNote(note.id)}
-                    style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 2, flexShrink: 0 }}
-                    title="Delete Note"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
+            {filteredNotes.map((note) => {
+              const isEditing = editingNoteId === note.id;
 
-                {/* Checklist items */}
-                {note.items && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
-                    {note.items.map((item, idx) => (
-                      <div
-                        key={idx}
-                        onClick={() => handleToggleItem(note.id, idx)}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 9,
-                          cursor: 'pointer',
-                          fontSize: '13px',
-                          color: item.checked ? 'var(--text-tertiary)' : 'var(--text-primary)',
-                          textDecoration: item.checked ? 'line-through' : 'none',
-                          userSelect: 'none'
-                        }}
-                      >
-                        {item.checked ? (
-                          <CheckSquare size={16} color="var(--google-blue)" style={{ flexShrink: 0 }} />
-                        ) : (
-                          <Square size={16} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
-                        )}
-                        <span style={{ lineHeight: 1.35 }}>{item.text}</span>
+              return (
+                <div
+                  key={note.id}
+                  style={{
+                    background: 'var(--bg-surface)',
+                    border: isEditing ? '1px solid var(--google-blue)' : '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    boxShadow: isEditing ? '0 0 0 2px var(--google-blue-surface)' : 'var(--shadow-sm)',
+                    position: 'relative',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  {isEditing ? (
+                    <form onSubmit={handleSaveEdit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>Edit Note</span>
+                        <button
+                          type="button"
+                          onClick={handleCancelEdit}
+                          style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 2 }}
+                          title="Cancel"
+                          aria-label="Cancel edit"
+                        >
+                          <X size={15} />
+                        </button>
                       </div>
-                    ))}
-                  </div>
-                )}
 
-                {/* Plain text content */}
-                {note.content && (
-                  <p
-                    style={{
-                      fontSize: '13px',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.45,
-                      margin: '0 0 12px 0',
-                      whiteSpace: 'pre-line'
-                    }}
-                  >
-                    {note.content}
-                  </p>
-                )}
+                      {/* Format toggle: Checklist vs Plain Text */}
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <button
+                          type="button"
+                          onClick={() => setEditIsChecklistMode(true)}
+                          className={`btn ${editIsChecklistMode ? 'btn-primary' : 'btn-secondary'}`}
+                          style={{ padding: '3px 8px', fontSize: '11px', minHeight: '26px' }}
+                        >
+                          <CheckSquare size={12} />
+                          <span>Checklist</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditIsChecklistMode(false)}
+                          className={`btn ${!editIsChecklistMode ? 'btn-primary' : 'btn-secondary'}`}
+                          style={{ padding: '3px 8px', fontSize: '11px', minHeight: '26px' }}
+                        >
+                          <FileText size={12} />
+                          <span>Plain Text</span>
+                        </button>
+                      </div>
 
-                {/* Card Footer */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--border-divider)', fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                  <span className="brand-badge" style={{ fontSize: '10px', padding: '2px 8px', background: 'var(--bg-surface-variant)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                    {note.category}
-                  </span>
-                  <span>{note.updatedAt}</span>
+                      <input
+                        type="text"
+                        className="haraya-form-input"
+                        placeholder="Title..."
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        style={{ fontSize: '13px', padding: '6px 10px' }}
+                        required
+                        autoFocus
+                      />
+
+                      <textarea
+                        className="haraya-form-textarea"
+                        placeholder={editIsChecklistMode ? "Checklist items (one per line)..." : "Write your note here..."}
+                        value={editContent}
+                        onChange={(e) => setEditContent(e.target.value)}
+                        style={{ minHeight: '90px', fontSize: '12.5px', padding: '6px 10px' }}
+                      />
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Category:</span>
+                          <select
+                            value={editCategory}
+                            onChange={(e) => setEditCategory(e.target.value)}
+                            style={{
+                              background: 'var(--bg-surface-variant)',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: 'var(--radius-sm)',
+                              padding: '3px 6px',
+                              fontSize: '11px',
+                              color: 'var(--text-primary)'
+                            }}
+                          >
+                            {CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                              <option key={c} value={c}>{c}</option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: 6 }}>
+                          <button
+                            type="button"
+                            onClick={handleCancelEdit}
+                            className="btn btn-secondary"
+                            style={{ padding: '4px 10px', fontSize: '11.5px', minHeight: '28px' }}
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            className="btn btn-primary"
+                            style={{ padding: '4px 12px', fontSize: '11.5px', minHeight: '28px', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          >
+                            <Check size={13} />
+                            <span>Save</span>
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 8 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          {getNoteIcon(note.category, !!note.items)}
+                          <span style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3 }}>
+                            {note.title}
+                          </span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                          <button
+                            type="button"
+                            onClick={() => handleStartEdit(note)}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 2 }}
+                            title="Edit Note"
+                            aria-label="Edit Note"
+                          >
+                            <Edit3 size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteNote(note.id)}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 2 }}
+                            title="Delete Note"
+                            aria-label="Delete Note"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Checklist items */}
+                      {note.items && (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
+                          {note.items.map((item, idx) => (
+                            <div
+                              key={idx}
+                              onClick={() => handleToggleItem(note.id, idx)}
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 9,
+                                cursor: 'pointer',
+                                fontSize: '13px',
+                                color: item.checked ? 'var(--text-tertiary)' : 'var(--text-primary)',
+                                textDecoration: item.checked ? 'line-through' : 'none',
+                                userSelect: 'none'
+                              }}
+                            >
+                              {item.checked ? (
+                                <CheckSquare size={16} color="var(--google-blue)" style={{ flexShrink: 0 }} />
+                              ) : (
+                                <Square size={16} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
+                              )}
+                              <span style={{ lineHeight: 1.35 }}>{item.text}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Plain text content */}
+                      {note.content && (
+                        <p
+                          style={{
+                            fontSize: '13px',
+                            color: 'var(--text-secondary)',
+                            lineHeight: 1.45,
+                            margin: '0 0 12px 0',
+                            whiteSpace: 'pre-line'
+                          }}
+                        >
+                          {note.content}
+                        </p>
+                      )}
+
+                      {/* Card Footer */}
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--border-divider)', fontSize: '11px', color: 'var(--text-tertiary)' }}>
+                        <span className="brand-badge" style={{ fontSize: '10px', padding: '2px 8px', background: 'var(--bg-surface-variant)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                          {note.category}
+                        </span>
+                        <span>{note.updatedAt}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>
