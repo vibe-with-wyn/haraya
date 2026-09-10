@@ -182,7 +182,13 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
     setIsAiLoading(true);
 
     try {
-      const result = await AiTriageService.askLegalAssistant(promptToSend, language);
+      // Pass recent conversation history for conversational context
+      const historyContext = messages.slice(-4).map((m) => ({
+        role: m.sender === 'user' ? 'user' : 'model',
+        text: m.text
+      }));
+
+      const result = await AiTriageService.askLegalAssistant(promptToSend, language, historyContext);
       setMessages((prev) => [
         ...prev,
         {

@@ -92,7 +92,7 @@ export class AiTriageService {
   /**
    * Main query handler with client-side sanitization and hybrid offline fallback
    */
-  static async askLegalAssistant(rawInput, language = 'auto') {
+  static async askLegalAssistant(rawInput, language = 'auto', history = []) {
     if (!rawInput || !rawInput.trim()) {
       throw new Error('Input is empty');
     }
@@ -105,13 +105,18 @@ export class AiTriageService {
       return this.matchOfflineLegalTemplate(sanitizedPrompt);
     }
 
-    // 3. Try Serverless Gemini endpoint (/api/chat)
+    // 3. Try Serverless Gemini endpoint (/api/chat) with generous timeout
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8500);
+
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: sanitizedPrompt, language })
+        body: JSON.stringify({ prompt: sanitizedPrompt, language, history }),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
 
       if (response.ok) {
         const data = await response.json();
@@ -125,7 +130,7 @@ export class AiTriageService {
         }
       }
     } catch (err) {
-      // Continue to direct key or offline fallback
+      // Continue to direct key or instant offline fallback
     }
 
     // 4. Optional Direct Client Gemini Fallback (if VITE_GEMINI_API_KEY is configured)
@@ -159,7 +164,7 @@ export class AiTriageService {
       }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 600
+        maxOutputTokens: 1200
       }
     };
 
@@ -184,7 +189,12 @@ export class AiTriageService {
 
         if (res.ok) {
           const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const textParts = parts
+            .filter((p) => !p.thought && typeof p.text === 'string')
+            .map((p) => p.text.trim())
+            .filter(Boolean);
+          const text = textParts.length > 0 ? textParts.join('\n\n') : parts[0]?.text;
           if (text) {
             return {
               reply: text,
@@ -220,7 +230,12 @@ export class AiTriageService {
           });
           if (dynRes.ok) {
             const data = await dynRes.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const textParts = parts
+              .filter((p) => !p.thought && typeof p.text === 'string')
+              .map((p) => p.text.trim())
+              .filter(Boolean);
+            const text = textParts.length > 0 ? textParts.join('\n\n') : parts[0]?.text;
             if (text) {
               return {
                 reply: text,

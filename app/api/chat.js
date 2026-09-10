@@ -1,3 +1,15 @@
+// In-memory cached model to avoid re-testing failing models on warm lambdas
+let cachedWorkingModel = 'gemini-flash-latest';
+
+// Candidate model list (Fastest Flash models first)
+const candidateModels = [
+  'gemini-flash-latest',
+  'gemini-2.5-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash'
+];
+
 // Helper to parse body from either pre-parsed object or incoming raw stream
 async function parseBody(req) {
   if (req.body) {
@@ -36,7 +48,7 @@ export default async function handler(req, res) {
   }
 
   const body = await parseBody(req);
-  const { prompt, language } = body || {};
+  const { prompt, language, history } = body || {};
 
   if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
     return res.status(400).json({ error: 'Prompt is required' });
@@ -50,55 +62,60 @@ export default async function handler(req, res) {
     });
   }
 
-  const SYSTEM_INSTRUCTION = `You are Haraya's automated Emergency Legal Navigator & Incident Triager for women and victims of domestic abuse, online sexual exploitation, blackmail, and harassment in the Philippines.
+  const SYSTEM_INSTRUCTION = `You are Haraya's automated Emergency Legal Navigator & Incident Triager for women and crisis victims in the Philippines.
 
 YOUR CORE BEHAVIOR & RULES:
-1. TRAUMA-INFORMED & CALM: Begin with immediate reassurance and emotional safety. Validate the user ("You are not at fault. This is illegal under Philippine law.").
-2. STRICT PHILIPPINE LEGAL GROUNDING: You must cite only real Philippine laws and protections:
-   - RA 9262: Anti-Violence Against Women and Their Children (Physical, Psychological, and Economic Abuse / Sustento).
-   - RA 9995: Anti-Photo & Video Voyeurism Act (Non-consensual taking, possessing, or distributing intimate photos/videos).
-   - RA 10175: Cybercrime Prevention Act (Cyber-blackmail, extortion, threats, computer identity theft).
-   - RA 11313: Safe Spaces Act / Bawal Bastos Law (Online sexual harassment, cyberstalking, unwanted sexual remarks).
-   - RA 7610: Special Protection of Children Against Abuse (if minors are involved).
-3. SEXTORTION / PHOTO THREAT RULE: ALWAYS tell the victim NEVER to send money, NEVER to send more pictures, and NEVER to delete the chat history. Instruct them to take full screenshots with dates/handles, and use StopNCII.org (or TakeItDown for minors).
-4. PHYSICAL DANGER RULE: If the user indicates immediate physical peril ("he is outside", "sinasaktan ako ngayon", "may patalim"), tell them to prioritize physical escape and immediately call 911 or PNP-WCPC at 177.
-5. CONCISE & ACTIONABLE: Keep answers to 3-4 numbered steps. Avoid long walls of text.
-6. LANGUAGE MIRRORING: If the user speaks in Tagalog, respond in Tagalog. If in Bisaya, respond in Bisaya. If in Taglish, respond in warm, natural Taglish. If in English, respond in English.
-7. NOT A LAWYER DISCLAIMER: Always present advice as an automated emergency guide based on official Philippine laws and PNP/Barangay protocols, not a licensed attorney.`;
+1. SPECIFIC & ACTIONABLE FIRST: Directly address the user's exact concern in your very first sentence. Do not repeat generic greetings or breathing exercises if the user is asking a specific urgent question or follow-up. Get straight to practical safety and legal solutions.
+2. STRICT PHILIPPINE LEGAL GROUNDING: Cite real Philippine laws based on their situation:
+   - Domestic / Physical threats / stalking: RA 9262 (Anti-VAWC), 24-Hour Barangay Protection Order (BPO from Barangay Hall), or Temporary Protection Order (TPO).
+   - Non-consensual photos / video leak threats: RA 9995 (Anti-Photo & Video Voyeurism) and StopNCII.org.
+   - Online blackmail / extortion / hacking: RA 10175 (Cybercrime Prevention Act) and PNP Anti-Cybercrime (177).
+   - Catcalling / harassment / online stalking: RA 11313 (Safe Spaces Act).
+   - Minors involved: RA 7610 and TakeItDown.
+3. THREATS & BLACKMAIL RULES:
+   - If user is in immediate physical danger: Urge them to escape to a safe location, lock the door, and immediately call 911 or PNP-WCPC at 177.
+   - If threatened with money or photo leaks: Emphasize NEVER send money, NEVER send more pictures, and NEVER delete chat history. Preserve screenshots with timestamps/handles.
+4. CONCISE & NUMBERED: Format practical steps into 3-4 clear, numbered, easy-to-read actions.
+5. LANGUAGE MIRRORING: Match the user's language (Tagalog, Bisaya, English, or Taglish).
+6. DISCLAIMER: Frame advice as emergency guidance under Philippine legal procedures, not a licensed attorney.`;
 
   try {
+    // Build multi-turn conversational context if history is provided
+    const contents = [];
+    if (Array.isArray(history) && history.length > 0) {
+      for (const msg of history.slice(-4)) {
+        if (msg && msg.text && (msg.role === 'user' || msg.role === 'model')) {
+          contents.push({
+            role: msg.role,
+            parts: [{ text: msg.text }]
+          });
+        }
+      }
+    }
+    contents.push({
+      role: 'user',
+      parts: [{ text: `User query: "${prompt}". User selected language: ${language || 'auto'}` }]
+    });
+
     const payload = {
       system_instruction: {
         parts: [{ text: SYSTEM_INSTRUCTION }]
       },
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: `User query: "${prompt}". User selected language: ${language || 'auto'}` }]
-        }
-      ],
+      contents,
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 600,
+        maxOutputTokens: 1200, // Ample token budget for complete 3-4 step legal triage without premature truncation
         topP: 0.95
       }
     };
 
-    // Candidate model list (Active models verified from Google ListModels)
-    const candidateModels = [
-      'gemini-flash-latest',
-      'gemini-3.6-flash',
-      'gemini-3.5-flash',
-      'gemini-3.7-flash',
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-flash-lite-latest'
-    ];
-
     let lastError = null;
     let successfulData = null;
 
-    for (const model of candidateModels) {
+    // 1. Try cached working model first for sub-second response
+    const modelsToTry = [cachedWorkingModel, ...candidateModels.filter((m) => m !== cachedWorkingModel)];
+
+    for (const model of modelsToTry) {
       try {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         const response = await fetch(geminiUrl, {
@@ -109,6 +126,7 @@ YOUR CORE BEHAVIOR & RULES:
 
         if (response.ok) {
           successfulData = await response.json();
+          cachedWorkingModel = model; // Remember the fast working model
           break;
         } else {
           lastError = await response.text();
@@ -164,9 +182,18 @@ YOUR CORE BEHAVIOR & RULES:
     }
 
     const data = successfulData;
-    const candidateText =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.';
+    const candidate = data?.candidates?.[0];
+    const parts = candidate?.content?.parts || [];
+
+    // Filter out internal thought parts (Gemini 2.5/3) and join all response text blocks
+    const textParts = parts
+      .filter((p) => !p.thought && typeof p.text === 'string')
+      .map((p) => p.text.trim())
+      .filter(Boolean);
+
+    const candidateText = textParts.length > 0
+      ? textParts.join('\n\n')
+      : (parts[0]?.text || 'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.');
 
     // Detect contextual 1-tap actions to return alongside reply
     const lowerPrompt = prompt.toLowerCase();

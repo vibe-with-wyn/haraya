@@ -54,4 +54,51 @@ describe('TriageWizard Component', () => {
       expect(screen.getByText(/Sample legal advice under RA 9262/i)).toBeInTheDocument();
     });
   });
+
+  it('sends follow-up questions with conversation history context', async () => {
+    const { AiTriageService } = await import('../domain/ai/ai-triage.service');
+    const askSpy = vi.spyOn(AiTriageService, 'askLegalAssistant');
+    askSpy.mockResolvedValueOnce({
+      reply: 'First reply: You are safe here.',
+      actions: [{ label: 'Call PNP Emergency (177)', href: 'tel:177' }]
+    }).mockResolvedValueOnce({
+      reply: 'Second reply: For threats, immediately call 911 or get a BPO under RA 9262.',
+      actions: [{ label: 'Save Proof to Locker', tab: 'evidence' }]
+    });
+
+    render(<TriageWizard language="en" onBack={() => {}} onNavigate={() => {}} />);
+
+    // Switch to chat tab
+    fireEvent.click(screen.getByRole('button', { name: /Ask Questions/i }));
+
+    const input = screen.getByPlaceholderText(/Ask a question/i);
+    const sendBtn = screen.getByRole('button', { name: /Send message/i });
+
+    // Turn 1: "help"
+    fireEvent.change(input, { target: { value: 'help' } });
+    fireEvent.click(sendBtn);
+
+    await waitFor(() => {
+      expect(screen.getByText(/First reply: You are safe here/i)).toBeInTheDocument();
+    });
+
+    // Turn 2: "what should i do im being threatened"
+    fireEvent.change(input, { target: { value: 'what should i do im being threatened' } });
+    fireEvent.click(sendBtn);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Second reply: For threats, immediately call 911/i)).toBeInTheDocument();
+    });
+
+    // Verify askLegalAssistant was called twice, and second call received the prior history
+    expect(askSpy).toHaveBeenCalledTimes(2);
+    const secondCallArgs = askSpy.mock.calls[1];
+    expect(secondCallArgs[0]).toBe('what should i do im being threatened');
+    expect(secondCallArgs[2]).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ role: 'user', text: 'help' }),
+        expect.objectContaining({ role: 'model', text: 'First reply: You are safe here.' })
+      ])
+    );
+  });
 });
