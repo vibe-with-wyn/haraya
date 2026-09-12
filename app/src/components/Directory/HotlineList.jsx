@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Phone, PhoneCall, Shield, ArrowLeft } from 'lucide-react';
 import { PHILIPPINE_HOTLINES, BPO_STEPS } from '../../data/philippineData';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 export default function HotlineList({ onBack }) {
+  const { t } = useTranslation();
   const [filterCategory, setFilterCategory] = useState('ALL');
 
   const filtered = filterCategory === 'ALL'
@@ -10,22 +12,22 @@ export default function HotlineList({ onBack }) {
     : PHILIPPINE_HOTLINES.filter(h => h.category === filterCategory);
 
   const categories = [
-    { id: 'ALL', label: 'All Hotlines' },
-    { id: 'EMERGENCY', label: '911 Emergency' },
-    { id: 'POLICE', label: 'Police & Women’s Desk' },
-    { id: 'SOCIAL_WELFARE', label: 'DSWD Crisis' },
-    { id: 'LEGAL_AID', label: 'Free Legal Aid (PAO)' },
-    { id: 'CYBERCRIME', label: 'Cybercrime / Blackmail' }
+    { id: 'ALL', label: t('tools.directory.catAll', 'All Hotlines') },
+    { id: 'EMERGENCY', label: t('tools.directory.catEmergency', '911 Emergency') },
+    { id: 'POLICE', label: t('tools.directory.catPolice', 'Police & Women’s Desk') },
+    { id: 'SOCIAL_WELFARE', label: t('tools.directory.catSocialWelfare', 'DSWD Crisis') },
+    { id: 'LEGAL_AID', label: t('tools.directory.catLegalAid', 'Free Legal Aid (PAO)') },
+    { id: 'CYBERCRIME', label: t('tools.directory.catCybercrime', 'Cybercrime / Blackmail') }
   ];
 
   return (
     <div style={{ maxWidth: '820px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
-          Emergency Numbers & Barangay Help
+          {t('tools.directory.title', 'Philippine Emergency Hotlines')}
         </h2>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
-          Official contacts for the Philippine National Police, DSWD, Public Attorney's Office, and NBI.
+          {t('tools.directory.subtitle', 'Verified 24/7 hotlines for immediate police response, cybercrime investigation, domestic violence protection, and free legal aid.')}
         </p>
       </div>
 
@@ -63,7 +65,7 @@ export default function HotlineList({ onBack }) {
                 style={{ flex: 1, padding: '8px 12px', fontSize: '13px', minHeight: '38px' }}
               >
                 <PhoneCall size={15} />
-                <span>Call {hotline.phone}</span>
+                <span>{t('tools.directory.callLabel', 'Call')} {hotline.phone}</span>
               </a>
               {hotline.altPhone && (
                 <a

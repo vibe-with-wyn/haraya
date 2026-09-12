@@ -15,8 +15,11 @@ import GoBagChecklist from './components/SafetyPlan/GoBagChecklist';
 import SetupModal from './components/Onboarding/SetupModal';
 import SecuritySettingsModal from './components/Dashboard/SecuritySettingsModal';
 import { PinService } from './domain/crypto/pin.service';
+import { LanguageProvider, useTranslation } from './domain/i18n/language-context';
 
-export default function App() {
+function AppContent() {
+  const { language, setLanguage } = useTranslation();
+
   // 1. Initialize mode: Installed PWA opens directly in Camouflage "Notes"
   const [appMode, setAppMode] = useState(() => {
     if (PinService.isLockedOut()) {
@@ -42,7 +45,6 @@ export default function App() {
   });
 
   const [dashboardTab, setDashboardTab] = useState('home');
-  const [language, setLanguage] = useState('en');
   const [showSetupModal, setShowSetupModal] = useState(false);
   const [showSecuritySettings, setShowSecuritySettings] = useState(false);
 
@@ -251,5 +253,13 @@ export default function App() {
       {/* Persistent Panic Quick Escape Floating Button */}
       {(appMode === 'landing' || appMode === 'dashboard') && <QuickEscapeBtn />}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

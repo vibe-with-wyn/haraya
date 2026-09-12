@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { LogOut } from 'lucide-react';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 export default function QuickEscapeBtn() {
+  const { t } = useTranslation();
   const triggerEscape = () => {
     // 1. Wipe in-memory session and replace history
     try {
@@ -34,7 +36,7 @@ export default function QuickEscapeBtn() {
         aria-label="Quick Exit to Google"
       >
         <LogOut size={16} />
-        <span>Quick Exit</span>
+        <span>{t('landing.quickExit', 'Quick Exit')}</span>
       </button>
     </div>
   );

@@ -1,20 +1,18 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
 import CustomSelect from './CustomSelect';
-
-const LANGUAGES = [
-  { value: 'en', label: 'English', subLabel: 'Standard English' },
-  { value: 'tl', label: 'Tagalog', subLabel: 'Filipino' },
-  { value: 'ceb', label: 'Cebuano', subLabel: 'Bisaya' },
-  { value: 'ilo', label: 'Ilocano', subLabel: 'Ilokano' }
-];
+import { useTranslation, SUPPORTED_LANGUAGES } from '../../domain/i18n/language-context';
 
 export default function LanguageDropdown({ currentLanguage, onLanguageChange }) {
+  const { language, setLanguage } = useTranslation();
+  const selectedLanguage = currentLanguage || language;
+  const handleSelect = onLanguageChange || setLanguage;
+
   return (
     <CustomSelect
-      options={LANGUAGES}
-      value={currentLanguage}
-      onChange={onLanguageChange}
+      options={SUPPORTED_LANGUAGES}
+      value={selectedLanguage}
+      onChange={handleSelect}
       variant="pill"
       icon={Globe}
       headerTitle="Select Language / Wika"

@@ -4,29 +4,31 @@ import { PHILIPPINE_HOTLINES } from '../../data/philippineData';
 import { ContactsService } from '../../domain/contacts/contacts.service';
 import CustomSelect from '../common/CustomSelect';
 import ContactsModal from './ContactsModal';
+import { useTranslation } from '../../domain/i18n/language-context';
 
-const SITUATION_OPTIONS = [
+const getSituationOptions = (t) => [
   {
     value: 'danger',
-    label: 'Immediate Danger (Call PNP / 911)',
-    subLabel: 'Requests urgent police or emergency dispatch',
+    label: t('tools.sos.situations.danger.label', 'Immediate Danger (Call PNP / 911)'),
+    subLabel: t('tools.sos.situations.danger.subLabel', 'Requests urgent police or emergency dispatch'),
     text: 'EMERGENCY! I am in danger right now. Please send help or call PNP / 911 immediately. My live GPS location:'
   },
   {
     value: 'stalked',
-    label: 'Being Followed / Stalked',
-    subLabel: 'Alerts contact to stay on standby or call immediately',
+    label: t('tools.sos.situations.stalked.label', 'Being Followed / Stalked'),
+    subLabel: t('tools.sos.situations.stalked.subLabel', 'Alerts contact to stay on standby or call immediately'),
     text: 'URGENT: Someone is following/stalking me. Please stay on standby or call me. My live GPS location:'
   },
   {
     value: 'pickup',
-    label: 'Need Immediate Safe Pick-up',
-    subLabel: 'Requests urgent ride away from current location',
+    label: t('tools.sos.situations.pickup.label', 'Need Immediate Safe Pick-up'),
+    subLabel: t('tools.sos.situations.pickup.subLabel', 'Requests urgent ride away from current location'),
     text: 'URGENT: I need to leave safely now. Please pick me up as soon as possible. My live GPS location:'
   }
 ];
 
 export default function SosModal({ onClose }) {
+  const { t } = useTranslation();
   const [location, setLocation] = useState(null);
   const [locating, setLocating] = useState(true);
   const [locError, setLocError] = useState('');
@@ -68,8 +70,9 @@ export default function SosModal({ onClose }) {
     fetchLocation();
   }, []);
 
+  const situationOptions = getSituationOptions(t);
   const mapsUrl = location ? `https://maps.google.com/?q=${location.lat},${location.lng}` : '';
-  const currentOption = SITUATION_OPTIONS.find((t) => t.value === selectedTemplate) || SITUATION_OPTIONS[0];
+  const currentOption = situationOptions.find((opt) => opt.value === selectedTemplate) || situationOptions[0];
   const emergencyMessage = `${currentOption.text} ${mapsUrl || '[Location acquiring...]'}`;
 
   // Multi-recipient SMS link
@@ -108,10 +111,10 @@ export default function SosModal({ onClose }) {
           </div>
           <div>
             <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
-              Emergency SOS & Live Dispatch
+              {t('tools.sos.title', 'One-Tap Emergency SOS')}
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
-              Broadcast live GPS coordinates or call emergency responders
+              {t('tools.sos.subtitle', 'Instantly send your live GPS location and distress message to your primary contact via SMS, Viber, Messenger, or WhatsApp.')}
             </p>
           </div>
         </div>
@@ -123,7 +126,7 @@ export default function SosModal({ onClose }) {
           style={{ padding: '7px 14px', fontSize: '13px', minHeight: '36px' }}
         >
           <Users size={15} color="var(--google-blue)" />
-          <span>Manage Contacts ({contacts.length})</span>
+          <span>{t('tools.sos.manageContacts', 'Manage Contacts ({count})').replace('{count}', contacts.length)}</span>
         </button>
       </div>
 
@@ -146,7 +149,7 @@ export default function SosModal({ onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <AlertCircle size={18} color="#b06000" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
-              <strong>911 Fallback Active:</strong> No trusted contacts set. Tap to add emergency recipients.
+              <strong>{t('tools.sos.fallbackBannerTitle', '911 Fallback Active:')}</strong> {t('tools.sos.fallbackBannerDesc', 'No trusted contacts set. Tap to add emergency recipients.')}
             </span>
           </div>
           <button
@@ -154,7 +157,7 @@ export default function SosModal({ onClose }) {
             className="btn btn-primary"
             style={{ padding: '4px 12px', fontSize: '12px', minHeight: '28px' }}
           >
-            + Add Contacts
+            {t('tools.sos.addContactsBtn', '+ Add Contacts')}
           </button>
         </div>
       )}
@@ -186,7 +189,7 @@ export default function SosModal({ onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <MapPin size={16} color="var(--google-blue)" />
             <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
-              Live GPS Coordinates:
+              {t('tools.sos.liveGpsCoords', 'Live GPS Coordinates:')}
             </span>
           </div>
 
@@ -194,13 +197,13 @@ export default function SosModal({ onClose }) {
             {locating ? (
               <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <RotateCw size={12} className="spin" />
-                Acquiring GPS...
+                {t('tools.sos.acquiringGps', 'Acquiring GPS...')}
               </span>
             ) : location ? (
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ fontSize: '12px', color: 'var(--google-green)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <Check size={13} />
-                  GPS Active (±{location.accuracy}m)
+                  {t('tools.sos.gpsActive', 'GPS Active (±{accuracy}m)').replace('{accuracy}', location.accuracy)}
                 </span>
                 <button
                   type="button"
@@ -214,7 +217,7 @@ export default function SosModal({ onClose }) {
             ) : (
               <span style={{ fontSize: '12px', color: 'var(--google-red)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <AlertTriangle size={13} />
-                {locError || 'GPS Off'}
+                {locError || t('tools.sos.gpsOff', 'GPS Off')}
               </span>
             )}
           </div>
@@ -223,16 +226,16 @@ export default function SosModal({ onClose }) {
         {/* Situation Message Selector */}
         <div style={{ marginBottom: 14 }}>
           <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
-            SITUATION MESSAGE TEMPLATE
+            {t('tools.sos.situationTemplateLabel', 'SITUATION MESSAGE TEMPLATE')}
           </label>
           <CustomSelect
-            options={SITUATION_OPTIONS}
+            options={situationOptions}
             value={selectedTemplate}
             onChange={setSelectedTemplate}
-            headerTitle="Select Distress Situation"
+            headerTitle={t('tools.sos.situationSelectTitle', 'Select Distress Situation')}
             fullWidth
             variant="form"
-            aria-label="Select Distress Situation"
+            aria-label={t('tools.sos.situationSelectTitle', 'Select Distress Situation')}
           />
         </div>
 
@@ -247,7 +250,7 @@ export default function SosModal({ onClose }) {
           }}
         >
           <div style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', color: 'var(--text-tertiary)', letterSpacing: '0.5px', marginBottom: 4 }}>
-            Message Preview (Auto-Generated):
+            {t('tools.sos.messagePreviewLabel', 'Message Preview (Auto-Generated):')}
           </div>
           <p style={{ fontSize: '13px', color: 'var(--text-primary)', margin: 0, lineHeight: 1.45, wordBreak: 'break-word' }}>
             {emergencyMessage}
@@ -260,7 +263,7 @@ export default function SosModal({ onClose }) {
                 rel="noreferrer"
                 style={{ color: 'var(--google-blue)', textDecoration: 'none', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 3 }}
               >
-                <span>Open Google Maps Pin</span>
+                <span>{t('tools.sos.openMapsPin', 'Open Google Maps Pin')}</span>
                 <ExternalLink size={12} />
               </a>
             </div>
@@ -290,7 +293,7 @@ export default function SosModal({ onClose }) {
               }}
             >
               <Send size={17} />
-              <span>Send SOS SMS to All Contacts ({contacts.length})</span>
+              <span>{t('tools.sos.sendSmsToAll', 'Send SOS SMS to All Contacts ({count})').replace('{count}', contacts.length)}</span>
             </a>
           ) : (
             <a
@@ -313,7 +316,7 @@ export default function SosModal({ onClose }) {
               }}
             >
               <PhoneCall size={17} />
-              <span>Call 911 Emergency Hotline (Fallback)</span>
+              <span>{t('tools.sos.call911Fallback', 'Call 911 (Police / Emergency) (Fallback)')}</span>
             </a>
           )}
         </div>
@@ -322,9 +325,9 @@ export default function SosModal({ onClose }) {
         {hasContacts && (
           <div style={{ marginBottom: 18 }}>
             <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span>Direct Channels per Contact:</span>
+              <span>{t('tools.sos.directChannelsHeader', 'Direct Channels per Contact:')}</span>
               <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', fontWeight: 400 }}>
-                Tap SMS or Chat to send without calling
+                {t('tools.sos.directChannelsSub', 'Tap SMS or Chat to send without calling')}
               </span>
             </div>
 
@@ -362,7 +365,7 @@ export default function SosModal({ onClose }) {
                         </span>
                         {idx === 0 && (
                           <span className="brand-badge" style={{ fontSize: '10px', padding: '1px 6px', background: 'var(--google-green-surface)', color: 'var(--google-green)', border: 'none' }}>
-                            Primary
+                            {t('tools.sos.primaryBadge', 'Primary')}
                           </span>
                         )}
                         {c.relationship && (
@@ -378,7 +381,7 @@ export default function SosModal({ onClose }) {
                             {c.phone}
                           </span>
                         ) : (
-                          <span>No phone set</span>
+                          <span>{t('tools.sos.noPhoneSet', 'No phone set')}</span>
                         )}
                         {messengerId && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--google-blue)' }}>
@@ -422,10 +425,10 @@ export default function SosModal({ onClose }) {
                           href={`tel:${cleanPhone}`}
                           className="btn btn-secondary"
                           style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: 'var(--google-green)', borderColor: 'rgba(52, 168, 83, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                          title={`Call ${c.name}`}
+                          title={`${t('tools.sos.callAction', 'Call')} ${c.name}`}
                         >
                           <Phone size={12} />
-                          <span>Call</span>
+                          <span>{t('tools.sos.callAction', 'Call')}</span>
                         </a>
                       )}
 
@@ -487,7 +490,7 @@ export default function SosModal({ onClose }) {
             style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
           >
             <Share2 size={15} />
-            <span>Share (Viber/Chat)</span>
+            <span>{t('tools.sos.shareAction', 'Share (Viber/Chat)')}</span>
           </button>
           <button
             className="btn btn-secondary"
@@ -495,7 +498,7 @@ export default function SosModal({ onClose }) {
             style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
           >
             {copied ? <Check size={15} color="var(--google-green)" /> : <Copy size={15} />}
-            <span>{copied ? 'Copied!' : 'Copy Text'}</span>
+            <span>{copied ? t('tools.sos.copiedAction', 'Copied!') : t('tools.sos.copyAction', 'Copy Text')}</span>
           </button>
           <a
             href="tel:911"
@@ -503,7 +506,7 @@ export default function SosModal({ onClose }) {
             style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px', color: 'var(--google-red)', borderColor: 'var(--border-subtle)', textDecoration: 'none' }}
           >
             <Phone size={15} />
-            <span>Call 911 Directly</span>
+            <span>{t('tools.sos.call911', 'Call 911 (Police / Emergency)')}</span>
           </a>
         </div>
       </div>
@@ -512,10 +515,10 @@ export default function SosModal({ onClose }) {
       <div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
           <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
-            Official Emergency Hotlines (24/7 Direct Call)
+            {t('tools.sos.hotlinesHeading', 'Official Emergency Hotlines (24/7 Direct Call)')}
           </span>
           <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-            Toll-Free in the Philippines
+            {t('tools.sos.tollFree', 'Toll-Free in the Philippines')}
           </span>
         </div>
 

@@ -2,8 +2,11 @@ import React from 'react';
 import { Lock, Key, Sun, Moon } from 'lucide-react';
 import HirayaIcon from '../common/HirayaIcon';
 import LanguageDropdown from '../common/LanguageDropdown';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 export default function DashboardHeader({ language, setLanguage, onLockSession, onOpenSecuritySettings, theme, onToggleTheme }) {
+  const { t } = useTranslation();
+
   return (
     <header className="google-header" style={{ borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}>
       <div className="brand-wrapper">
@@ -25,15 +28,15 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           className="btn btn-secondary"
           onClick={onToggleTheme}
           style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
-          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          title={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
+          aria-label={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
         >
           {theme === 'dark' ? (
             <Sun size={15} color="#fbbf24" fill="#fbbf24" strokeWidth={1.5} />
           ) : (
             <Moon size={15} color="#1e293b" fill="#1e293b" strokeWidth={1} />
           )}
-          <span className="header-btn-text">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          <span className="header-btn-text">{theme === 'dark' ? t('header.light') : t('header.dark')}</span>
         </button>
 
         {/* Security PINs Config */}
@@ -41,10 +44,10 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           className="btn btn-secondary"
           onClick={onOpenSecuritySettings}
           style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
-          title="Secret Code Settings"
+          title={t('header.securityTitle')}
         >
           <Key size={15} color="var(--google-blue)" />
-          <span className="header-btn-text">Security</span>
+          <span className="header-btn-text">{t('header.security')}</span>
         </button>
 
         {/* Lock Session & Camouflage Button */}
@@ -52,10 +55,10 @@ export default function DashboardHeader({ language, setLanguage, onLockSession, 
           className="btn btn-secondary"
           onClick={onLockSession}
           style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '36px' }}
-          title="Lock and hide inside Notes"
+          title={t('header.lockAppTitle')}
         >
           <Lock size={14} />
-          <span className="header-btn-text">Lock App</span>
+          <span className="header-btn-text">{t('header.lockApp')}</span>
         </button>
       </div>
     </header>

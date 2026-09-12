@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { X, UserPlus, Trash2, Phone, Users, ShieldCheck, Check, MessageSquare, ExternalLink, Smartphone, MessageCircle } from 'lucide-react';
 import { ContactsService } from '../../domain/contacts/contacts.service';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 const RELATIONSHIP_TAGS = ['Sister', 'Family', 'Friend', 'Lawyer', 'Barangay', 'Work'];
 
 export default function ContactsModal({ isOpen, onClose, contacts, onContactsChange }) {
+  const { t } = useTranslation();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [messengerHandle, setMessengerHandle] = useState('');
@@ -19,7 +21,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
   const handleAdd = (e) => {
     e.preventDefault();
     if (!name.trim() || (!phone.trim() && !messengerHandle.trim())) {
-      alert('Please enter at least a phone number or a Facebook Messenger username.');
+      alert(t('tools.contacts.alertValidation', 'Please enter at least a phone number or a Facebook Messenger username.'));
       return;
     }
 
@@ -76,10 +78,10 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
             </div>
             <div>
               <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
-                Trusted Emergency Contacts
+                {t('tools.contacts.title', 'Trusted Emergency Contacts')}
               </h3>
               <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0 }}>
-                {contacts.length} contact{contacts.length !== 1 ? 's' : ''} saved privately on this device
+                {t('tools.contacts.subtitle', '{count} contact(s) saved privately on this device').replace('{count}', contacts.length)}
               </p>
             </div>
           </div>
@@ -115,7 +117,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
               style={{ width: '100%', padding: '10px 16px', fontSize: '13.5px', marginBottom: 16 }}
             >
               <UserPlus size={16} />
-              <span>Add New Emergency Contact</span>
+              <span>{t('tools.contacts.addNew', 'Add New Emergency Contact')}</span>
             </button>
           ) : (
             <form
@@ -129,18 +131,18 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
               }}
             >
               <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 10 }}>
-                Add Trusted Contact:
+                {t('tools.contacts.addTitle', 'Add Trusted Contact:')}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 12 }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Contact Name *
+                    {t('tools.contacts.nameLabel', 'Contact Name *')}
                   </label>
                   <input
                     type="text"
                     className="haraya-form-input"
-                    placeholder="Full Name (e.g. Ate Sarah / Atty. Cruz / Mama)"
+                    placeholder={t('tools.contacts.namePlaceholder', 'Full Name (e.g. Ate Sarah / Atty. Cruz / Mama)')}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -150,12 +152,12 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
 
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Mobile Number (for Cellular SMS & Call)
+                    {t('tools.contacts.phoneLabel', 'Mobile Number (for Cellular SMS & Call)')}
                   </label>
                   <input
                     type="tel"
                     className="haraya-form-input"
-                    placeholder="e.g. 09171234567"
+                    placeholder={t('tools.contacts.phonePlaceholder', 'e.g. 09171234567')}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -163,17 +165,17 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
 
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Facebook Messenger Username or Link (Optional)
+                    {t('tools.contacts.messengerLabel', 'Facebook Messenger Username or Link (Optional)')}
                   </label>
                   <input
                     type="text"
                     className="haraya-form-input"
-                    placeholder="e.g. m.me/sarah_cruz or username (Works on Free Data / Wi-Fi)"
+                    placeholder={t('tools.contacts.messengerPlaceholder', 'e.g. m.me/sarah_cruz or username (Works on Free Data / Wi-Fi)')}
                     value={messengerHandle}
                     onChange={(e) => setMessengerHandle(e.target.value)}
                   />
                   <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: 2, display: 'block' }}>
-                    Allows 1-tap emergency dispatch over Messenger even if you have no mobile load.
+                    {t('tools.contacts.messengerSubtext', 'Allows 1-tap emergency dispatch over Messenger even if you have no mobile load.')}
                   </span>
                 </div>
 
@@ -184,30 +186,30 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                     onClick={() => setShowMorePlatforms(true)}
                     style={{ background: 'none', border: 'none', color: 'var(--google-blue)', fontSize: '12px', cursor: 'pointer', textAlign: 'left', padding: '2px 0', fontWeight: 600 }}
                   >
-                    + Add Viber or WhatsApp numbers (optional)
+                    {t('tools.contacts.moreChannels', '+ Add Viber or WhatsApp numbers (optional)')}
                   </button>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 4 }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                        Viber Number
+                        {t('tools.contacts.viberLabel', 'Viber Number')}
                       </label>
                       <input
                         type="tel"
                         className="haraya-form-input"
-                        placeholder="e.g. 09171234567"
+                        placeholder={t('tools.contacts.viberPlaceholder', 'e.g. 09171234567')}
                         value={viberNumber}
                         onChange={(e) => setViberNumber(e.target.value)}
                       />
                     </div>
                     <div>
                       <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                        WhatsApp Number
+                        {t('tools.contacts.whatsappLabel', 'WhatsApp Number')}
                       </label>
                       <input
                         type="tel"
                         className="haraya-form-input"
-                        placeholder="e.g. 09171234567"
+                        placeholder={t('tools.contacts.whatsappPlaceholder', 'e.g. 09171234567')}
                         value={whatsappNumber}
                         onChange={(e) => setWhatsappNumber(e.target.value)}
                       />
@@ -218,24 +220,24 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
 
               {/* Tag Chips */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 14 }}>
-                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Tag:</span>
-                {RELATIONSHIP_TAGS.map((t) => (
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{t('tools.contacts.tagLabel', 'Tag:')}</span>
+                {RELATIONSHIP_TAGS.map((tagKey) => (
                   <button
-                    key={t}
+                    key={tagKey}
                     type="button"
-                    onClick={() => setTag(t)}
+                    onClick={() => setTag(tagKey)}
                     style={{
                       padding: '3px 10px',
                       borderRadius: 'var(--radius-pill)',
                       fontSize: '11.5px',
-                      fontWeight: tag === t ? 600 : 500,
-                      border: tag === t ? '1px solid var(--google-blue)' : '1px solid var(--border-subtle)',
-                      background: tag === t ? 'var(--google-blue-surface)' : 'var(--bg-primary)',
-                      color: tag === t ? 'var(--google-blue)' : 'var(--text-secondary)',
+                      fontWeight: tag === tagKey ? 600 : 500,
+                      border: tag === tagKey ? '1px solid var(--google-blue)' : '1px solid var(--border-subtle)',
+                      background: tag === tagKey ? 'var(--google-blue-surface)' : 'var(--bg-primary)',
+                      color: tag === tagKey ? 'var(--google-blue)' : 'var(--text-secondary)',
                       cursor: 'pointer'
                     }}
                   >
-                    {t}
+                    {t(`tools.contacts.tags.${tagKey}`, tagKey)}
                   </button>
                 ))}
               </div>
@@ -246,10 +248,10 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                   onClick={() => setIsAdding(false)}
                   style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontSize: '13px', cursor: 'pointer', padding: '6px 12px' }}
                 >
-                  Cancel
+                  {t('tools.contacts.cancelBtn', 'Cancel')}
                 </button>
                 <button type="submit" className="btn btn-primary" style={{ padding: '6px 16px', fontSize: '13px', minHeight: '34px' }}>
-                  Save Contact
+                  {t('tools.contacts.saveBtn', 'Save Contact')}
                 </button>
               </div>
             </form>
@@ -260,10 +262,10 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
             <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--text-tertiary)' }}>
               <Users size={32} style={{ opacity: 0.4, marginBottom: 8 }} />
               <p style={{ fontSize: '13.5px', margin: '0 0 4px 0', color: 'var(--text-primary)', fontWeight: 600 }}>
-                No emergency contacts added yet
+                {t('tools.contacts.emptyTitle', 'No emergency contacts added yet')}
               </p>
               <p style={{ fontSize: '12px', margin: 0, color: 'var(--text-secondary)' }}>
-                When no contacts are added, emergency alerts automatically fallback to 911 dispatch.
+                {t('tools.contacts.emptyDesc', 'When no contacts are added, emergency alerts automatically fallback to 911 dispatch.')}
               </p>
             </div>
           ) : (
@@ -290,12 +292,12 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                       </span>
                       {idx === 0 && (
                         <span className="brand-badge" style={{ fontSize: '10px', padding: '1px 6px', background: 'var(--google-green-surface)', color: 'var(--google-green)', border: 'none' }}>
-                          Primary
+                          {t('tools.sos.primaryBadge', 'Primary')}
                         </span>
                       )}
                       {c.relationship && (
                         <span className="brand-badge" style={{ fontSize: '10px', padding: '1px 6px', background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                          {c.relationship}
+                          {t(`tools.contacts.tags.${c.relationship}`, c.relationship)}
                         </span>
                       )}
                     </div>
@@ -333,7 +335,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                         href={`tel:${c.phone.replace(/[^0-9+]/g, '')}`}
                         className="btn btn-secondary"
                         style={{ padding: '4px 8px', minHeight: '28px', fontSize: '12px' }}
-                        title={`Call ${c.name}`}
+                        title={t('tools.contacts.callAction', 'Call {name}').replace('{name}', c.name)}
                       >
                         <Phone size={13} />
                       </a>
@@ -342,7 +344,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
                       type="button"
                       onClick={() => handleDelete(c.id)}
                       style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: '6px' }}
-                      title="Remove contact"
+                      title={t('tools.contacts.removeAction', 'Remove contact')}
                     >
                       <Trash2 size={15} />
                     </button>
@@ -368,7 +370,7 @@ export default function ContactsModal({ isOpen, onClose, contacts, onContactsCha
             className="btn btn-secondary"
             style={{ padding: '8px 20px', fontSize: '13px' }}
           >
-            Done
+            {t('tools.contacts.doneBtn', 'Done')}
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CheckSquare, Check, Plus, ArrowLeft, Trash2, ShieldCheck, Briefcase } from 'lucide-react';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 const STORAGE_KEY = 'haraya_safety_checklist_v2';
 
@@ -17,6 +18,7 @@ const DEFAULT_ITEMS = [
 ];
 
 export default function GoBagChecklist({ onBack }) {
+  const { t } = useTranslation();
   const [items, setItems] = useState(() => {
     try {
       // Clean up legacy storage key
@@ -82,18 +84,18 @@ export default function GoBagChecklist({ onBack }) {
     <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, marginBottom: 4, margin: '0 0 4px 0' }}>
-          Escape & Go-Bag Checklist
+          {t('tools.safetyPlan.title', 'Emergency Escape & Go-Bag')}
         </h2>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
-          Important items to pack in advance if you ever need to leave quickly and safely.
+          {t('tools.safetyPlan.subtitle', 'A discrete checklist of essential items to prepare in case you need to leave quickly for your physical safety.')}
         </p>
       </div>
 
       {/* Progress Bar */}
       <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: '16px', marginBottom: 20, boxShadow: 'var(--shadow-sm)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', fontWeight: 600, marginBottom: 8 }}>
-          <span>Checklist Progress</span>
-          <span>{completedCount} of {items.length} packed ({progressPercent}%)</span>
+          <span>{t('tools.safetyPlan.progressLabel', 'Checklist Progress')}</span>
+          <span>{t('tools.safetyPlan.progress', '{packed} of {total} items prepared', { packed: completedCount, total: items.length })} ({progressPercent}%)</span>
         </div>
         <div style={{ height: 8, borderRadius: 4, background: 'var(--bg-surface-variant)', overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${progressPercent}%`, background: 'var(--google-green)', transition: 'width 0.3s ease' }} />
@@ -105,14 +107,14 @@ export default function GoBagChecklist({ onBack }) {
         <input
           type="text"
           className="haraya-form-input"
-          placeholder="Add your own item (e.g. Spare SIM card)..."
+          placeholder={t('tools.safetyPlan.addItemPlaceholder', 'Add your own item (e.g. Spare SIM card)...')}
           value={customItem}
           onChange={(e) => setCustomItem(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addCustomItem()}
         />
         <button className="btn btn-primary" onClick={addCustomItem}>
           <Plus size={16} />
-          <span>Add</span>
+          <span>{t('tools.safetyPlan.addBtn', 'Add')}</span>
         </button>
       </div>
 

@@ -36,23 +36,11 @@ import { CryptoService } from '../../domain/crypto/crypto.service';
 import { EvidenceStorageService } from '../../domain/evidence/evidence-storage.service';
 import { VaultBackupService } from '../../domain/evidence/vault-backup.service';
 import CustomSelect from '../common/CustomSelect';
+import { useTranslation } from '../../domain/i18n/language-context';
 
 const STORAGE_KEY = 'haraya_evidence_items_v2';
 
-const EVIDENCE_CATEGORIES = [
-  { value: 'IMAGE', label: 'Screenshot or Photo', subLabel: 'JPG, PNG, WebP image', icon: ImageIcon },
-  { value: 'AUDIO', label: 'Voice Recording or Call', subLabel: 'Audio voice memo or recording', icon: Mic },
-  { value: 'DOCUMENT', label: 'Message Export or PDF', subLabel: 'Chat export, PDF, or receipt', icon: FileSpreadsheet },
-  { value: 'NOTE', label: 'Incident Statement', subLabel: 'Written timeline or statement', icon: StickyNote }
-];
-
-const FILTER_TABS = [
-  { value: 'ALL', label: 'All Items' },
-  { value: 'IMAGE', label: 'Photos / Screenshots' },
-  { value: 'AUDIO', label: 'Voice Memos' },
-  { value: 'DOCUMENT', label: 'Documents' },
-  { value: 'NOTE', label: 'Incident Statements' }
-];
+// EVIDENCE_CATEGORIES is now built dynamically inside LockerView using t() for i18n.
 
 const DEFAULT_ITEMS = [];
 
@@ -117,6 +105,16 @@ const compressImageFile = (file, maxDimension = 1200, quality = 0.85) => {
 };
 
 export default function LockerView({ onBack }) {
+  const { t } = useTranslation();
+
+  // Dynamic evidence categories built from translations so they update with the active language
+  const evidenceCategories = [
+    { value: 'IMAGE',    label: t('tools.locker.categories.IMAGE.label',    'Screenshot or Photo'),       subLabel: t('tools.locker.categories.IMAGE.subLabel',    'JPG, PNG, WebP image'),              icon: ImageIcon },
+    { value: 'AUDIO',   label: t('tools.locker.categories.AUDIO.label',    'Voice Recording or Call'),   subLabel: t('tools.locker.categories.AUDIO.subLabel',   'Audio voice memo or recording'),       icon: Mic },
+    { value: 'DOCUMENT',label: t('tools.locker.categories.DOCUMENT.label', 'Message Export or PDF'),     subLabel: t('tools.locker.categories.DOCUMENT.subLabel','Chat export, PDF, or receipt'),        icon: FileSpreadsheet },
+    { value: 'NOTE',    label: t('tools.locker.categories.NOTE.label',     'Incident Statement'),        subLabel: t('tools.locker.categories.NOTE.subLabel',    'Written timeline or statement'),       icon: StickyNote }
+  ];
+
   // Synchronous initial state from localStorage, enriched asynchronously by IndexedDB
   const [items, setItems] = useState(() => {
     return EvidenceStorageService.loadFromLocalStorage();
@@ -362,10 +360,10 @@ export default function LockerView({ onBack }) {
 
     setDialog({
       type: 'confirm-delete',
-      title: 'Permanently Delete Record?',
-      message: `Are you sure you want to delete "${targetItem?.title || 'this evidence record'}"? This record and its digital verification code will be permanently removed from your device.`,
-      confirmText: 'Delete Permanently',
-      cancelText: 'Cancel',
+      title: t('tools.locker.dialogDeleteTitle', 'Permanently Delete Record?'),
+      message: t('tools.locker.dialogDeleteMessage', 'Are you sure you want to delete "{title}"? This record and its digital verification code will be permanently removed from your device.').replace('{title}', targetItem?.title || 'this evidence record'),
+      confirmText: t('tools.locker.dialogDeleteConfirm', 'Delete Permanently'),
+      cancelText: t('tools.locker.cancelBtn', 'Cancel'),
       onConfirm: async () => {
         setDialog(null);
         await EvidenceStorageService.delete(id);
@@ -427,17 +425,17 @@ export default function LockerView({ onBack }) {
       if (isValid) {
         setVerificationResult({
           valid: true,
-          message: 'Verified Authentic: This record is original and has not been modified.'
+          message: t('tools.locker.verifiedAuthentic', 'Verified Authentic: This record is original and has not been modified.')
         });
       } else {
         setVerificationResult({
           valid: false,
-          message: 'Warning: Digital integrity mismatch. This record may have been altered or modified.'
+          message: t('tools.locker.verifiedMismatch', 'Warning: Digital integrity mismatch. This record may have been altered or modified.')
         });
       }
     } catch (err) {
       console.error(err);
-      setVerificationResult({ valid: false, message: 'Verification failed.' });
+      setVerificationResult({ valid: false, message: t('tools.locker.verificationFailed', 'Verification failed.') });
     }
   };
 
@@ -446,10 +444,10 @@ export default function LockerView({ onBack }) {
     if (items.length === 0) {
       setDialog({
         type: 'info',
-        title: 'No Evidence Records Saved Yet',
-        message: 'No evidence records saved yet. Add your first record to generate an official evidence report.',
-        confirmText: 'Add New Evidence',
-        cancelText: 'Close',
+        title: t('tools.locker.dialogNoEvidenceTitle', 'No Evidence Records Saved Yet'),
+        message: t('tools.locker.dialogNoEvidenceMessage', 'No evidence records saved yet. Add your first record to generate an official evidence report.'),
+        confirmText: t('tools.locker.addRecord', 'Add New Evidence'),
+        cancelText: t('tools.locker.btnClose', 'Close'),
         onConfirm: () => {
           setDialog(null);
           setIsFormOpen(true);
@@ -527,10 +525,10 @@ END OF OFFICIAL EVIDENCE DOSSIER
     if (items.length === 0) {
       setDialog({
         type: 'info',
-        title: 'No Evidence Records Saved Yet',
-        message: 'No evidence records saved yet. Add your first record to generate an official evidence report.',
-        confirmText: 'Add New Evidence',
-        cancelText: 'Close',
+        title: t('tools.locker.dialogNoEvidenceTitle', 'No Evidence Records Saved Yet'),
+        message: t('tools.locker.dialogNoEvidenceMessage', 'No evidence records saved yet. Add your first record to generate an official evidence report.'),
+        confirmText: t('tools.locker.addRecord', 'Add New Evidence'),
+        cancelText: t('tools.locker.btnClose', 'Close'),
         onConfirm: () => {
           setDialog(null);
           setIsFormOpen(true);
@@ -549,11 +547,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
   const handleConfirmExportVault = async (e) => {
     if (e) e.preventDefault();
     if (!vaultPin || vaultPin.trim().length < 4) {
-      setVaultError('Secret passcode must be at least 4 characters.');
+      setVaultError(t('tools.locker.errPasscodeLength', 'Secret passcode must be at least 4 characters.'));
       return;
     }
     if (vaultPin !== vaultPinConfirm) {
-      setVaultError('Passcode confirmation does not match. Please re-enter your secret passcode.');
+      setVaultError(t('tools.locker.errPasscodeMismatch', 'Passcode confirmation does not match. Please re-enter your secret passcode.'));
       return;
     }
 
@@ -572,9 +570,9 @@ END OF OFFICIAL EVIDENCE DOSSIER
       setIsExportVaultModalOpen(false);
       setDialog({
         type: 'info',
-        title: 'Safe Backup Downloaded',
-        message: 'Your backup file is safely locked with your secret passcode. If anyone opens this file on your device, it will show only scrambled random letters. Remember your passcode to unlock it anytime.',
-        confirmText: 'Understood',
+        title: t('tools.locker.dialogExportSuccessTitle', 'Safe Backup Downloaded'),
+        message: t('tools.locker.dialogExportSuccessMessage', 'Your backup file is safely locked with your secret passcode. If anyone opens this file on your device, it will show only scrambled random letters. Remember your passcode to unlock it anytime.'),
+        confirmText: t('tools.locker.dialogExportSuccessBtn', 'Understood'),
         onConfirm: () => setDialog(null)
       });
     } catch (err) {
@@ -598,11 +596,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
     if (e) e.preventDefault();
     const targetFile = restoreFile || document.getElementById('restore-vault-file-input')?.files?.[0];
     if (!targetFile) {
-      setRestoreError('Please select a .haraya backup file to restore.');
+      setRestoreError(t('tools.locker.errSelectVaultFile', 'Please select a .haraya backup file to restore.'));
       return;
     }
     if (!restorePin || restorePin.trim().length < 4) {
-      setRestoreError('Please enter your secret passcode (at least 4 characters).');
+      setRestoreError(t('tools.locker.errEnterPasscode', 'Please enter your secret passcode (at least 4 characters).'));
       return;
     }
 
@@ -640,14 +638,14 @@ END OF OFFICIAL EVIDENCE DOSSIER
       setIsRestoreVaultModalOpen(false);
       setDialog({
         type: 'info',
-        title: 'Backup Restored Successfully',
-        message: `Successfully unlocked and restored ${restoredItems.length} evidence record(s) including photos and voice recordings.`,
-        confirmText: 'View Evidence',
+        title: t('tools.locker.dialogRestoreSuccessTitle', 'Backup Restored Successfully'),
+        message: t('tools.locker.dialogRestoreSuccessMessage', 'Successfully unlocked and restored {count} evidence record(s) including photos and voice recordings.').replace('{count}', restoredItems.length),
+        confirmText: t('tools.locker.dialogRestoreSuccessBtn', 'View Evidence'),
         onConfirm: () => setDialog(null)
       });
     } catch (err) {
       console.error('Vault restore error:', err);
-      setRestoreError(err.message || 'Could not unlock file. Please check your secret passcode.');
+      setRestoreError(err.message || t('tools.locker.errUnlockFailed', 'Could not unlock file. Please check your secret passcode.'));
     } finally {
       setIsProcessingVault(false);
     }
@@ -675,10 +673,10 @@ END OF OFFICIAL EVIDENCE DOSSIER
         <div className="locker-header-info">
           <h2 className="locker-title">
             <Lock size={20} color="var(--google-blue)" />
-            <span>Private Evidence Locker</span>
+            <span>{t('tools.locker.title', 'Private Evidence Locker')}</span>
           </h2>
           <p className="locker-subtitle">
-            Safe, private storage on your device for photos, voice recordings, messages, and incident records.
+            {t('tools.locker.subtitle', 'Safe, private storage on your device for photos, voice recordings, messages, and incident records.')}
           </p>
         </div>
 
@@ -688,35 +686,35 @@ END OF OFFICIAL EVIDENCE DOSSIER
             onClick={() => setIsFormOpen(true)}
           >
             <Plus size={16} />
-            <span>Add New Evidence</span>
+            <span>{t('tools.locker.addRecord', 'Add New Evidence')}</span>
           </button>
 
           <div className="locker-secondary-actions">
             <button
               className="btn btn-secondary locker-btn"
               onClick={handleOpenRestoreVaultModal}
-              title="Restore evidence records from a saved backup file"
+              title={t('tools.locker.restoreVaultTooltip', 'Restore evidence records from a saved backup file')}
             >
               <FileUp size={15} />
-              <span>Restore Backup</span>
+              <span>{t('tools.locker.restoreVault', 'Restore Backup')}</span>
             </button>
 
             <button
               className="btn btn-secondary locker-btn locker-btn-safe-backup"
               onClick={handleOpenExportVaultModal}
-              title="Download a private backup file locked with a secret passcode"
+              title={t('tools.locker.backupVaultTooltip', 'Download a private backup file locked with a secret passcode')}
             >
               <Shield size={15} />
-              <span>Download Safe Backup</span>
+              <span>{t('tools.locker.backupVault', 'Download Safe Backup')}</span>
             </button>
 
             <button
               className="btn btn-secondary locker-btn"
               onClick={handleExportDossier}
-              title="Download formatted evidence summary report"
+              title={t('tools.locker.exportPdfTooltip', 'Download formatted evidence summary report')}
             >
               <Download size={15} />
-              <span>Download Evidence Report</span>
+              <span>{t('tools.locker.exportPdf', 'Download Evidence Report')}</span>
             </button>
           </div>
         </div>
@@ -749,7 +747,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
           <div className="locker-banner-content">
             <ShieldCheck size={18} color="var(--google-blue)" style={{ flexShrink: 0 }} />
             <div className="locker-banner-text">
-              <strong>Private Browsing Reminder:</strong> If you are using a Private or Incognito tab, tap <strong>Download Evidence Report</strong> before closing your browser to keep an offline copy.
+              <strong>{t('tools.locker.incognitoTitle', 'Private Browsing Reminder:')}</strong> {t('tools.locker.incognitoText', 'If you are using a Private or Incognito tab, tap Download Evidence Report before closing your browser to keep an offline copy.')}
             </div>
           </div>
           <div className="locker-banner-actions">
@@ -758,13 +756,13 @@ END OF OFFICIAL EVIDENCE DOSSIER
               className="btn btn-primary"
               style={{ padding: '6px 14px', fontSize: '12.5px', minHeight: '32px' }}
             >
-              <span>Download Backup</span>
+              <span>{t('tools.locker.downloadBackup', 'Download Backup')}</span>
             </button>
             <button
               onClick={() => setDismissIncognitoTip(true)}
               style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 6, display: 'flex', alignItems: 'center' }}
-              title="Dismiss tip"
-              aria-label="Dismiss private browsing reminder"
+              title={t('tools.locker.dismissTip', 'Dismiss tip')}
+              aria-label={t('tools.locker.dismissTip', 'Dismiss tip')}
             >
               <X size={16} />
             </button>
@@ -788,11 +786,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     <ShieldCheck size={18} />
                   </div>
                   <h2 className="locker-modal-title">
-                    Add New Evidence Record
+                    {t('tools.locker.formModalTitle', 'Add New Evidence Record')}
                   </h2>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Files and statements stay private on this device and cannot be changed or edited.
+                  {t('tools.locker.formModalSubtitle', 'Files and statements stay private on this device and cannot be changed or edited.')}
                 </p>
               </div>
 
@@ -819,7 +817,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '32px' }}
                   >
                     <Upload size={14} />
-                    <span>Upload Photo / File</span>
+                    <span>{t('tools.locker.tabUpload', 'Upload Photo / File')}</span>
                   </button>
                   <button
                     type="button"
@@ -828,7 +826,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '32px' }}
                   >
                     <Mic size={14} />
-                    <span>Record Voice Memo</span>
+                    <span>{t('tools.locker.tabRecord', 'Record Voice Memo')}</span>
                   </button>
                   <button
                     type="button"
@@ -837,7 +835,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '6px 12px', fontSize: '12.5px', minHeight: '32px' }}
                   >
                     <StickyNote size={14} />
-                    <span>Incident Statement Only</span>
+                    <span>{t('tools.locker.tabNote', 'Incident Statement Only')}</span>
                   </button>
                 </div>
 
@@ -845,12 +843,12 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                      Evidence Title *
+                      {t('tools.locker.fieldTitle', 'Evidence Title')} *
                     </label>
                     <input
                       type="text"
                       className="haraya-form-input"
-                      placeholder="e.g. Threat Messages on Messenger"
+                      placeholder={t('tools.locker.fieldTitlePlaceholder', 'e.g. Threat Messages on Messenger')}
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       required
@@ -859,13 +857,13 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                      Evidence Category
+                      {t('tools.locker.fieldCategory', 'Evidence Category')}
                     </label>
                     <CustomSelect
-                      options={EVIDENCE_CATEGORIES}
+                      options={evidenceCategories}
                       value={category}
                       onChange={setCategory}
-                      headerTitle="Select Category"
+                      headerTitle={t('tools.locker.fieldCategorySelect', 'Select Category')}
                       fullWidth
                       variant="form"
                     />
@@ -876,7 +874,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 12 }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                      Date & Time of Incident
+                      {t('tools.locker.fieldDate', 'Date & Time of Incident')}
                     </label>
                     <input
                       type="datetime-local"
@@ -888,12 +886,12 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                      Person Involved / Perpetrator
+                      {t('tools.locker.fieldPerpetrator', 'Person Involved / Perpetrator')}
                     </label>
                     <input
                       type="text"
                       className="haraya-form-input"
-                      placeholder="Name, username, or phone number"
+                      placeholder={t('tools.locker.fieldPerpetratorPlaceholder', 'Name, username, or phone number')}
                       value={perpetrator}
                       onChange={(e) => setPerpetrator(e.target.value)}
                     />
@@ -903,12 +901,12 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 {/* Platform / Location */}
                 <div style={{ marginBottom: 12 }}>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Platform / Location
+                    {t('tools.locker.fieldPlatform', 'Platform / Location')}
                   </label>
                   <input
                     type="text"
                     className="haraya-form-input"
-                    placeholder="e.g. Facebook Messenger, Viber, SMS, WhatsApp, Home, Office"
+                    placeholder={t('tools.locker.fieldPlatformPlaceholder', 'e.g. Facebook Messenger, Viber, SMS, WhatsApp, Home, Office')}
                     value={platform}
                     onChange={(e) => setPlatform(e.target.value)}
                   />
@@ -926,12 +924,12 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     />
                     <label htmlFor="evidence-file-input" className="btn btn-secondary" style={{ cursor: 'pointer', display: 'inline-flex', marginBottom: 8 }}>
                       <Upload size={15} />
-                      <span>{selectedFileName ? 'Change File' : 'Choose Photo or File'}</span>
+                      <span>{selectedFileName ? t('tools.locker.fileChange', 'Change File') : t('tools.locker.fileChoose', 'Choose Photo or File')}</span>
                     </label>
 
                     {selectedFileName && (
                       <div style={{ fontSize: '12.5px', color: 'var(--text-primary)', marginTop: 6, fontWeight: 500 }}>
-                        Selected: <strong>{selectedFileName}</strong> ({selectedFileSize})
+                        {t('tools.locker.fileSelected', 'Selected')}: <strong>{selectedFileName}</strong> ({selectedFileSize})
                       </div>
                     )}
 
@@ -958,13 +956,13 @@ END OF OFFICIAL EVIDENCE DOSSIER
                           style={{ background: 'var(--google-red)', borderColor: 'var(--google-red)' }}
                         >
                           <Mic size={16} />
-                          <span>Start Recording Audio</span>
+                          <span>{t('tools.locker.recordStart', 'Start Recording Audio')}</span>
                         </button>
                       ) : (
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--google-red)', fontWeight: 700 }}>
                             <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--google-red)', animation: 'pulse 1s infinite' }} />
-                            <span>Recording: {Math.floor(recordingSeconds / 60)}:{(recordingSeconds % 60).toString().padStart(2, '0')}</span>
+                            <span>{t('tools.locker.recording', 'Recording')}: {Math.floor(recordingSeconds / 60)}:{(recordingSeconds % 60).toString().padStart(2, '0')}</span>
                           </div>
                           <button
                             type="button"
@@ -972,7 +970,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                             className="btn btn-secondary"
                           >
                             <MicOff size={15} />
-                            <span>Stop Recording</span>
+                            <span>{t('tools.locker.recordStop', 'Stop Recording')}</span>
                           </button>
                         </div>
                       )}
@@ -989,11 +987,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 {/* Incident Notes / Narrative */}
                 <div style={{ marginBottom: 4 }}>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Incident Statement & Notes
+                    {t('tools.locker.fieldNotes', 'Incident Statement & Notes')}
                   </label>
                   <textarea
                     className="haraya-form-textarea"
-                    placeholder="Describe what happened, specific threats made, monetary demands, witnesses, or context..."
+                    placeholder={t('tools.locker.fieldNotesPlaceholder', 'Describe what happened, specific threats made, monetary demands, witnesses, or context...')}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     style={{ minHeight: '90px' }}
@@ -1005,7 +1003,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
               <div className="locker-modal-footer">
                 <span className="locker-modal-footer-note">
                   <ShieldCheck size={14} />
-                  <span>Saved Privately on Device</span>
+                  <span>{t('tools.locker.savedPrivately', 'Saved Privately on Device')}</span>
                 </span>
 
                 <div className="locker-modal-footer-btns">
@@ -1015,7 +1013,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="btn btn-secondary"
                     style={{ padding: '8px 16px', fontSize: '13px' }}
                   >
-                    Cancel
+                    {t('tools.locker.cancelBtn', 'Cancel')}
                   </button>
                   <button
                     type="submit"
@@ -1023,7 +1021,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     disabled={uploading || isRecording}
                     style={{ padding: '8px 20px', fontSize: '13px', fontWeight: 600 }}
                   >
-                    {uploading ? 'Saving Record...' : 'Save Evidence Record'}
+                    {uploading ? t('tools.locker.savingBtn', 'Saving Record...') : t('tools.locker.saveRecordBtn', 'Save Evidence Record')}
                   </button>
                 </div>
               </div>
@@ -1049,7 +1047,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
           <input
             type="text"
             className="google-search-input"
-            placeholder="Search by title, person, platform, or notes..."
+            placeholder={t('tools.locker.searchPlaceholder', 'Search by title, person, platform, or notes...')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{ fontSize: '13.5px', width: '100%' }}
@@ -1066,7 +1064,13 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
         {/* Category Filter Pills */}
         <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 4, WebkitOverflowScrolling: 'touch' }}>
-          {FILTER_TABS.map((tab) => (
+          {[
+            { value: 'ALL', label: t('tools.locker.tabAll', 'All Items') },
+            { value: 'IMAGE', label: t('tools.locker.tabPhotos', 'Photos / Screenshots') },
+            { value: 'AUDIO', label: t('tools.locker.tabAudio', 'Voice Memos') },
+            { value: 'DOCUMENT', label: t('tools.locker.tabDocuments', 'Documents') },
+            { value: 'NOTE', label: t('tools.locker.tabStatements', 'Incident Statements') }
+          ].map((tab) => (
             <button
               key={tab.value}
               onClick={() => setActiveFilter(tab.value)}
@@ -1083,24 +1087,24 @@ END OF OFFICIAL EVIDENCE DOSSIER
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <h3 style={{ fontSize: '16px', fontWeight: 600, margin: 0 }}>
-            Saved Evidence Records ({filteredItems.length})
+            {t('tools.locker.listHeading', 'Saved Evidence Records')} ({filteredItems.length})
           </h3>
           <span style={{ fontSize: '11.5px', color: 'var(--text-tertiary)' }}>
-            Stored locally on device
+            {t('tools.locker.storedLocally', 'Stored locally on device')}
           </span>
         </div>
 
         {filteredItems.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-tertiary)', background: 'var(--bg-surface)', border: '1px dashed var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
             <Lock size={36} style={{ opacity: 0.4, marginBottom: 8 }} />
-            <p style={{ fontSize: '14px', margin: '0 0 8px 0' }}>No evidence records found.</p>
+            <p style={{ fontSize: '14px', margin: '0 0 8px 0' }}>{t('tools.locker.noRecordsFound', 'No evidence records found.')}</p>
             <button
               onClick={() => setIsFormOpen(true)}
               className="btn btn-primary"
               style={{ padding: '6px 14px', fontSize: '12.5px' }}
             >
               <Plus size={14} />
-              <span>Add Your First Evidence Record</span>
+              <span>{t('tools.locker.emptyAddBtn', 'Add Your First Evidence Record')}</span>
             </button>
           </div>
         ) : (
@@ -1132,7 +1136,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                         {item.title}
                       </span>
                       <span style={{ fontSize: '11.5px', color: 'var(--text-tertiary)' }}>
-                        Incident: {item.incidentDate || item.timestamp}
+                        {t('tools.locker.incidentPrefix', 'Incident:')} {item.incidentDate || item.timestamp}
                       </span>
                     </div>
                   </div>
@@ -1142,7 +1146,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                       type="button"
                       onClick={(e) => handleDelete(item.id, e)}
                       style={{ background: 'none', border: 'none', color: 'var(--text-tertiary)', cursor: 'pointer', padding: 4 }}
-                      title="Delete record"
+                      title={t('tools.locker.deleteTooltip', 'Delete record')}
                     >
                       <Trash2 size={15} />
                     </button>
@@ -1165,14 +1169,14 @@ END OF OFFICIAL EVIDENCE DOSSIER
                   )}
                   {item.fileName && (
                     <span className="brand-badge" style={{ fontSize: '11px', background: 'var(--bg-surface-variant)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                      {item.fileName} ({item.size})
+                      {item.fileName === 'Attachment' ? t('tools.locker.attachmentLabel', 'Attachment') : item.fileName} ({item.size})
                     </span>
                   )}
                 </div>
 
                 {/* Narrative Excerpt */}
                 <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: '0 0 10px 0' }}>
-                  {item.notes}
+                  {item.notes === 'No additional notes provided.' ? t('tools.locker.noAdditionalNotes', 'No additional notes provided.') : item.notes}
                 </p>
 
                 {/* Security Proof Code Tag */}
@@ -1191,7 +1195,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, overflow: 'hidden' }}>
                     <ShieldCheck size={14} color="var(--google-green)" style={{ flexShrink: 0 }} />
-                    <span style={{ color: 'var(--text-secondary)', fontWeight: 500, flexShrink: 0 }}>Security Code:</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 500, flexShrink: 0 }}>{t('tools.locker.securityCode', 'Security Code:')}</span>
                     <code style={{ fontFamily: 'monospace', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {item.sha256}
                     </code>
@@ -1203,7 +1207,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ background: 'none', border: 'none', color: 'var(--google-blue)', cursor: 'pointer', padding: 2, display: 'flex', alignItems: 'center', gap: 3, flexShrink: 0, fontSize: '11px', fontWeight: 600 }}
                   >
                     {copiedHashId === item.id ? <Check size={12} /> : <Copy size={12} />}
-                    <span>{copiedHashId === item.id ? 'Copied' : 'Copy Code'}</span>
+                    <span>{copiedHashId === item.id ? t('tools.locker.copiedCode', 'Copied') : t('tools.locker.copyCode', 'Copy Code')}</span>
                   </button>
                 </div>
               </div>
@@ -1228,11 +1232,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     <ShieldCheck size={18} />
                   </div>
                   <h3 className="locker-modal-title">
-                    Evidence Record Details
+                    {t('tools.locker.detailsTitle', 'Evidence Record Details')}
                   </h3>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Private record saved on your device.
+                  {t('tools.locker.detailsSubtitle', 'Private record saved on your device.')}
                 </p>
               </div>
 
@@ -1272,30 +1276,30 @@ END OF OFFICIAL EVIDENCE DOSSIER
               {/* Metadata Details Table */}
               <div className="locker-detail-card">
                 <div className="locker-detail-row">
-                  <span className="locker-detail-label">Category:</span>
-                  <span className="locker-detail-value">{inspectingItem.type}</span>
+                  <span className="locker-detail-label">{t('tools.locker.detailCategory', 'Category:')}</span>
+                  <span className="locker-detail-value">{(evidenceCategories.find(c => c.value === inspectingItem.type) || {}).label || inspectingItem.type}</span>
                 </div>
                 <div className="locker-detail-row">
-                  <span className="locker-detail-label">Date of Incident:</span>
+                  <span className="locker-detail-label">{t('tools.locker.detailDate', 'Date of Incident:')}</span>
                   <span className="locker-detail-value">{inspectingItem.incidentDate || inspectingItem.timestamp}</span>
                 </div>
                 <div className="locker-detail-row">
-                  <span className="locker-detail-label">Person Involved:</span>
-                  <span className="locker-detail-value">{inspectingItem.perpetrator || 'Unspecified'}</span>
+                  <span className="locker-detail-label">{t('tools.locker.detailPerson', 'Person Involved:')}</span>
+                  <span className="locker-detail-value">{(!inspectingItem.perpetrator || inspectingItem.perpetrator === 'Unspecified') ? t('tools.locker.detailUnspecified', 'Unspecified') : inspectingItem.perpetrator}</span>
                 </div>
                 <div className="locker-detail-row">
-                  <span className="locker-detail-label">Location or App:</span>
-                  <span className="locker-detail-value">{inspectingItem.platform || 'General'}</span>
+                  <span className="locker-detail-label">{t('tools.locker.detailPlatform', 'Location or App:')}</span>
+                  <span className="locker-detail-value">{(!inspectingItem.platform || inspectingItem.platform === 'General') ? t('tools.locker.detailGeneral', 'General') : inspectingItem.platform}</span>
                 </div>
                 <div className="locker-detail-row">
-                  <span className="locker-detail-label">Date Saved:</span>
+                  <span className="locker-detail-label">{t('tools.locker.detailDateSaved', 'Date Saved:')}</span>
                   <span className="locker-detail-value">{inspectingItem.timestamp}</span>
                 </div>
                 {inspectingItem.fileName && (
                   <div className="locker-detail-row">
-                    <span className="locker-detail-label">Attached File:</span>
+                    <span className="locker-detail-label">{t('tools.locker.detailAttachedFile', 'Attached File:')}</span>
                     <span className="locker-detail-value">
-                      {inspectingItem.fileName}{inspectingItem.size ? ` (${inspectingItem.size})` : ''}
+                      {inspectingItem.fileName === 'Attachment' ? t('tools.locker.attachmentLabel', 'Attachment') : inspectingItem.fileName}{inspectingItem.size ? ` (${inspectingItem.size})` : ''}
                     </span>
                   </div>
                 )}
@@ -1304,17 +1308,17 @@ END OF OFFICIAL EVIDENCE DOSSIER
               {/* Statement */}
               <div style={{ marginBottom: 14 }}>
                 <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                  Notes & Details:
+                  {t('tools.locker.detailNotesHeading', 'Notes & Details:')}
                 </div>
                 <div style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.45, background: 'var(--bg-primary)', padding: '10px 12px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                  {inspectingItem.notes}
+                  {inspectingItem.notes === 'No additional notes provided.' ? t('tools.locker.noAdditionalNotes', 'No additional notes provided.') : inspectingItem.notes}
                 </div>
               </div>
 
               {/* Security Code Card */}
               <div style={{ background: 'var(--bg-surface-variant)', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-sm)', padding: '12px', marginBottom: 6 }}>
                 <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span>Security Verification Code:</span>
+                  <span>{t('tools.locker.detailSecVerification', 'Security Verification Code:')}</span>
                   <button
                     type="button"
                     onClick={() => handleCopyHash(inspectingItem.id, inspectingItem.sha256)}
@@ -1322,7 +1326,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '3px 8px', fontSize: '11px', minHeight: '24px' }}
                   >
                     {copiedHashId === inspectingItem.id ? <Check size={12} /> : <Copy size={12} />}
-                    <span>{copiedHashId === inspectingItem.id ? 'Copied' : 'Copy Code'}</span>
+                    <span>{copiedHashId === inspectingItem.id ? t('tools.locker.copiedCode', 'Copied') : t('tools.locker.copyCode', 'Copy Code')}</span>
                   </button>
                 </div>
                 <code style={{ fontSize: '11.5px', wordBreak: 'break-all', display: 'block', color: 'var(--google-blue)', fontFamily: 'monospace', background: 'var(--bg-primary)', padding: '8px', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
@@ -1337,7 +1341,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '6px 12px', fontSize: '12px', minHeight: '32px' }}
                   >
                     <RefreshCw size={13} />
-                    <span>Check File Authenticity</span>
+                    <span>{t('tools.locker.btnCheckAuthenticity', 'Check File Authenticity')}</span>
                   </button>
 
                   {inspectingItem.fileData && (
@@ -1346,11 +1350,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                       onClick={() => handleDownloadAttachment(inspectingItem)}
                       className="btn btn-secondary"
                       style={{ padding: '6px 12px', fontSize: '12px', minHeight: '32px' }}
-                      title="Download saved file attachment"
-                      aria-label="Download Original File"
+                      title={t('tools.locker.btnDownloadSavedFile', 'Download Saved File')}
+                      aria-label={t('tools.locker.btnDownloadSavedFile', 'Download Saved File')}
                     >
                       <Download size={13} />
-                      <span>Download Saved File</span>
+                      <span>{t('tools.locker.btnDownloadSavedFile', 'Download Saved File')}</span>
                     </button>
                   )}
                 </div>
@@ -1372,7 +1376,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 style={{ color: 'var(--google-red)', borderColor: 'rgba(234, 67, 53, 0.3)', padding: '7px 14px', fontSize: '12.5px', minHeight: '34px' }}
               >
                 <Trash2 size={14} />
-                <span>Delete Record</span>
+                <span>{t('tools.locker.btnDeleteRecord', 'Delete Record')}</span>
               </button>
 
               <button
@@ -1381,7 +1385,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 className="btn btn-primary"
                 style={{ padding: '7px 18px', fontSize: '12.5px', minHeight: '34px' }}
               >
-                Close
+                {t('tools.locker.btnClose', 'Close')}
               </button>
             </div>
           </div>
@@ -1400,11 +1404,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     <Shield size={18} />
                   </div>
                   <h2 className="locker-modal-title">
-                    Download Safe Backup
+                    {t('tools.locker.vaultExportTitle', 'Download Safe Backup')}
                   </h2>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Save a private copy of your evidence locked with a secret passcode.
+                  {t('tools.locker.vaultExportSubtitle', 'Save a private copy of your evidence locked with a secret passcode.')}
                 </p>
               </div>
 
@@ -1424,9 +1428,9 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 <div style={{ background: 'var(--google-blue-surface)', border: '1px solid rgba(26, 115, 232, 0.25)', borderRadius: 'var(--radius-sm)', padding: '12px 14px', marginBottom: 16, fontSize: '12.5px', color: 'var(--text-primary)', lineHeight: 1.45 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, marginBottom: 4, color: 'var(--google-blue)' }}>
                     <Lock size={14} />
-                    <span>Private & Locked with Your Passcode</span>
+                    <span>{t('tools.locker.vaultLockedNoticeTitle', 'Private & Locked with Your Passcode')}</span>
                   </div>
-                  All your photos, voice recordings, and notes will be saved into a private locked backup file. If anyone opens this file on your device, it will show only scrambled random letters. No one can read it without your secret passcode.
+                  {t('tools.locker.vaultLockedNoticeDesc', 'All your photos, voice recordings, and notes will be saved into a private locked backup file. If anyone opens this file on your device, it will show only scrambled random letters. No one can read it without your secret passcode.')}
                 </div>
 
                 {vaultError && (
@@ -1437,7 +1441,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                 <div style={{ marginBottom: 14 }}>
                   <label htmlFor="vault-pin-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Choose a Secret Passcode *
+                    {t('tools.locker.vaultPasscodeLabel', 'Choose a Secret Passcode')} *
                   </label>
                   <input
                     id="vault-pin-input"
@@ -1445,14 +1449,14 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={vaultPin}
                     onChange={(e) => setVaultPin(e.target.value)}
-                    placeholder="Enter at least 4 characters (letters, numbers, or symbols)"
+                    placeholder={t('tools.locker.vaultPasscodePlaceholder', 'Enter at least 4 characters (letters, numbers, or symbols)')}
                     required
                   />
                 </div>
 
                 <div style={{ marginBottom: 10 }}>
                   <label htmlFor="vault-pin-confirm-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Confirm Secret Passcode *
+                    {t('tools.locker.vaultConfirmLabel', 'Confirm Secret Passcode')} *
                   </label>
                   <input
                     id="vault-pin-confirm-input"
@@ -1460,7 +1464,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={vaultPinConfirm}
                     onChange={(e) => setVaultPinConfirm(e.target.value)}
-                    placeholder="Re-enter secret passcode"
+                    placeholder={t('tools.locker.vaultConfirmPlaceholder', 'Re-enter secret passcode')}
                     required
                   />
                 </div>
@@ -1475,7 +1479,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="btn btn-secondary"
                     style={{ padding: '8px 16px', fontSize: '13px', minHeight: '36px' }}
                   >
-                    Cancel
+                    {t('tools.locker.cancelBtn', 'Cancel')}
                   </button>
                   <button
                     type="submit"
@@ -1484,7 +1488,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '8px 20px', fontSize: '13px', minHeight: '36px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
                   >
                     <Shield size={14} />
-                    <span>{isProcessingVault ? 'Saving...' : 'Download Safe Backup (.haraya)'}</span>
+                    <span>{isProcessingVault ? t('tools.locker.vaultSaving', 'Saving...') : t('tools.locker.vaultDownloadBtn', 'Download Safe Backup (.haraya)')}</span>
                   </button>
                 </div>
               </div>
@@ -1505,11 +1509,11 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     <FileUp size={18} />
                   </div>
                   <h2 className="locker-modal-title">
-                    Restore From Backup File
+                    {t('tools.locker.vaultRestoreTitle', 'Restore From Backup File')}
                   </h2>
                 </div>
                 <p className="locker-modal-subtitle">
-                  Open your saved backup file and enter your secret passcode to restore your evidence records.
+                  {t('tools.locker.vaultRestoreSubtitle', 'Open your saved backup file and enter your secret passcode to restore your evidence records.')}
                 </p>
               </div>
 
@@ -1535,7 +1539,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                 {/* Styled File Upload Dropzone */}
                 <div style={{ marginBottom: 16 }}>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
-                    Select Backup File (.haraya) *
+                    {t('tools.locker.vaultRestoreFileLabel', 'Select Backup File (.haraya)')} *
                   </label>
                   <div style={{ background: 'var(--bg-surface-variant)', border: '1px dashed var(--border-subtle)', borderRadius: 'var(--radius-sm)', padding: '18px', textAlign: 'center' }}>
                     <input
@@ -1547,15 +1551,15 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     />
                     <label htmlFor="restore-vault-file-input" className="btn btn-secondary" style={{ cursor: 'pointer', display: 'inline-flex', marginBottom: 6 }}>
                       <FileUp size={15} />
-                      <span>{restoreFile ? 'Change Backup File' : 'Choose Backup File'}</span>
+                      <span>{restoreFile ? t('tools.locker.vaultRestoreFileChange', 'Change Backup File') : t('tools.locker.vaultRestoreFileChoose', 'Choose Backup File')}</span>
                     </label>
                     {restoreFile ? (
                       <div style={{ fontSize: '12.5px', color: 'var(--text-primary)', marginTop: 4, fontWeight: 600 }}>
-                        Selected: <strong>{restoreFile.name}</strong> ({(restoreFile.size / 1024).toFixed(1)} KB)
+                        {t('tools.locker.fileSelected', 'Selected')}: <strong>{restoreFile.name}</strong> ({(restoreFile.size / 1024).toFixed(1)} KB)
                       </div>
                     ) : (
                       <div style={{ fontSize: '11.5px', color: 'var(--text-tertiary)' }}>
-                        Select your saved .haraya backup file from your device
+                        {t('tools.locker.vaultRestoreFileHint', 'Select your saved .haraya backup file from your device')}
                       </div>
                     )}
                   </div>
@@ -1563,7 +1567,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
 
                 <div style={{ marginBottom: 10 }}>
                   <label htmlFor="restore-pin-input" style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-                    Enter Your Secret Passcode *
+                    {t('tools.locker.vaultRestorePasscodeLabel', 'Enter Your Secret Passcode')} *
                   </label>
                   <input
                     id="restore-pin-input"
@@ -1571,7 +1575,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="haraya-form-input"
                     value={restorePin}
                     onChange={(e) => setRestorePin(e.target.value)}
-                    placeholder="Enter secret passcode"
+                    placeholder={t('tools.locker.vaultRestorePasscodePlaceholder', 'Enter secret passcode')}
                     required
                   />
                 </div>
@@ -1586,7 +1590,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     className="btn btn-secondary"
                     style={{ padding: '8px 16px', fontSize: '13px', minHeight: '36px' }}
                   >
-                    Cancel
+                    {t('tools.locker.cancelBtn', 'Cancel')}
                   </button>
                   <button
                     type="submit"
@@ -1596,7 +1600,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
                     style={{ padding: '8px 20px', fontSize: '13px', minHeight: '36px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
                   >
                     <Key size={14} />
-                    <span>{isProcessingVault ? 'Unlocking...' : 'Unlock & Restore Records'}</span>
+                    <span>{isProcessingVault ? t('tools.locker.vaultUnlocking', 'Unlocking...') : t('tools.locker.vaultUnlockBtn', 'Unlock & Restore Records')}</span>
                   </button>
                 </div>
               </div>
