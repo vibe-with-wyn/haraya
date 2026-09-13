@@ -25,25 +25,56 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
   const [activeTab, setActiveTab] = useState('triage');
   const [selectedIssue, setSelectedIssue] = useState(null);
 
-  // Chat state
+  // Chat state with sessionStorage persistence
   const [chatInput, setChatInput] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      sender: 'ai',
-      text: t('tools.triage.chatWelcome', 'Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?')
+  const [messages, setMessages] = useState(() => {
+    // Try to load from sessionStorage on mount
+    try {
+      const saved = sessionStorage.getItem('haraya_triage_chat');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // Check if it's valid and not empty
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load chat history:', e);
     }
-  ]);
-  const [isAiLoading, setIsAiLoading] = useState(false);
-
-  // Reset initial welcome message when language changes
-  useEffect(() => {
-    setMessages([
+    // Default initial message
+    return [
       {
         sender: 'ai',
         text: t('tools.triage.chatWelcome', 'Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?')
       }
-    ]);
-  }, [currentLanguage, t]);
+    ];
+  });
+  const [isAiLoading, setIsAiLoading] = useState(false);
+
+  // Track previous language to detect actual changes
+  const [prevLanguage, setPrevLanguage] = useState(currentLanguage);
+
+  // Save messages to sessionStorage whenever they change
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('haraya_triage_chat', JSON.stringify(messages));
+    } catch (e) {
+      console.error('Failed to save chat history:', e);
+    }
+  }, [messages]);
+
+  // Reset initial welcome message ONLY when language actually changes
+  useEffect(() => {
+    if (prevLanguage !== currentLanguage) {
+      setPrevLanguage(currentLanguage);
+      setMessages([
+        {
+          sender: 'ai',
+          text: t('tools.triage.chatWelcome', 'Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?')
+        }
+      ]);
+    }
+  }, [currentLanguage, prevLanguage, t]);
 
   // Quick prompt chips - rebuild when language changes
   const quickPromptChips = [
