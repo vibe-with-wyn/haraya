@@ -360,115 +360,118 @@
       "chatPlaceholder": "Agdamag iti English, Tagalog, wenno Bisaya...",
       "guideHeading": "Ania ti pinaka-angay iti situasionmo?",
       "guideSubheading": "Pumilia iti maysa a pagpilian iti baba tapno makita dagiti karbenganmo ken addangte iti sirok ti linteg ti Pilipinas.",
-      "chatWelcome": "Kumusta. Natalged kang agdamag iti Tagalog, Ingles, wenno Bisaya. Aniaman a nagan wenno numero ti telepono ket pribado ken saan a pulos a naidulin online. Ania ti napasamak, ken kasanonto a makatulongkami?",
-      "chatHeader": "Pribado a Lokal a Legal Assistant • Awtomatiko nga ik-ikaten dagiti nagan ken numero ti telepono.",
-      "chatCommonQuestions": "Kadawyan a Saludsod (Tapiken tapno agdamag):",
-      "chatLoading": "Sukisoken dagiti karbengan ken pagpilian ti proteksion iti sirok ti linteg ti Pilipinas...",
-      "chatErrorFallback": "Iti sirok ti linteg ti Pilipinas, nasalakniban ti talgedmo. Pangngaasi ta itago ti amin nga ebidensia iti Locker-mo ken ireport kadagiti awtoridad.",
-      "legalProtectionLabel": "Proteksion a Legal:",
-      "sextortion": {
-        "title": "Pangta a Mangiwaras iti Pribado a Retrato wenno Blackmail (Sextortion)",
-        "law": "Anti-Photo & Video Voyeurism (RA 9995) ken Cybercrime Law",
-        "lawBadge": "RA 9995 / RA 10175",
-        "summary": "Dagus a proteksion maibusor iti extortion babaen dagiti retrato, kidkidawen a kuarta, wenno panagwaras.",
-        "step1": "SAAN nga ipatulod ti kuarta wenno ad-adu pay a retrato. Ti panagbayad ket kadawyan a mangiturong iti nangatngato a kidkiddaw ken saan a garantisado ti panangikkat.",
-        "step2": "SAAN nga ikkaten ti chat wenno panagsaritaan. Mangala iti full-screen screenshots a mangipakita ti profile name, username, petsa, ken oras ti nangipatulod.",
-        "step3": "Idulin ti amin a screenshot a pammaneknek a direkta iti Pribado nga Evidence Locker-mo sakbay nga i-block ti nang-aabuso.",
-        "step4": "Bisitaen ti StopNCII.org (wenno TakeItDown para kadagiti ubbing) tapno mangpataud iti digital hashes a manglapped iti pannakaipangato dagiti retratom kadagiti kangrunaan a platform.",
-        "step5": "Ireport iti PNP Anti-Cybercrime Group (WCPC / ACG: 177) wenno NBI Cybercrime Division para iti criminal prosecution."
-      },
-      "deepfakes": {
-        "title": "AI-Generated Deepfakes ken Naedit a Nude Photos",
-        "law": "Anti-Voyeurism (RA 9995), Safe Spaces Act ken Cyber Libel",
-        "lawBadge": "AI & Digital Harm",
-        "summary": "Legal a depensa ken takedowns no ti rupam wenno langa ket naedit iti explicit media.",
-        "step1": "Saan a makipagsarita wenno agbayad iti siasinoman a dumawat iti kuarta tapno ikkaten dagiti naedit a retrato.",
-        "step2": "Mangala iti nalawag a screenshots ti source account, website links, chat logs, ken timestamps.",
-        "step3": "Iyited ti naedit a media iti StopNCII.org tapno mangpataud iti cross-platform takedown hashes.",
-        "step4": "Ireport dagiti aglabsing nga account a direkta kadagiti platform safety moderation teams (Facebook, Telegram, X, TikTok).",
-        "step5": "Iti sirok ti linteg ti Pilipinas (RA 9995 ken RA 11313), ti panagaramid, panangtagikua, wenno panangibingay iti non-consensual deepfakes ket adda pagusana a pagkabalud ken civil damages."
-      },
-      "doxxing": {
-        "title": "Doxxing ken Di-Awtorisado a Panangibingay ti Address / Phone",
-        "law": "Data Privacy Act (RA 10173) ken Cybercrime Law (RA 10175)",
-        "lawBadge": "RA 10173",
-        "summary": "Dagus nga addangte iti kinaligtas no ti nang-aabuso ket publiko a mangiwaras iti pribado a contact info, workplace, wenno home location.",
-        "step1": "I-screenshot ti eksakto a posts, groups, wenno channels a mangiyakar iti pribado a contact numbers, address, wenno workplace.",
-        "step2": "Mangipasar iti napardas a privacy violation takedown report a direkta iti social media platform a nag-host ti post.",
-        "step3": "No umawat ka iti pisikal a pangta wenno adda ganggannaet a dimteng, alerto ti lokal a Barangay VAW Desk wenno PNP precinct para iti dagus a patrol protection.",
-        "step4": "Mangipasar iti pormal a digital violation complaint iti National Privacy Commission (NPC) ken NBI Cybercrime Division."
-      },
-      "onlineHarassment": {
-        "title": "Online Harassment, Cyberstalking, wenno Paulit-ulit a Di-tarigagayan a Mensahe",
-        "law": "Safe Spaces Act (RA 11313 / Bawal Bastos Law)",
-        "lawBadge": "RA 11313",
-        "summary": "Proteksion maibusor iti paulit-ulit a di-tarigagayan a sexual remarks, stalking, ken pangta kadagiti publiko wenno digital a lugar.",
-        "step1": "Idulin ti komprehensibo a screenshots a mangipakita ti amin a mensahe, profile URLs, ken timestamps iti locker-mo.",
-        "step2": "Ireport ken i-block ti account iti Facebook, Instagram, Viber, wenno TikTok.",
-        "step3": "No ti nang-harass ket kaeskwela, mannursuro, katrabaho, wenno boss, mangipasar iti pormal a reklamo iti eskwelaan wenno kompanya Committee on Decorum and Investigation (CODI).",
-        "step4": "Iti sirok ti RA 11313, ti online sexual harassment ket adda criminal penalties a mairaman ti multa ken mandatory jail time."
-      },
-      "domesticVawc": {
-        "title": "Pisikal a Pannakadangran, Intimidasion, wenno Pangta manipud iti Partner / Ex",
-        "law": "Anti-VAWC Law (RA 9262)",
-        "lawBadge": "RA 9262",
-        "summary": "Emergency legal protection ken safety orders maibusor iti domestic violence, assault, wenno stalking ti intimate partner.",
-        "step1": "Ti pisikal a talgedmo ti kangrunaan: Mapan iti natalged a gayyem, pagtalkan a pamilia, wenno lokal a barangay hall.",
-        "step2": "Agkiddaw iti libre a 24-hour Barangay Protection Order (BPO) iti kaasidegan a Barangay VAW Desk tapno legal a surotan ti nang-aabuso nga umadayo.",
-        "step3": "No adda sugat, mangala iti libre a medical checkup ken Medico-Legal Certificate iti aniaman a government hospital wenno Women and Children Protection Unit (WCPU).",
-        "step4": "Umawat iti libre a legal aid babaen ti Public Attorney's Office (PAO) para iti court-issued Temporary Protection Orders (TPO)."
-      },
-      "economicAbuse": {
-        "title": "Economic Abuse ken Panaglapped ti Pinansial a Suporta / Child Support",
-        "law": "Anti-VAWC Act (RA 9262, Section 5)",
-        "lawBadge": "RA 9262 Economic",
-        "summary": "Legal a remedyo no ti partner ket manglapped ti kasapulan a pinansial a suporta, mangala ti kuartam, wenno mangkontrol ti kinaitam.",
-        "step1": "Mangtago iti rekord ti amin a gastos iti panagbiag, di-nabayad a child support, bank receipts, ken mensahe a ti pinansial a suporta ket nailapdan wenno nausar a mangkontrol kenka.",
-        "step2": "Iti sirok ti Section 5 ti RA 9262, ti deprivation wenno denial ti pinansial a suporta iti asawa, common-law partner, wenno anak ket agtultuloy a criminal offense.",
-        "step3": "Agkiddaw iti Barangay Protection Order (BPO) wenno ag-apply para iti court-mandated Protection Order nga addaan iti court directive para iti automatic salary deduction manipud iti employer ti nang-aabuso.",
-        "step4": "Kumonsulta iti Public Attorney's Office (PAO) wenno iti City / Municipal Social Welfare and Development Office (CSWDO/DSWD) para iti libre a tulong."
-      },
-      "bpoWalkthrough": {
-        "title": "Kasanonto ti Ag-apply para iti Barangay Protection Order (BPO) ken Court TPO",
-        "law": "Addang-iti-Addang a Protection Order Guide",
-        "lawBadge": "Legal Walkthrough",
-        "summary": "Kompleto a giya iti panangala iti dagus a libre a protection orders manipud iti barangay wenno family court.",
-        "step1": "Mapan iti Barangay Hall ti lugar a pagnanaedam, napasamakan ti insidente, wenno nangalaam iti silungan. Saan a kasapulan ti abogado.",
-        "step2": "Asidegan ti Barangay VAW Desk Officer wenno Punong Barangay. Ibagbaga nga ag-aplay ka iti napardas a Barangay Protection Order (BPO).",
-        "step3": "Ibaga dagiti aramid ti kinaranggas wenno pangta. Ti Punong Barangay ket masapul a mangipakat ti BPO iti isu met laeng nga aldaw, libre iti amin a filing fees.",
-        "step4": "Ti BPO ket epektibo a dagdagus ken balido iti uneg ti 15 nga aldaw, mangusar iti nang-aabuso a sumardeng iti harassment ken umadayo kenka.",
-        "step5": "No sinalungasing ti nang-aabuso ti BPO, mabalinda a dagdagus a maaresto ti pulis para iti contempt ken criminal violation ti RA 9262.",
-        "step6": "Sakbay nga ag-expire ti 15 nga aldaw, mabalin kang ag-apply para iti court-issued Temporary Protection Order (TPO / PPO) iti Family Court nga addaan iti libre a legal assistance manipud iti PAO."
-      },
-      "actions": {
-        "saveToLocker": "Idulin ti Pammaneknek iti Locker",
-        "callPnpCybercrime": "Tawagan ti PNP Cybercrime (177)",
-        "openStopNcii": "Lukatan ti StopNCII.org",
-        "reportPnpCybercrime": "Ireport iti PNP Cybercrime (177)",
-        "stopNciiTool": "StopNCII Takedown Tool",
-        "viewHotlines": "Kitaen dagiti Emergency Hotline",
-        "openSos": "Lukatan ti Emergency SOS",
-        "viewDirectory": "Kitaen ti Emergency Directory",
-        "openSafetyPlan": "Lukatan ti Safety Plan ken Go-Bag",
-        "callPnpWcpc": "Tawagan ti PNP-WCPC (177 / 911)",
-        "savePhotos": "Idulin dagiti Retrato / Mangrekord iti Locker",
-        "saveRecords": "Idulin dagiti Rekord iti Locker",
-        "contactPao": "Kontak ti PAO Legal Aid",
-        "viewSupport": "Kitaen dagiti Support Hotlines",
-        "viewVawDirectory": "Kitaen ti VAW Directory",
-        "saveIncidents": "Idulin dagiti Incident Records"
-      },
-      "quickPrompts": {
-        "sextortion": "🛡️ Sextortion / Agwawaras a Retrato",
+      "chatWelcome": "Kumusta. Natalged nga agdamag iti Tagalog, English, wenno Bisaya. Amin a personal a nagan ken numero ti telepono ket agtalinaed a pribado ken saan pulos a ma-save online. Ania ti napasamak, ken kasanonto a makatulongkami kadakayo?",
+      "chatHeaderNote": "Pribado a Lokal a Legal Assistant • Automatiko a mangdalus kadagiti personal a nagan ken numero ti telepono.",
+      "commonQuestionsLabel": "Gagangay a Saludsod (Tapiken tapno agdamag):",
+      "checkingRights": "Agsukisok kadagiti karbengan ken pagpilian ti proteksion iti sirok ti linteg ti Pilipinas...",
+      "legalProtectionPrefix": "Legal a Proteksion:",
+      "errorFallback": "Iti sirok ti linteg ti Pilipinas, nasalakniban ti salun-atyo. Pangngaasiyo ta itaginayon amin nga ebidensia iti Locker-yo ken ireport kadagiti awtoridad.",
+      "sendMessageAriaLabel": "Ipatulod ti mensahe",
+      "quickChips": {
+        "sextortion": "🛡️ Sextortion / Leaked Photos",
         "bpo": "⚠️ BPO Protection Order",
         "childSupport": "⚖️ Child Support / Sustento",
         "doxxing": "📱 Online Harassment / Doxxing"
       },
-      "quickPromptQueries": {
-        "sextortion": "Adda mangbutbuteng nga ipakita ti pribado a retratko malaksid no agbayad wenno mangipatulod pay. Ania ti rumbeng nga aramidek?",
-        "bpo": "Kasanonto ti pannangala iti Barangay Protection Order (BPO) tapno mapasardeng ti panangbutbuteng?",
-        "childSupport": "Saan nga ited ti sustento ti ama ti anakko. Ania ti legal a karbengak?",
-        "doxxing": "Adda nangipablaak ti numero ti teleponok ken home address online nga awan ti pammalubosok."
+      "quickQueries": {
+        "sextortion": "Adda mangbutbuteng nga ag-post kadagiti pribado a retratko malaksid no agbayad wenno agpatulod pay. Ania ti rumbeng nga aramidek?",
+        "bpo": "Paano kumuha ng Barangay Protection Order (BPO) para pigilan ang pananakot?",
+        "childSupport": "Saan nga agit-ited iti sustento ti ama ti anakko. Ania ti legal a karbengak?",
+        "doxxing": "Adda nag-post iti numero ti teleponok ken address ti balayko nga awan pammalubos."
+      },
+      "actions": {
+        "saveToLocker": "Idulin ti Pammaneknek iti Locker",
+        "callCybercrime": "Tawagan ti PNP Cybercrime (177)",
+        "reportCybercrime": "Ireport iti PNP Cybercrime (177)",
+        "openStopNCII": "Lukatan ti StopNCII.org",
+        "stopNCIITool": "StopNCII Takedown Tool",
+        "viewHotlines": "Kitaen dagiti Emergency Hotlines",
+        "viewDirectory": "Kitaen ti Emergency Directory",
+        "openSOS": "Lukatan ti Emergency SOS",
+        "openSafetyPlan": "Lukatan ti Safety Plan ken Go-Bag",
+        "callPNP": "Tawagan ti PNP-WCPC (177 / 911)",
+        "savePhotos": "Idulin dagiti Retrato / Rekord iti Locker",
+        "saveRecords": "Idulin dagiti Rekord iti Locker",
+        "contactPAO": "Makiuman iti PAO Legal Aid",
+        "viewSupport": "Kitaen dagiti Support Hotlines",
+        "viewVAW": "Kitaen ti VAW Directory",
+        "saveIncident": "Idulin dagiti Incident Records"
+      },
+      "issues": {
+        "sextortion": {
+          "title": "Dagiti Pangta nga Ag-post kadagiti Pribado a Retrato wenno Blackmail (Sextortion)",
+          "law": "Anti-Photo & Video Voyeurism (RA 9995) ken Cybercrime Law",
+          "lawBadge": "RA 9995 / RA 10175",
+          "summary": "Dagus a proteksion maibusor iti extortion a naibatay iti ladawan, agkiddaw iti kuarta, wenno panagwaras.",
+          "step1": "SAAN nga agpatulod iti kuarta wenno ad-adu pay a retrato. Ti panagbayad ket kadawyan a mangiturong iti nangato pay a sapata ken saan a manggarantia iti pannakapunas.",
+          "step2": "SAAN nga ikkaten ti chat wenno panagsasarita. Agkuha iti full-screen screenshots a mangipakita iti nagan ti profile ti nangpatulod, username, petsa, ken oras.",
+          "step3": "Idulin amin a screenshot proof a direkta iti Private Evidence Locker-mo sakbay nga i-block ti nangabuso.",
+          "step4": "Bisitaen ti StopNCII.org (wenno TakeItDown para kadagiti menor de edad) tapno makaaramid kadagiti digital hashes a manglapped kadagiti retratom nga ma-upload kadagiti kangrunaan a platforms.",
+          "step5": "Ireport iti PNP Anti-Cybercrime Group (WCPC / ACG: 177) wenno NBI Cybercrime Division para iti criminal prosecution."
+        },
+        "deepfakes": {
+          "title": "AI-Generated Deepfakes ken Edited Nude Photos",
+          "law": "Anti-Voyeurism (RA 9995), Safe Spaces Act ken Cyber Libel",
+          "lawBadge": "AI ken Digital Harm",
+          "summary": "Legal a depensa ken takedowns no ti rupam wenno pagkaammom ket na-edit iti explicit media.",
+          "step1": "Saan a makiuman wenno agbayad iti siasinoman a dumawat iti kuarta tapno ikkaten dagiti na-edit a retrato.",
+          "step2": "Agkuha kadagiti nalawag a screenshots ti source account, website links, chat logs, ken timestamps.",
+          "step3": "Isumite ti na-edit a media iti StopNCII.org tapno makaaramid kadagiti cross-platform takedown hashes.",
+          "step4": "Ireport dagiti nakalabsing nga accounts a direkta kadagiti platform safety moderation teams (Facebook, Telegram, X, TikTok).",
+          "step5": "Iti sidong ti linteg ti Pilipinas (RA 9995 ken RA 11313), ti panagaramid, panangtagikua, wenno panangibinglay kadagiti non-consensual deepfakes ket addaan iti criminal imprisonment ken civil damages."
+        },
+        "doxxing": {
+          "title": "Doxxing ken Di Autorisado a Panangibinglay ti Address / Telepono",
+          "law": "Data Privacy Act (RA 10173) ken Cybercrime Law (RA 10175)",
+          "lawBadge": "RA 10173",
+          "summary": "Dagus nga addang ti kinatalged no ti nangabuso ket publiko a nangwaras iti pribado a contact info, workplace, wenno lokasion ti pagtaengan.",
+          "step1": "I-screenshot dagiti eksakto a posts, groups, wenno channels a nangibabadabod kadagiti pribado a contact numbers, address, wenno workplace.",
+          "step2": "Agpailak iti urgent privacy violation takedown report a direkta iti social media platform a nag-host iti post.",
+          "step3": "No nakaawat ka kadagiti pisikal a pangta wenno adda estranghero nga immay, alertuen ti lokal a Barangay VAW Desk wenno PNP precinct para iti dagus a patrol protection.",
+          "step4": "Agpailak iti pormal a digital violation complaint iti National Privacy Commission (NPC) ken NBI Cybercrime Division."
+        },
+        "onlineHarassment": {
+          "title": "Online Harassment, Cyberstalking, wenno Agtultuloy a Di Tarigagay a Mensahe",
+          "law": "Safe Spaces Act (RA 11313 / Bawal Bastos Law)",
+          "lawBadge": "RA 11313",
+          "summary": "Dagiti proteksion maibusor iti agtultuloy a di tarigagay a sexual remarks, stalking, ken pangta kadagiti publiko wenno digital spaces.",
+          "step1": "Idulin ti komprehensibo a screenshots a mangipakita iti amin a mensahe, profile URLs, ken timestamps iti locker-mo.",
+          "step2": "Ireport ken i-block ti account iti Facebook, Instagram, Viber, wenno TikTok.",
+          "step3": "No ti manglilimod ket klasmate, mannursuro, katrabaho, wenno boss, agpailak iti pormal a reklamo iti eskuelaan wenno kompaniam a Committee on Decorum and Investigation (CODI).",
+          "step4": "Iti sidong ti RA 11313, ti online sexual harassment ket addaan iti criminal penalties a pakairamanan ti multa ken mandatoryong tiempo iti pagbaludan."
+        },
+        "domesticVAWC": {
+          "title": "Pisikal a Pannakadangran, Pagbutbuteng, wenno Pangta manipud iti Partner / Ex",
+          "law": "Anti-VAWC Law (RA 9262)",
+          "lawBadge": "RA 9262",
+          "summary": "Emergency legal protection ken safety orders maibusor iti domestic violence, assault, wenno stalking ti intimate partner.",
+          "step1": "Ti pisikal a kinaligtas-mo ti kangrunaan a prioridad: Mapan iti natalged a gayyem, pagtalkam a kameng ti pamilia, wenno lokal a barangay hall.",
+          "step2": "Agkiddaw iti libre a 24-oras a Barangay Protection Order (BPO) iti kaaasidegan a Barangay VAW Desk tapno legal a mandoan ti nangabuso nga umadayo.",
+          "step3": "No addaanka kadagiti sugat, makaala iti libre a medical checkup ken Medico-Legal Certificate iti aniaman a government hospital wenno Women and Children Protection Unit (WCPU).",
+          "step4": "Makaawat iti libre a legal aid babaen ti Public Attorney's Office (PAO) para iti court-issued Temporary Protection Orders (TPO)."
+        },
+        "economicAbuse": {
+          "title": "Economic Abuse ken Panangpugong iti Financial / Child Support",
+          "law": "Anti-VAWC Act (RA 9262, Section 5)",
+          "lawBadge": "RA 9262 Economic",
+          "summary": "Legal a remedyo no ti partner ket mangpugpugong iti kasapulan a financial support, mangala iti kuartam, wenno mangkontrol iti kinitam.",
+          "step1": "Mangtaginayon kadagiti rekord ti amin a gastos iti panagbiag, saan a nabayadan a child support, bank receipts, ken mensahe a sadiay ti financial support ket napugngan wenno nausar a mangkontrol kenka.",
+          "step2": "Iti sidong ti Section 5 ti RA 9262, ti panangpugong wenno panangkedked iti financial support iti asawa, common-law partner, wenno ubing ket agtultuloy a criminal offense.",
+          "step3": "Agkiddaw iti Barangay Protection Order (BPO) wenno ag-apply para iti court-mandated Protection Order nga addaan iti court directive para iti automatic salary deduction manipud iti employer ti nangabuso.",
+          "step4": "Makonsulta iti Public Attorney's Office (PAO) wenno City / Municipal Social Welfare and Development Office (CSWDO/DSWD) para iti libre a tulong."
+        },
+        "bpoWalkthrough": {
+          "title": "Kasanonto ti Pag-apply para iti Barangay Protection Order (BPO) ken Court TPO",
+          "law": "Addang-iti-Addang a Giya ti Protection Order",
+          "lawBadge": "Legal Walkthrough",
+          "summary": "Kompleto a giya iti panagkuha kadagiti dagus a libre a protection orders manipud iti barangay wenno family court.",
+          "step1": "Mapan iti Barangay Hall ti lugar a pagnanaedam, a napasamakan ti insidente, wenno a nag-refugee-ka. Awan kasapulan nga abogado.",
+          "step2": "Asidegan ti Barangay VAW Desk Officer wenno Punong Barangay. Ipakaammom kadakuada nga ag-apply-ka para iti urgent Barangay Protection Order (BPO).",
+          "step3": "Ibaga dagiti aramid ti kinaranggas wenno pangta. Ti Punong Barangay ket masapul a mangited iti BPO iti isu met laeng nga aldaw, libre iti amin a filing fees.",
+          "step4": "Ti BPO ket epektibo a dagus ken agtalinaed a balido iti 15 nga aldaw, mangibilin iti nangabuso nga isardeng ti panangpadas ken umadayo kenka.",
+          "step5": "No sinalungasing ti nangabuso ti BPO, mabalinda a dagus nga arrestuen ti pulis para iti contempt ken criminal violation ti RA 9262.",
+          "step6": "Sakbay nga agleppas ti 15 nga aldaw, mabalinmo nga ag-apply para iti court-issued Temporary Protection Order (TPO / PPO) iti Family Court nga addaan iti libre a legal assistance manipud iti PAO."
+        }
       }
     },
     "directory": {

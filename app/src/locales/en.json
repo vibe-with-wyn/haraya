@@ -361,114 +361,117 @@
       "guideHeading": "What best describes your situation?",
       "guideSubheading": "Choose an option below to view legal rights, protective steps, and direct actions under Philippine law.",
       "chatWelcome": "Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?",
-      "chatHeader": "Private Local Legal Assistant • Sanitizes personal names & phone numbers automatically.",
-      "chatCommonQuestions": "Common Questions (Tap to ask):",
-      "chatLoading": "Checking Philippine legal rights and protection options...",
-      "chatErrorFallback": "Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.",
-      "legalProtectionLabel": "Legal Protection:",
-      "sextortion": {
-        "title": "Threats to Post Private Photos or Blackmail (Sextortion)",
-        "law": "Anti-Photo & Video Voyeurism (RA 9995) & Cybercrime Law",
-        "lawBadge": "RA 9995 / RA 10175",
-        "summary": "Immediate protection against image-based extortion, demands for money, or leaks.",
-        "step1": "DO NOT send money or more photos. Paying usually leads to higher demands and does not guarantee deletion.",
-        "step2": "DO NOT delete the chat or conversation. Take full-screen screenshots showing the sender's profile name, username, dates, and times.",
-        "step3": "Save all screenshot proof directly to your Private Evidence Locker before blocking the abuser.",
-        "step4": "Visit StopNCII.org (or TakeItDown for minors) to generate digital hashes that prevent your photos from being uploaded across major platforms.",
-        "step5": "Report to the PNP Anti-Cybercrime Group (WCPC / ACG: 177) or NBI Cybercrime Division for criminal prosecution."
-      },
-      "deepfakes": {
-        "title": "AI-Generated Deepfakes & Edited Nude Photos",
-        "law": "Anti-Voyeurism (RA 9995), Safe Spaces Act & Cyber Libel",
-        "lawBadge": "AI & Digital Harm",
-        "summary": "Legal defense and takedowns when your face or likeness is edited onto explicit media.",
-        "step1": "Do not engage with or pay anyone demanding money to remove the edited pictures.",
-        "step2": "Capture clear screenshots of the source account, website links, chat logs, and timestamps.",
-        "step3": "Submit the edited media to StopNCII.org to create cross-platform takedown hashes.",
-        "step4": "Report the violating accounts directly to platform safety moderation teams (Facebook, Telegram, X, TikTok).",
-        "step5": "Under Philippine law (RA 9995 & RA 11313), creating, possessing, or sharing non-consensual deepfakes carries criminal imprisonment and civil damages."
-      },
-      "doxxing": {
-        "title": "Doxxing & Unauthorized Sharing of Address / Phone",
-        "law": "Data Privacy Act (RA 10173) & Cybercrime Law (RA 10175)",
-        "lawBadge": "RA 10173",
-        "summary": "Immediate safety steps when an abuser publicly leaks your private contact info, workplace, or home location.",
-        "step1": "Screenshot the exact posts, groups, or channels broadcasting your private contact numbers, address, or workplace.",
-        "step2": "File an urgent privacy violation takedown report directly on the social media platform hosting the post.",
-        "step3": "If you receive physical threats or strangers showing up, alert your local Barangay VAW Desk or PNP precinct for immediate patrol protection.",
-        "step4": "File a formal digital violation complaint with the National Privacy Commission (NPC) and NBI Cybercrime Division."
-      },
-      "onlineHarassment": {
-        "title": "Online Harassment, Cyberstalking, or Persistent Unwanted Messages",
-        "law": "Safe Spaces Act (RA 11313 / Bawal Bastos Law)",
-        "lawBadge": "RA 11313",
-        "summary": "Protections against persistent unwanted sexual remarks, stalking, and threats in public or digital spaces.",
-        "step1": "Save comprehensive screenshots showing all messages, profile URLs, and timestamps in your locker.",
-        "step2": "Report and block the account on Facebook, Instagram, Viber, or TikTok.",
-        "step3": "If the harasser is a classmate, teacher, coworker, or boss, file a formal complaint with your school or company Committee on Decorum and Investigation (CODI).",
-        "step4": "Under RA 11313, online sexual harassment carries criminal penalties including fines and mandatory jail time."
-      },
-      "domesticVawc": {
-        "title": "Physical Harm, Intimidation, or Threats from Partner / Ex",
-        "law": "Anti-VAWC Law (RA 9262)",
-        "lawBadge": "RA 9262",
-        "summary": "Emergency legal protection and safety orders against domestic violence, assault, or stalking by an intimate partner.",
-        "step1": "Your physical safety is top priority: Go to a safe friend, trusted family member, or local barangay hall.",
-        "step2": "Request a free 24-hour Barangay Protection Order (BPO) at the nearest Barangay VAW Desk to legally order the abuser to stay away.",
-        "step3": "If you have injuries, get a free medical checkup and Medico-Legal Certificate at any government hospital or Women and Children Protection Unit (WCPU).",
-        "step4": "Receive free legal aid through the Public Attorney's Office (PAO) for court-issued Temporary Protection Orders (TPO)."
-      },
-      "economicAbuse": {
-        "title": "Economic Abuse & Withholding Financial / Child Support",
-        "law": "Anti-VAWC Act (RA 9262, Section 5)",
-        "lawBadge": "RA 9262 Economic",
-        "summary": "Legal remedies when a partner withholds necessary financial support, takes your money, or controls your income.",
-        "step1": "Keep records of all living expenses, unpaid child support, bank receipts, and messages where financial support is withheld or used to control you.",
-        "step2": "Under Section 5 of RA 9262, the deprivation or denial of financial support to a spouse, common-law partner, or child is a continuing criminal offense.",
-        "step3": "Request a Barangay Protection Order (BPO) or apply for a court-mandated Protection Order with a court directive for automatic salary deduction from the abuser's employer.",
-        "step4": "Consult with the Public Attorney's Office (PAO) or your City / Municipal Social Welfare and Development Office (CSWDO/DSWD) for free assistance."
-      },
-      "bpoWalkthrough": {
-        "title": "How to Apply for a Barangay Protection Order (BPO) & Court TPO",
-        "law": "Step-by-Step Protection Order Guide",
-        "lawBadge": "Legal Walkthrough",
-        "summary": "Complete guide on obtaining immediate free protection orders from your barangay or family court.",
-        "step1": "Go to the Barangay Hall of the area where you live, where the incident occurred, or where you took refuge. No lawyer is needed.",
-        "step2": "Approach the Barangay VAW Desk Officer or Punong Barangay. Inform them you are applying for an urgent Barangay Protection Order (BPO).",
-        "step3": "State the acts of violence or threats. The Punong Barangay must issue the BPO on the same day, free of all filing fees.",
-        "step4": "The BPO takes effect immediately and remains valid for 15 days, ordering the abuser to stop harassment and stay away from you.",
-        "step5": "If the abuser violates the BPO, they can be immediately arrested by the police for contempt and criminal violation of RA 9262.",
-        "step6": "Before the 15 days expire, you can apply for a court-issued Temporary Protection Order (TPO / PPO) at the Family Court with free legal assistance from PAO."
-      },
-      "actions": {
-        "saveToLocker": "Save Proof to Locker",
-        "callPnpCybercrime": "Call PNP Cybercrime (177)",
-        "openStopNcii": "Open StopNCII.org",
-        "reportPnpCybercrime": "Report to PNP Cybercrime (177)",
-        "stopNciiTool": "StopNCII Takedown Tool",
-        "viewHotlines": "View Emergency Hotlines",
-        "openSos": "Open Emergency SOS",
-        "viewDirectory": "View Emergency Directory",
-        "openSafetyPlan": "Open Safety Plan & Go-Bag",
-        "callPnpWcpc": "Call PNP-WCPC (177 / 911)",
-        "savePhotos": "Save Photos / Record in Locker",
-        "saveRecords": "Save Records in Locker",
-        "contactPao": "Contact PAO Legal Aid",
-        "viewSupport": "View Support Hotlines",
-        "viewVawDirectory": "View VAW Directory",
-        "saveIncidents": "Save Incident Records"
-      },
-      "quickPrompts": {
+      "chatHeaderNote": "Private Local Legal Assistant • Sanitizes personal names & phone numbers automatically.",
+      "commonQuestionsLabel": "Common Questions (Tap to ask):",
+      "checkingRights": "Checking Philippine legal rights and protection options...",
+      "legalProtectionPrefix": "Legal Protection:",
+      "errorFallback": "Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.",
+      "sendMessageAriaLabel": "Send message",
+      "quickChips": {
         "sextortion": "🛡️ Sextortion / Leaked Photos",
         "bpo": "⚠️ BPO Protection Order",
         "childSupport": "⚖️ Child Support / Sustento",
         "doxxing": "📱 Online Harassment / Doxxing"
       },
-      "quickPromptQueries": {
+      "quickQueries": {
         "sextortion": "Someone is threatening to post my private photos unless I pay or send more. What should I do?",
         "bpo": "Paano kumuha ng Barangay Protection Order (BPO) para pigilan ang pananakot?",
         "childSupport": "Hindi nagbibigay ng sustento ang tatay ng anak ko. Ano ang legal kong karapatan?",
         "doxxing": "Someone posted my phone number and home address online without my consent."
+      },
+      "actions": {
+        "saveToLocker": "Save Proof to Locker",
+        "callCybercrime": "Call PNP Cybercrime (177)",
+        "reportCybercrime": "Report to PNP Cybercrime (177)",
+        "openStopNCII": "Open StopNCII.org",
+        "stopNCIITool": "StopNCII Takedown Tool",
+        "viewHotlines": "View Emergency Hotlines",
+        "viewDirectory": "View Emergency Directory",
+        "openSOS": "Open Emergency SOS",
+        "openSafetyPlan": "Open Safety Plan & Go-Bag",
+        "callPNP": "Call PNP-WCPC (177 / 911)",
+        "savePhotos": "Save Photos / Record in Locker",
+        "saveRecords": "Save Records in Locker",
+        "contactPAO": "Contact PAO Legal Aid",
+        "viewSupport": "View Support Hotlines",
+        "viewVAW": "View VAW Directory",
+        "saveIncident": "Save Incident Records"
+      },
+      "issues": {
+        "sextortion": {
+          "title": "Threats to Post Private Photos or Blackmail (Sextortion)",
+          "law": "Anti-Photo & Video Voyeurism (RA 9995) & Cybercrime Law",
+          "lawBadge": "RA 9995 / RA 10175",
+          "summary": "Immediate protection against image-based extortion, demands for money, or leaks.",
+          "step1": "DO NOT send money or more photos. Paying usually leads to higher demands and does not guarantee deletion.",
+          "step2": "DO NOT delete the chat or conversation. Take full-screen screenshots showing the sender's profile name, username, dates, and times.",
+          "step3": "Save all screenshot proof directly to your Private Evidence Locker before blocking the abuser.",
+          "step4": "Visit StopNCII.org (or TakeItDown for minors) to generate digital hashes that prevent your photos from being uploaded across major platforms.",
+          "step5": "Report to the PNP Anti-Cybercrime Group (WCPC / ACG: 177) or NBI Cybercrime Division for criminal prosecution."
+        },
+        "deepfakes": {
+          "title": "AI-Generated Deepfakes & Edited Nude Photos",
+          "law": "Anti-Voyeurism (RA 9995), Safe Spaces Act & Cyber Libel",
+          "lawBadge": "AI & Digital Harm",
+          "summary": "Legal defense and takedowns when your face or likeness is edited onto explicit media.",
+          "step1": "Do not engage with or pay anyone demanding money to remove the edited pictures.",
+          "step2": "Capture clear screenshots of the source account, website links, chat logs, and timestamps.",
+          "step3": "Submit the edited media to StopNCII.org to create cross-platform takedown hashes.",
+          "step4": "Report the violating accounts directly to platform safety moderation teams (Facebook, Telegram, X, TikTok).",
+          "step5": "Under Philippine law (RA 9995 & RA 11313), creating, possessing, or sharing non-consensual deepfakes carries criminal imprisonment and civil damages."
+        },
+        "doxxing": {
+          "title": "Doxxing & Unauthorized Sharing of Address / Phone",
+          "law": "Data Privacy Act (RA 10173) & Cybercrime Law (RA 10175)",
+          "lawBadge": "RA 10173",
+          "summary": "Immediate safety steps when an abuser publicly leaks your private contact info, workplace, or home location.",
+          "step1": "Screenshot the exact posts, groups, or channels broadcasting your private contact numbers, address, or workplace.",
+          "step2": "File an urgent privacy violation takedown report directly on the social media platform hosting the post.",
+          "step3": "If you receive physical threats or strangers showing up, alert your local Barangay VAW Desk or PNP precinct for immediate patrol protection.",
+          "step4": "File a formal digital violation complaint with the National Privacy Commission (NPC) and NBI Cybercrime Division."
+        },
+        "onlineHarassment": {
+          "title": "Online Harassment, Cyberstalking, or Persistent Unwanted Messages",
+          "law": "Safe Spaces Act (RA 11313 / Bawal Bastos Law)",
+          "lawBadge": "RA 11313",
+          "summary": "Protections against persistent unwanted sexual remarks, stalking, and threats in public or digital spaces.",
+          "step1": "Save comprehensive screenshots showing all messages, profile URLs, and timestamps in your locker.",
+          "step2": "Report and block the account on Facebook, Instagram, Viber, or TikTok.",
+          "step3": "If the harasser is a classmate, teacher, coworker, or boss, file a formal complaint with your school or company Committee on Decorum and Investigation (CODI).",
+          "step4": "Under RA 11313, online sexual harassment carries criminal penalties including fines and mandatory jail time."
+        },
+        "domesticVAWC": {
+          "title": "Physical Harm, Intimidation, or Threats from Partner / Ex",
+          "law": "Anti-VAWC Law (RA 9262)",
+          "lawBadge": "RA 9262",
+          "summary": "Emergency legal protection and safety orders against domestic violence, assault, or stalking by an intimate partner.",
+          "step1": "Your physical safety is top priority: Go to a safe friend, trusted family member, or local barangay hall.",
+          "step2": "Request a free 24-hour Barangay Protection Order (BPO) at the nearest Barangay VAW Desk to legally order the abuser to stay away.",
+          "step3": "If you have injuries, get a free medical checkup and Medico-Legal Certificate at any government hospital or Women and Children Protection Unit (WCPU).",
+          "step4": "Receive free legal aid through the Public Attorney's Office (PAO) for court-issued Temporary Protection Orders (TPO)."
+        },
+        "economicAbuse": {
+          "title": "Economic Abuse & Withholding Financial / Child Support",
+          "law": "Anti-VAWC Act (RA 9262, Section 5)",
+          "lawBadge": "RA 9262 Economic",
+          "summary": "Legal remedies when a partner withholds necessary financial support, takes your money, or controls your income.",
+          "step1": "Keep records of all living expenses, unpaid child support, bank receipts, and messages where financial support is withheld or used to control you.",
+          "step2": "Under Section 5 of RA 9262, the deprivation or denial of financial support to a spouse, common-law partner, or child is a continuing criminal offense.",
+          "step3": "Request a Barangay Protection Order (BPO) or apply for a court-mandated Protection Order with a court directive for automatic salary deduction from the abuser's employer.",
+          "step4": "Consult with the Public Attorney's Office (PAO) or your City / Municipal Social Welfare and Development Office (CSWDO/DSWD) for free assistance."
+        },
+        "bpoWalkthrough": {
+          "title": "How to Apply for a Barangay Protection Order (BPO) & Court TPO",
+          "law": "Step-by-Step Protection Order Guide",
+          "lawBadge": "Legal Walkthrough",
+          "summary": "Complete guide on obtaining immediate free protection orders from your barangay or family court.",
+          "step1": "Go to the Barangay Hall of the area where you live, where the incident occurred, or where you took refuge. No lawyer is needed.",
+          "step2": "Approach the Barangay VAW Desk Officer or Punong Barangay. Inform them you are applying for an urgent Barangay Protection Order (BPO).",
+          "step3": "State the acts of violence or threats. The Punong Barangay must issue the BPO on the same day, free of all filing fees.",
+          "step4": "The BPO takes effect immediately and remains valid for 15 days, ordering the abuser to stop harassment and stay away from you.",
+          "step5": "If the abuser violates the BPO, they can be immediately arrested by the police for contempt and criminal violation of RA 9262.",
+          "step6": "Before the 15 days expire, you can apply for a court-issued Temporary Protection Order (TPO / PPO) at the Family Court with free legal assistance from PAO."
+        }
       }
     },
     "directory": {
