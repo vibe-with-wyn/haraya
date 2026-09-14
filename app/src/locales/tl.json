@@ -484,7 +484,60 @@
       "catPolice": "Pulis at Women's Desk",
       "catSocialWelfare": "DSWD Krisis",
       "catLegalAid": "Libreng Tulong Legal (PAO)",
-      "catCybercrime": "Cybercrime / Blackmail"
+      "catCybercrime": "Cybercrime / Blackmail",
+      "altPhoneLabel": "Alternatibong telepono:",
+      "bpoSectionTitle": "Paano Kumuha ng Agarang 24-Oras na Protection Order",
+      "bpoSectionDesc": "Sa ilalim ng batas ng Pilipinas (RA 9262), kinakailangan ng iyong lokal na Kapitan ng Barangay o opisyal na maglabas ng protection order sa loob ng 24 oras ng iyong kahilingan. Ito ay 100% libre.",
+      "hotlines": {
+        "hotline-911": {
+          "name": "National Emergency Hotline (Alagang 911)",
+          "description": "24/7 National Emergency Hotline para sa agarang tulong ng pulis, medikal, at rescue.",
+          "badge": "24/7 Pambansa"
+        },
+        "hotline-pnp-wcpc": {
+          "name": "PNP Women & Children Protection Center (WCPC)",
+          "description": "Espesyalisadong dibisyon ng Philippine National Police na humahawak ng karahasan laban sa kababaihan, domestic abuse, at cyber harassment.",
+          "badge": "PNP Anti-VAWC"
+        },
+        "hotline-dswd-1343": {
+          "name": "DSWD Crisis Intervention Hotline",
+          "description": "Department of Social Welfare and Development hotline para sa anti-trafficking, crisis intervention, at pansamantalang kanlungan.",
+          "badge": "DSWD 24/7"
+        },
+        "hotline-pao": {
+          "name": "Public Attorney's Office (PAO) Legal Aid",
+          "description": "Libreng payo legal at representasyon sa korte para sa mga biktimang walang kakayahang mag-file ng BPO, TPO, PPO, o kriminal na reklamo sa ilalim ng RA 9262/RA 11313.",
+          "badge": "Libreng Tulong Legal"
+        },
+        "hotline-nbi-cyber": {
+          "name": "NBI Cybercrime Division (NBI-CCD)",
+          "description": "Dibisyon ng National Bureau of Investigation na nag-iimbestiga ng sextortion, non-consensual image uploads (RA 9995), at online hacking (RA 10175).",
+          "badge": "Cyber Investigation"
+        },
+        "hotline-pcw": {
+          "name": "Philippine Commission on Women (PCW) IACVAWC",
+          "description": "Inter-Agency Council on Violence Against Women and Their Children monitoring at referrals.",
+          "badge": "PCW Referral"
+        }
+      },
+      "bpoSteps": {
+        "step1": {
+          "title": "Pumunta sa Barangay Hall",
+          "description": "Bisitahin ang Barangay VAW Desk ng barangay kung saan ka kasalukuyang nakatira, o kung saan nangyari ang insidente."
+        },
+        "step2": {
+          "title": "Humiling ng Protection Order (BPO)",
+          "description": "Sabihin na humihingi ka ng emergency protection order sa ilalim ng RA 9262. Ito ay ganap na libre."
+        },
+        "step3": {
+          "title": "Agarang Paglabas sa Loob ng 24 Oras",
+          "description": "Ang Kapitan ng Barangay o opisyal na naka-duty ay kinakailangan ng batas na maglabas ng protection order sa loob ng 24 oras."
+        },
+        "step4": {
+          "title": "Mga Tuntunin ng Proteksyon",
+          "description": "Ang order ay legal na nag-uutos sa taong nakakasakit o nanakot sa iyo na ihinto ang lahat ng pang-aabuso, pagbabanta, at manatili na malayo sa iyong tahanan sa loob ng 15 araw."
+        }
+      }
     },
     "safetyPlan": {
       "title": "Listahan ng Gamit sa Pagtakas (Go-Bag)",

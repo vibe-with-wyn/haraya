@@ -50,12 +50,12 @@ export default function HotlineList({ onBack }) {
         {filtered.map((hotline) => (
           <div key={hotline.id} className="clean-card" style={{ padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
-              <span style={{ fontSize: '15px', fontWeight: 600 }}>{hotline.name}</span>
-              <span className="brand-badge" style={{ background: 'transparent', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>{hotline.badge}</span>
+              <span style={{ fontSize: '15px', fontWeight: 600 }}>{t(`tools.directory.hotlines.${hotline.id}.name`, hotline.name)}</span>
+              <span className="brand-badge" style={{ background: 'transparent', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>{t(`tools.directory.hotlines.${hotline.id}.badge`, hotline.badge)}</span>
             </div>
 
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: 14, lineHeight: 1.4 }}>
-              {hotline.description}
+              {t(`tools.directory.hotlines.${hotline.id}.description`, hotline.description)}
             </p>
 
             <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
@@ -72,7 +72,7 @@ export default function HotlineList({ onBack }) {
                   href={`tel:${hotline.altPhone.replace(/[^0-9]/g, '')}`}
                   className="btn btn-secondary"
                   style={{ padding: '8px 12px', fontSize: '13px', minHeight: '38px' }}
-                  title={`Alternate phone: ${hotline.altPhone}`}
+                  title={`${t('tools.directory.altPhoneLabel', 'Alternate phone:')} ${hotline.altPhone}`}
                 >
                   <Phone size={15} />
                 </a>
@@ -88,10 +88,10 @@ export default function HotlineList({ onBack }) {
           <div style={{ width: 38, height: 38, borderRadius: '50%', background: 'var(--google-blue-surface)', color: 'var(--google-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Shield size={20} />
           </div>
-          <h3 style={{ fontSize: 'clamp(16px, 3.5vw, 18px)', fontWeight: 700, margin: 0 }}>How to Get an Immediate 24-Hour Protection Order</h3>
+          <h3 style={{ fontSize: 'clamp(16px, 3.5vw, 18px)', fontWeight: 700, margin: 0 }}>{t('tools.directory.bpoSectionTitle', 'How to Get an Immediate 24-Hour Protection Order')}</h3>
         </div>
         <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: 16 }}>
-          Under Philippine law (RA 9262), your local Barangay Captain or official is required to issue a protection order within <strong>24 hours</strong> of your request. It is 100% free.
+          {t('tools.directory.bpoSectionDesc', 'Under Philippine law (RA 9262), your local Barangay Captain or official is required to issue a protection order within 24 hours of your request. It is 100% free.')}
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
@@ -100,8 +100,8 @@ export default function HotlineList({ onBack }) {
               <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'var(--google-blue)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px', marginBottom: 8 }}>
                 {s.step}
               </div>
-              <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: 4 }}>{s.title}</div>
-              <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>{s.description}</p>
+              <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: 4 }}>{t(`tools.directory.bpoSteps.step${s.step}.title`, s.title)}</div>
+              <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.4, margin: 0 }}>{t(`tools.directory.bpoSteps.step${s.step}.description`, s.description)}</p>
             </div>
           ))}
         </div>

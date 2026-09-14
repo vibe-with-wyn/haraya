@@ -484,7 +484,60 @@
       "catPolice": "Pulis ken Women's Desk",
       "catSocialWelfare": "DSWD Krisis",
       "catLegalAid": "Libre a Legal Aid (PAO)",
-      "catCybercrime": "Cybercrime / Blackmail"
+      "catCybercrime": "Cybercrime / Blackmail",
+      "altPhoneLabel": "Alternatibo a telepono:",
+      "bpoSectionTitle": "Kasano ti Pananggun-od iti Instant 24-Oras a Protection Order",
+      "bpoSectionDesc": "Iti sirok ti linteg ti Pilipinas (RA 9262), kasapulan ti lokal a Kapitan ti Barangay wenno opisyal nga agited iti protection order iti uneg ti 24 nga oras iti panagkiddaw. Daytoy ket 100% libre.",
+      "hotlines": {
+        "hotline-911": {
+          "name": "National Emergency Hotline (Alagang 911)",
+          "description": "24/7 National Emergency Hotline para iti kellaat a tulong ti pulis, medikal, ken rescue.",
+          "badge": "24/7 Nailian"
+        },
+        "hotline-pnp-wcpc": {
+          "name": "PNP Women & Children Protection Center (WCPC)",
+          "description": "Espesyalisado a dibisyon ti Philippine National Police nga mangdamdamag iti kinaranggas maibusor kadagiti babbai, domestic abuse, ken cyber harassment.",
+          "badge": "PNP Anti-VAWC"
+        },
+        "hotline-dswd-1343": {
+          "name": "DSWD Crisis Intervention Hotline",
+          "description": "Department of Social Welfare and Development hotline para iti anti-trafficking, crisis intervention, ken temporaryo a pagkamangan.",
+          "badge": "DSWD 24/7"
+        },
+        "hotline-pao": {
+          "name": "Public Attorney's Office (PAO) Legal Aid",
+          "description": "Libre a legal advice ken representasion iti korte para kadagiti biktima nga agpile iti BPO, TPO, PPO, wenno kriminal a reklamo iti sirok ti RA 9262/RA 11313.",
+          "badge": "Libre a Legal Aid"
+        },
+        "hotline-nbi-cyber": {
+          "name": "NBI Cybercrime Division (NBI-CCD)",
+          "description": "Dibisyon ti National Bureau of Investigation nga agsuksok iti sextortion, non-consensual image uploads (RA 9995), ken online hacking (RA 10175).",
+          "badge": "Cyber Investigation"
+        },
+        "hotline-pcw": {
+          "name": "Philippine Commission on Women (PCW) IACVAWC",
+          "description": "Inter-Agency Council on Violence Against Women and Their Children monitoring ken referrals.",
+          "badge": "PCW Referral"
+        }
+      },
+      "bpoSteps": {
+        "step1": {
+          "title": "Mapan iti Barangay Hall",
+          "description": "Sarimoanen ti Barangay VAW Desk ti barangay a pagnanaedam ita, wenno a napasamak ti insidente."
+        },
+        "step2": {
+          "title": "Agdamag iti Protection Order (BPO)",
+          "description": "Ibagam a dumawdawat ka iti emergency protection order iti sirok ti RA 9262. Daytoy ket naan-anay a libre."
+        },
+        "step3": {
+          "title": "Kellaat a Panagipablaak iti Uneg ti 24 nga Oras",
+          "description": "Ti Kapitan ti Barangay wenno opisyal a naka-duty ket kasapulan ti linteg nga mangipablaak iti protection order iti uneg ti 24 nga oras."
+        },
+        "step4": {
+          "title": "Dagiti Termino ti Proteksion",
+          "description": "Ti order ket legal a mang-orden iti tao a nangdangran wenno nanggungona kenka nga isardeng amin a panangabuso, gungon, ken agtalinaed nga adayu iti pagtaengam iti 15 nga aldaw."
+        }
+      }
     },
     "safetyPlan": {
       "title": "Listaan ti Gamit iti Panaglibas (Go-Bag)",

@@ -484,7 +484,60 @@
       "catPolice": "Police & Women's Desk",
       "catSocialWelfare": "DSWD Crisis",
       "catLegalAid": "Free Legal Aid (PAO)",
-      "catCybercrime": "Cybercrime / Blackmail"
+      "catCybercrime": "Cybercrime / Blackmail",
+      "altPhoneLabel": "Alternate phone:",
+      "bpoSectionTitle": "How to Get an Immediate 24-Hour Protection Order",
+      "bpoSectionDesc": "Under Philippine law (RA 9262), your local Barangay Captain or official is required to issue a protection order within 24 hours of your request. It is 100% free.",
+      "hotlines": {
+        "hotline-911": {
+          "name": "National Emergency Hotline (Alagang 911)",
+          "description": "24/7 National Emergency Hotline for immediate police, medical, and rescue assistance.",
+          "badge": "24/7 National"
+        },
+        "hotline-pnp-wcpc": {
+          "name": "PNP Women & Children Protection Center (WCPC)",
+          "description": "Specialized Philippine National Police division handling violence against women, domestic abuse, and cyber harassment.",
+          "badge": "PNP Anti-VAWC"
+        },
+        "hotline-dswd-1343": {
+          "name": "DSWD Crisis Intervention Hotline",
+          "description": "Department of Social Welfare and Development hotline for anti-trafficking, crisis intervention, and temporary shelter.",
+          "badge": "DSWD 24/7"
+        },
+        "hotline-pao": {
+          "name": "Public Attorney's Office (PAO) Legal Aid",
+          "description": "Free legal advice and courtroom representation for indigent victims filing BPO, TPO, PPO, or criminal complaints under RA 9262/RA 11313.",
+          "badge": "Free Legal Aid"
+        },
+        "hotline-nbi-cyber": {
+          "name": "NBI Cybercrime Division (NBI-CCD)",
+          "description": "National Bureau of Investigation division investigating sextortion, non-consensual image uploads (RA 9995), and online hacking (RA 10175).",
+          "badge": "Cyber Investigation"
+        },
+        "hotline-pcw": {
+          "name": "Philippine Commission on Women (PCW) IACVAWC",
+          "description": "Inter-Agency Council on Violence Against Women and Their Children monitoring and referrals.",
+          "badge": "PCW Referral"
+        }
+      },
+      "bpoSteps": {
+        "step1": {
+          "title": "Go to the Barangay Hall",
+          "description": "Visit the Barangay VAW Desk of the barangay where you currently live, or where the incident happened."
+        },
+        "step2": {
+          "title": "Request a Protection Order (BPO)",
+          "description": "State that you are asking for an emergency protection order under RA 9262. It is completely free of charge."
+        },
+        "step3": {
+          "title": "Immediate 24-Hour Issuance",
+          "description": "The Barangay Captain or official on duty is required by law to issue the protection order within 24 hours."
+        },
+        "step4": {
+          "title": "Protection Terms",
+          "description": "The order legally commands the person hurting or threatening you to stop all harm, threats, and stay away from your home for 15 days."
+        }
+      }
     },
     "safetyPlan": {
       "title": "Emergency Escape & Go-Bag",
