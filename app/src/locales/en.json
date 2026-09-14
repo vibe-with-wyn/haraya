@@ -545,7 +545,20 @@
       "progress": "{packed} of {total} items prepared",
       "progressLabel": "Checklist Progress",
       "addItemPlaceholder": "Add your own item (e.g. Spare SIM card)...",
-      "addBtn": "Add"
+      "addBtn": "Add",
+      "removeItemTooltip": "Remove item",
+      "defaultItems": {
+        "item1": "Valid Government IDs (National ID, PhilHealth, Passport, Driver's License, UMID, Postal ID)",
+        "item2": "PSA Birth Certificates (Yours & Children's) and Marriage Certificate",
+        "item3": "Legal & Protection Orders (BPO, TPO, PPO, Custody Papers, Lease/Title Deeds)",
+        "item4": "Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks",
+        "item5": "House, Gate, Room, Locker, and Vehicle Spare Keys",
+        "item6": "Fully Charged Power Bank, Charging Cables, and Spare Phone or SIM Card",
+        "item7": "Prescription Medicines, First Aid Supplies, and Sanitary/Hygiene Essentials",
+        "item8": "1–2 Sets of Lightweight Clothes, Underwear, and Comfortable Footwear",
+        "item9": "Children's Essentials (Milk/Formula, Diapers, Extra Clothes, if applicable)",
+        "item10": "Pre-identified Safe Destination (Trusted friend, family, Barangay VAW Desk, or Shelter)"
+      }
     }
   }
 }

@@ -4,21 +4,23 @@ import { useTranslation } from '../../domain/i18n/language-context';
 
 const STORAGE_KEY = 'haraya_safety_checklist_v2';
 
-const DEFAULT_ITEMS = [
-  { id: 1, title: 'Valid Government IDs (National ID, PhilHealth, Passport, Driver’s License, UMID, Postal ID)', checked: false, category: 'DOCUMENTS' },
-  { id: 2, title: 'PSA Birth Certificates (Yours & Children’s) and Marriage Certificate', checked: false, category: 'DOCUMENTS' },
-  { id: 3, title: 'Legal & Protection Orders (BPO, TPO, PPO, Custody Papers, Lease/Title Deeds)', checked: false, category: 'DOCUMENTS' },
-  { id: 4, title: 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks', checked: false, category: 'FINANCIAL' },
-  { id: 5, title: 'House, Gate, Room, Locker, and Vehicle Spare Keys', checked: false, category: 'ESSENTIALS' },
-  { id: 6, title: 'Fully Charged Power Bank, Charging Cables, and Spare Phone or SIM Card', checked: false, category: 'ESSENTIALS' },
-  { id: 7, title: 'Prescription Medicines, First Aid Supplies, and Sanitary/Hygiene Essentials', checked: false, category: 'MEDICAL' },
-  { id: 8, title: '1–2 Sets of Lightweight Clothes, Underwear, and Comfortable Footwear', checked: false, category: 'ESSENTIALS' },
-  { id: 9, title: 'Children’s Essentials (Milk/Formula, Diapers, Extra Clothes, if applicable)', checked: false, category: 'FAMILY' },
-  { id: 10, title: 'Pre-identified Safe Destination (Trusted friend, family, Barangay VAW Desk, or Shelter)', checked: false, category: 'SHELTER' }
-];
-
 export default function GoBagChecklist({ onBack }) {
-  const { t } = useTranslation();
+  const { t, language: currentLanguage } = useTranslation();
+  
+  // Generate DEFAULT_ITEMS using translations
+  const getDefaultItems = () => [
+    { id: 1, title: t('tools.safetyPlan.defaultItems.item1', 'Valid Government IDs (National ID, PhilHealth, Passport, Driver\'s License, UMID, Postal ID)'), checked: false, category: 'DOCUMENTS' },
+    { id: 2, title: t('tools.safetyPlan.defaultItems.item2', 'PSA Birth Certificates (Yours & Children\'s) and Marriage Certificate'), checked: false, category: 'DOCUMENTS' },
+    { id: 3, title: t('tools.safetyPlan.defaultItems.item3', 'Legal & Protection Orders (BPO, TPO, PPO, Custody Papers, Lease/Title Deeds)'), checked: false, category: 'DOCUMENTS' },
+    { id: 4, title: t('tools.safetyPlan.defaultItems.item4', 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks'), checked: false, category: 'FINANCIAL' },
+    { id: 5, title: t('tools.safetyPlan.defaultItems.item5', 'House, Gate, Room, Locker, and Vehicle Spare Keys'), checked: false, category: 'ESSENTIALS' },
+    { id: 6, title: t('tools.safetyPlan.defaultItems.item6', 'Fully Charged Power Bank, Charging Cables, and Spare Phone or SIM Card'), checked: false, category: 'ESSENTIALS' },
+    { id: 7, title: t('tools.safetyPlan.defaultItems.item7', 'Prescription Medicines, First Aid Supplies, and Sanitary/Hygiene Essentials'), checked: false, category: 'MEDICAL' },
+    { id: 8, title: t('tools.safetyPlan.defaultItems.item8', '1–2 Sets of Lightweight Clothes, Underwear, and Comfortable Footwear'), checked: false, category: 'ESSENTIALS' },
+    { id: 9, title: t('tools.safetyPlan.defaultItems.item9', 'Children\'s Essentials (Milk/Formula, Diapers, Extra Clothes, if applicable)'), checked: false, category: 'FAMILY' },
+    { id: 10, title: t('tools.safetyPlan.defaultItems.item10', 'Pre-identified Safe Destination (Trusted friend, family, Barangay VAW Desk, or Shelter)'), checked: false, category: 'SHELTER' }
+  ];
+
   const [items, setItems] = useState(() => {
     try {
       // Clean up legacy storage key
@@ -38,7 +40,7 @@ export default function GoBagChecklist({ onBack }) {
             ) {
               return {
                 ...item,
-                title: 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks',
+                title: t('tools.safetyPlan.defaultItems.item4', 'Emergency Cash / Fare in small bills or coins, ATM cards, and Passbooks'),
                 category: 'FINANCIAL'
               };
             }
@@ -49,10 +51,27 @@ export default function GoBagChecklist({ onBack }) {
     } catch (e) {
       console.error('Failed to load safety checklist:', e);
     }
-    return DEFAULT_ITEMS;
+    return getDefaultItems();
   });
 
   const [customItem, setCustomItem] = useState('');
+
+  // Update default item translations when language changes
+  useEffect(() => {
+    const defaultItems = getDefaultItems();
+    setItems(prevItems => 
+      prevItems.map(item => {
+        // Only update default items (id 1-10), preserve custom items and checked state
+        if (item.id >= 1 && item.id <= 10 && item.category !== 'CUSTOM') {
+          const updatedDefault = defaultItems.find(d => d.id === item.id);
+          if (updatedDefault) {
+            return { ...item, title: updatedDefault.title };
+          }
+        }
+        return item;
+      })
+    );
+  }, [currentLanguage]);
 
   useEffect(() => {
     try {
@@ -182,7 +201,7 @@ export default function GoBagChecklist({ onBack }) {
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}
-                title="Remove item"
+                title={t('tools.safetyPlan.removeItemTooltip', 'Remove item')}
               >
                 <Trash2 size={15} />
               </button>

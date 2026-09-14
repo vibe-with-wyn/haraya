@@ -545,7 +545,20 @@
       "progress": "{packed} sa {total} na gamit ang handa na",
       "progressLabel": "Progreso ng Listahan",
       "addItemPlaceholder": "Magdagdag ng sariling gamit (hal. Spare SIM card)...",
-      "addBtn": "Idagdag"
+      "addBtn": "Idagdag",
+      "removeItemTooltip": "Alisin ang item",
+      "defaultItems": {
+        "item1": "Valid na Government IDs (National ID, PhilHealth, Passport, Driver's License, UMID, Postal ID)",
+        "item2": "PSA Birth Certificates (Iyo at ng mga Anak) at Marriage Certificate",
+        "item3": "Legal at Protection Orders (BPO, TPO, PPO, Custody Papers, Lease/Title Deeds)",
+        "item4": "Emergency Cash / Pamasahe sa maliliit na barya o coins, ATM cards, at Passbooks",
+        "item5": "Spare Keys ng Bahay, Gate, Kwarto, Locker, at Sasakyan",
+        "item6": "Fully Charged na Power Bank, Charging Cables, at Spare Phone o SIM Card",
+        "item7": "Prescription Medicines, First Aid Supplies, at Sanitary/Hygiene Essentials",
+        "item8": "1–2 Sets ng Magaan na Damit, Underwear, at Komportableng Footwear",
+        "item9": "Mga Pangangailangan ng mga Bata (Gatas/Formula, Diapers, Extra Clothes, kung applicable)",
+        "item10": "Pre-identified Safe Destination (Pinagkakatiwalaang kaibigan, pamilya, Barangay VAW Desk, o Shelter)"
+      }
     }
   }
 }
