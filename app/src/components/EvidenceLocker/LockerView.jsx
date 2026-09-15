@@ -667,7 +667,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
   });
 
   return (
-    <div className="locker-container">
+    <div className="locker-container" style={{ paddingBottom: 'clamp(80px, 15vh, 120px)' }}>
       {/* Header */}
       <div className="locker-header-container">
         <div className="locker-header-info">
@@ -1087,7 +1087,7 @@ END OF OFFICIAL EVIDENCE DOSSIER
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <h3 style={{ fontSize: '16px', fontWeight: 600, margin: 0 }}>
-            {t('tools.locker.listHeading', 'Saved Evidence Records')} ({filteredItems.length})
+            {t('tools.locker.listHeading', 'Saved Evidence Records ({count})', { count: filteredItems.length })}
           </h3>
           <span style={{ fontSize: '11.5px', color: 'var(--text-tertiary)' }}>
             {t('tools.locker.storedLocally', 'Stored locally on device')}
@@ -1095,16 +1095,23 @@ END OF OFFICIAL EVIDENCE DOSSIER
         </div>
 
         {filteredItems.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-tertiary)', background: 'var(--bg-surface)', border: '1px dashed var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
+          <div style={{ textAlign: 'center', padding: '40px 16px 60px', color: 'var(--text-tertiary)', background: 'var(--bg-surface)', border: '1px dashed var(--border-subtle)', borderRadius: 'var(--radius-md)' }}>
             <Lock size={36} style={{ opacity: 0.4, marginBottom: 8 }} />
-            <p style={{ fontSize: '14px', margin: '0 0 8px 0' }}>{t('tools.locker.noRecordsFound', 'No evidence records found.')}</p>
+            <p style={{ fontSize: '14px', margin: '0 0 12px 0' }}>{t('tools.locker.noRecordsFound', 'No evidence records found.')}</p>
             <button
               onClick={() => setIsFormOpen(true)}
               className="btn btn-primary"
-              style={{ padding: '6px 14px', fontSize: '12.5px' }}
+              style={{ 
+                padding: '8px 16px', 
+                fontSize: '12.5px',
+                maxWidth: '100%',
+                whiteSpace: 'normal',
+                lineHeight: '1.4',
+                minHeight: '38px'
+              }}
             >
-              <Plus size={14} />
-              <span>{t('tools.locker.emptyAddBtn', 'Add Your First Evidence Record')}</span>
+              <Plus size={14} style={{ flexShrink: 0 }} />
+              <span style={{ flex: 1 }}>{t('tools.locker.emptyAddBtn', 'Add Your First Evidence Record')}</span>
             </button>
           </div>
         ) : (
