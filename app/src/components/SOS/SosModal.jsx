@@ -102,7 +102,7 @@ export default function SosModal({ onClose }) {
   const hasContacts = contacts.length > 0;
 
   return (
-    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
+    <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)', paddingBottom: 'clamp(80px, 15vh, 120px)' }}>
       {/* Header Banner */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18, flexWrap: 'wrap', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -113,7 +113,7 @@ export default function SosModal({ onClose }) {
             <h2 style={{ fontSize: 'clamp(19px, 4.5vw, 22px)', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>
               {t('tools.sos.title', 'One-Tap Emergency SOS')}
             </h2>
-            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
+            <p style={{ fontSize: 'clamp(11.5px, 3vw, 13px)', color: 'var(--text-secondary)', margin: '2px 0 0 0', lineHeight: '1.4' }}>
               {t('tools.sos.subtitle', 'Instantly send your live GPS location and distress message to your primary contact via SMS, Viber, Messenger, or WhatsApp.')}
             </p>
           </div>
@@ -123,9 +123,16 @@ export default function SosModal({ onClose }) {
         <button
           onClick={() => setIsContactsModalOpen(true)}
           className="btn btn-secondary"
-          style={{ padding: '7px 14px', fontSize: '13px', minHeight: '36px' }}
+          style={{ 
+            padding: '7px 14px', 
+            fontSize: 'clamp(11.5px, 3vw, 13px)', 
+            minHeight: '36px',
+            whiteSpace: 'normal',
+            lineHeight: '1.3',
+            maxWidth: '100%'
+          }}
         >
-          <Users size={15} color="var(--google-blue)" />
+          <Users size={15} color="var(--google-blue)" style={{ flexShrink: 0 }} />
           <span>{t('tools.sos.manageContacts', 'Manage Contacts ({count})').replace('{count}', contacts.length)}</span>
         </button>
       </div>
@@ -148,14 +155,20 @@ export default function SosModal({ onClose }) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <AlertCircle size={18} color="#b06000" style={{ flexShrink: 0 }} />
-            <span style={{ fontSize: '13px', color: 'var(--text-primary)' }}>
+            <span style={{ fontSize: 'clamp(11.5px, 3vw, 13px)', color: 'var(--text-primary)', lineHeight: '1.4' }}>
               <strong>{t('tools.sos.fallbackBannerTitle', '911 Fallback Active:')}</strong> {t('tools.sos.fallbackBannerDesc', 'No trusted contacts set. Tap to add emergency recipients.')}
             </span>
           </div>
           <button
             onClick={() => setIsContactsModalOpen(true)}
             className="btn btn-primary"
-            style={{ padding: '4px 12px', fontSize: '12px', minHeight: '28px' }}
+            style={{ 
+              padding: '4px 12px', 
+              fontSize: 'clamp(11px, 2.8vw, 12px)', 
+              minHeight: '28px',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
+            }}
           >
             {t('tools.sos.addContactsBtn', '+ Add Contacts')}
           </button>
@@ -278,9 +291,10 @@ export default function SosModal({ onClose }) {
               className="btn"
               style={{
                 width: '100%',
+                maxWidth: '100%',
                 background: 'var(--google-red)',
                 color: '#ffffff',
-                fontSize: '15px',
+                fontSize: 'clamp(13px, 3.5vw, 15px)',
                 fontWeight: 700,
                 padding: '13px 20px',
                 boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
@@ -289,10 +303,13 @@ export default function SosModal({ onClose }) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 8
+                gap: 8,
+                whiteSpace: 'normal',
+                lineHeight: '1.4',
+                textAlign: 'center'
               }}
             >
-              <Send size={17} />
+              <Send size={17} style={{ flexShrink: 0 }} />
               <span>{t('tools.sos.sendSmsToAll', 'Send SOS SMS to All Contacts ({count})').replace('{count}', contacts.length)}</span>
             </a>
           ) : (
@@ -301,9 +318,10 @@ export default function SosModal({ onClose }) {
               className="btn"
               style={{
                 width: '100%',
+                maxWidth: '100%',
                 background: 'var(--google-red)',
                 color: '#ffffff',
-                fontSize: '15px',
+                fontSize: 'clamp(13px, 3.5vw, 15px)',
                 fontWeight: 700,
                 padding: '13px 20px',
                 boxShadow: '0 3px 10px rgba(217, 48, 37, 0.3)',
@@ -312,10 +330,13 @@ export default function SosModal({ onClose }) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 8
+                gap: 8,
+                whiteSpace: 'normal',
+                lineHeight: '1.4',
+                textAlign: 'center'
               }}
             >
-              <PhoneCall size={17} />
+              <PhoneCall size={17} style={{ flexShrink: 0 }} />
               <span>{t('tools.sos.call911Fallback', 'Call 911 (Police / Emergency) (Fallback)')}</span>
             </a>
           )}
@@ -324,9 +345,9 @@ export default function SosModal({ onClose }) {
         {/* Individual Multi-Channel Contact Cards */}
         {hasContacts && (
           <div style={{ marginBottom: 18 }}>
-            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
               <span>{t('tools.sos.directChannelsHeader', 'Direct Channels per Contact:')}</span>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', fontWeight: 400 }}>
+              <span style={{ fontSize: 'clamp(10.5px, 2.5vw, 11.5px)', color: 'var(--text-secondary)', fontWeight: 400 }}>
                 {t('tools.sos.directChannelsSub', 'Tap SMS or Chat to send without calling')}
               </span>
             </div>
@@ -405,16 +426,25 @@ export default function SosModal({ onClose }) {
                     </div>
 
                     {/* Action Channel Buttons */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                       {/* Cellular SMS Button */}
                       {c.phone && (
                         <a
                           href={singleSmsUrl}
                           className="btn btn-primary"
-                          style={{ padding: '6px 12px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          style={{ 
+                            padding: '6px 12px', 
+                            fontSize: 'clamp(11px, 2.8vw, 12px)', 
+                            minHeight: '30px', 
+                            textDecoration: 'none', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: 4,
+                            whiteSpace: 'nowrap'
+                          }}
                           title={`Send emergency SMS to ${c.name}`}
                         >
-                          <Send size={12} />
+                          <Send size={12} style={{ flexShrink: 0 }} />
                           <span>SMS</span>
                         </a>
                       )}
@@ -424,10 +454,21 @@ export default function SosModal({ onClose }) {
                         <a
                           href={`tel:${cleanPhone}`}
                           className="btn btn-secondary"
-                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: 'var(--google-green)', borderColor: 'rgba(52, 168, 83, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          style={{ 
+                            padding: '6px 10px', 
+                            fontSize: 'clamp(11px, 2.8vw, 12px)', 
+                            minHeight: '30px', 
+                            textDecoration: 'none', 
+                            color: 'var(--google-green)', 
+                            borderColor: 'rgba(52, 168, 83, 0.4)', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: 4,
+                            whiteSpace: 'nowrap'
+                          }}
                           title={`${t('tools.sos.callAction', 'Call')} ${c.name}`}
                         >
-                          <Phone size={12} />
+                          <Phone size={12} style={{ flexShrink: 0 }} />
                           <span>{t('tools.sos.callAction', 'Call')}</span>
                         </a>
                       )}
@@ -439,10 +480,21 @@ export default function SosModal({ onClose }) {
                           target="_blank"
                           rel="noreferrer"
                           className="btn btn-secondary"
-                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: 'var(--google-blue)', borderColor: 'rgba(26, 115, 232, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          style={{ 
+                            padding: '6px 10px', 
+                            fontSize: 'clamp(11px, 2.8vw, 12px)', 
+                            minHeight: '30px', 
+                            textDecoration: 'none', 
+                            color: 'var(--google-blue)', 
+                            borderColor: 'rgba(26, 115, 232, 0.4)', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: 4,
+                            whiteSpace: 'nowrap'
+                          }}
                           title={`Open Messenger chat with ${c.name}`}
                         >
-                          <MessageSquare size={12} />
+                          <MessageSquare size={12} style={{ flexShrink: 0 }} />
                           <span>Messenger</span>
                         </a>
                       )}
@@ -454,7 +506,18 @@ export default function SosModal({ onClose }) {
                           target="_blank"
                           rel="noreferrer"
                           className="btn btn-secondary"
-                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: '#7360F2', borderColor: 'rgba(115, 96, 242, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          style={{ 
+                            padding: '6px 10px', 
+                            fontSize: 'clamp(11px, 2.8vw, 12px)', 
+                            minHeight: '30px', 
+                            textDecoration: 'none', 
+                            color: '#7360F2', 
+                            borderColor: 'rgba(115, 96, 242, 0.4)', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: 4,
+                            whiteSpace: 'nowrap'
+                          }}
                           title={`Open Viber chat with ${c.name}`}
                         >
                           <span>Viber</span>
@@ -468,7 +531,18 @@ export default function SosModal({ onClose }) {
                           target="_blank"
                           rel="noreferrer"
                           className="btn btn-secondary"
-                          style={{ padding: '6px 10px', fontSize: '12px', minHeight: '30px', textDecoration: 'none', color: '#25D366', borderColor: 'rgba(37, 211, 102, 0.4)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          style={{ 
+                            padding: '6px 10px', 
+                            fontSize: 'clamp(11px, 2.8vw, 12px)', 
+                            minHeight: '30px', 
+                            textDecoration: 'none', 
+                            color: '#25D366', 
+                            borderColor: 'rgba(37, 211, 102, 0.4)', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: 4,
+                            whiteSpace: 'nowrap'
+                          }}
                           title={`Open WhatsApp chat with ${c.name}`}
                         >
                           <span>WhatsApp</span>
@@ -483,29 +557,56 @@ export default function SosModal({ onClose }) {
         )}
 
         {/* Instant Multi-App Share & Fallback Toolbar */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           <button
             className="btn btn-secondary"
             onClick={handleNativeShare}
-            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+            style={{ 
+              fontSize: 'clamp(11.5px, 3vw, 13px)', 
+              minHeight: '38px', 
+              padding: '8px 12px',
+              flex: '1 1 auto',
+              minWidth: '0',
+              whiteSpace: 'normal',
+              lineHeight: '1.3'
+            }}
           >
-            <Share2 size={15} />
+            <Share2 size={15} style={{ flexShrink: 0 }} />
             <span>{t('tools.sos.shareAction', 'Share (Viber/Chat)')}</span>
           </button>
           <button
             className="btn btn-secondary"
             onClick={handleCopyMessage}
-            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px' }}
+            style={{ 
+              fontSize: 'clamp(11.5px, 3vw, 13px)', 
+              minHeight: '38px', 
+              padding: '8px 12px',
+              flex: '1 1 auto',
+              minWidth: '0',
+              whiteSpace: 'normal',
+              lineHeight: '1.3'
+            }}
           >
-            {copied ? <Check size={15} color="var(--google-green)" /> : <Copy size={15} />}
+            {copied ? <Check size={15} color="var(--google-green)" style={{ flexShrink: 0 }} /> : <Copy size={15} style={{ flexShrink: 0 }} />}
             <span>{copied ? t('tools.sos.copiedAction', 'Copied!') : t('tools.sos.copyAction', 'Copy Text')}</span>
           </button>
           <a
             href="tel:911"
             className="btn btn-secondary"
-            style={{ fontSize: '13px', minHeight: '38px', padding: '8px 12px', color: 'var(--google-red)', borderColor: 'var(--border-subtle)', textDecoration: 'none' }}
+            style={{ 
+              fontSize: 'clamp(11.5px, 3vw, 13px)', 
+              minHeight: '38px', 
+              padding: '8px 12px', 
+              color: 'var(--google-red)', 
+              borderColor: 'var(--border-subtle)', 
+              textDecoration: 'none',
+              flex: '1 1 auto',
+              minWidth: '0',
+              whiteSpace: 'normal',
+              lineHeight: '1.3'
+            }}
           >
-            <Phone size={15} />
+            <Phone size={15} style={{ flexShrink: 0 }} />
             <span>{t('tools.sos.call911', 'Call 911 (Police / Emergency)')}</span>
           </a>
         </div>
@@ -513,11 +614,11 @@ export default function SosModal({ onClose }) {
 
       {/* Official 24/7 Hotlines List */}
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-          <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, flexWrap: 'wrap', gap: 6 }}>
+          <span style={{ fontSize: 'clamp(12px, 3.2vw, 13.5px)', fontWeight: 600, color: 'var(--text-primary)' }}>
             {t('tools.sos.hotlinesHeading', 'Official Emergency Hotlines (24/7 Direct Call)')}
           </span>
-          <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: 'clamp(10.5px, 2.5vw, 11.5px)', color: 'var(--text-secondary)' }}>
             {t('tools.sos.tollFree', 'Toll-Free in the Philippines')}
           </span>
         </div>
@@ -574,7 +675,7 @@ export default function SosModal({ onClose }) {
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div
                       style={{
-                        fontSize: '13px',
+                        fontSize: 'clamp(12px, 3vw, 13px)',
                         fontWeight: 600,
                         color: 'var(--text-primary)',
                         lineHeight: 1.35,
@@ -583,11 +684,11 @@ export default function SosModal({ onClose }) {
                     >
                       {h.name}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3, flexWrap: 'wrap' }}>
                       <span
                         className="brand-badge"
                         style={{
-                          fontSize: '10.5px',
+                          fontSize: 'clamp(9.5px, 2.3vw, 10.5px)',
                           padding: '1px 6px',
                           background: 'var(--bg-surface-variant)',
                           border: '1px solid var(--border-subtle)',
@@ -611,12 +712,12 @@ export default function SosModal({ onClose }) {
                     background: isEmergency911 ? 'var(--google-red-surface)' : 'var(--bg-surface-variant)',
                     color: isEmergency911 ? 'var(--google-red)' : 'var(--google-blue)',
                     fontWeight: 700,
-                    fontSize: '13px',
+                    fontSize: 'clamp(11.5px, 3vw, 13px)',
                     flexShrink: 0,
                     border: '1px solid var(--border-subtle)'
                   }}
                 >
-                  <PhoneCall size={13} />
+                  <PhoneCall size={13} style={{ flexShrink: 0 }} />
                   <span>{h.phone}</span>
                 </div>
               </a>
