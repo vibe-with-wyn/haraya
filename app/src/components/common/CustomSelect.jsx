@@ -200,24 +200,33 @@ export default function CustomSelect({
                   className={`dropdown-menu-item ${isSelected ? 'selected' : ''} ${isFocused ? 'focused' : ''}`}
                   onClick={() => handleSelect(opt.value)}
                   onMouseEnter={() => setFocusedIndex(idx)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    padding: '10px 14px',
+                    minHeight: 'auto'
+                  }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', minWidth: 0, flex: 1 }}>
                     {ItemIcon && (
                       <ItemIcon
                         size={16}
                         style={{
                           flexShrink: 0,
-                          color: isSelected ? 'var(--google-blue)' : 'var(--text-secondary)'
+                          color: isSelected ? 'var(--google-blue)' : 'var(--text-secondary)',
+                          marginTop: '2px'
                         }}
                       />
                     )}
-                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', minWidth: 0 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', minWidth: 0, flex: 1 }}>
                       <span
                         style={{
-                          fontSize: '13.5px',
+                          fontSize: 'clamp(12px, 3vw, 13.5px)',
                           fontWeight: isSelected ? 600 : 500,
                           color: isSelected ? 'var(--google-blue)' : 'var(--text-primary)',
-                          whiteSpace: 'nowrap'
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word',
+                          lineHeight: '1.35'
                         }}
                       >
                         {opt.label}
@@ -225,10 +234,12 @@ export default function CustomSelect({
                       {opt.subLabel && (
                         <span
                           style={{
-                            fontSize: '11.5px',
+                            fontSize: 'clamp(10.5px, 2.5vw, 11.5px)',
                             color: 'var(--text-secondary)',
-                            marginTop: '1px',
-                            whiteSpace: 'nowrap'
+                            marginTop: '2px',
+                            whiteSpace: 'normal',
+                            wordBreak: 'break-word',
+                            lineHeight: '1.3'
                           }}
                         >
                           {opt.subLabel}
@@ -241,7 +252,7 @@ export default function CustomSelect({
                     <Check
                       size={16}
                       color="var(--google-blue)"
-                      style={{ flexShrink: 0, marginLeft: '12px' }}
+                      style={{ flexShrink: 0, marginLeft: '12px', marginTop: '2px' }}
                     />
                   )}
                 </button>
