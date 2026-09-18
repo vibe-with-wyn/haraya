@@ -130,6 +130,7 @@ export default function GoBagChecklist({ onBack }) {
           value={customItem}
           onChange={(e) => setCustomItem(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addCustomItem()}
+          style={{ borderRadius: 'var(--radius-pill)' }}
         />
         <button className="btn btn-primary" onClick={addCustomItem}>
           <Plus size={16} />
