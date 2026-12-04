@@ -485,6 +485,7 @@ html, body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   padding: 6px;
   min-width: 190px;
+  max-width: min(280px, 90vw);
   max-height: 320px;
   overflow-y: auto;
   z-index: 1000;
@@ -540,16 +541,18 @@ html, body {
 
 .dropdown-menu-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   width: 100%;
-  padding: 8px 12px;
+  padding: 10px 14px;
+  min-height: auto;
   border: none;
   background: transparent;
   border-radius: 8px;
   cursor: pointer;
   font-family: var(--font-family);
   transition: background-color 0.12s ease;
+  text-align: left;
 }
 
 .dropdown-menu-item:hover {
@@ -640,6 +643,21 @@ html, body {
   .header-actions .custom-select-chevron,
   .header-actions .custom-dropdown-trigger svg:nth-of-type(2) {
     display: none !important; /* Hide text and chevron arrow */
+  }
+
+  /* Ensure dropdown menu is properly sized on mobile */
+  .header-actions .custom-select-menu,
+  .header-actions .custom-dropdown-menu {
+    min-width: 220px !important;
+    max-width: calc(100vw - 24px) !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+
+  .dropdown-menu-header {
+    font-size: 10px !important;
+    white-space: normal !important;
+    line-height: 1.3 !important;
   }
 
   .floating-panic-bar {

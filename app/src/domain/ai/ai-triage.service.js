@@ -108,7 +108,7 @@ export class AiTriageService {
     // 3. Try Serverless Gemini endpoint (/api/chat) with generous timeout
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8500);
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
 
       const response = await fetch('/api/chat', {
         method: 'POST',

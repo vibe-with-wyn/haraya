@@ -1,13 +1,12 @@
 // In-memory cached model to avoid re-testing failing models on warm lambdas
-let cachedWorkingModel = 'gemini-flash-latest';
+let cachedWorkingModel = 'gemini-3.5-flash';
 
-// Candidate model list (Fastest Flash models first)
+// Candidate model list (Gemini 3.5 Flash first, then 3.6 / 3.8 / latest Flash fallbacks)
 const candidateModels = [
-  'gemini-flash-latest',
-  'gemini-2.5-flash-lite',
-  'gemini-3.6-flash',
   'gemini-3.5-flash',
-  'gemini-2.5-flash'
+  'gemini-3.6-flash',
+  'gemini-3.8-flash',
+  'gemini-flash-latest'
 ];
 
 // Helper to parse body from either pre-parsed object or incoming raw stream
@@ -116,12 +115,15 @@ YOUR CORE BEHAVIOR & RULES:
     const modelsToTry = [cachedWorkingModel, ...candidateModels.filter((m) => m !== cachedWorkingModel)];
 
     for (const model of modelsToTry) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
       try {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
         const response = await fetch(geminiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
         if (response.ok) {
@@ -134,10 +136,12 @@ YOUR CORE BEHAVIOR & RULES:
         }
       } catch (e) {
         lastError = e.message;
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 
-    // Dynamic Discovery Fallback: Query ListModels API for the exact active models on this project
+    // Dynamic Discovery Fallback: Query ListModels API for up to 3 fast flash models
     if (!successfulData) {
       try {
         console.log('Querying ListModels API for available models...');
@@ -146,23 +150,35 @@ YOUR CORE BEHAVIOR & RULES:
           const listData = await listRes.json();
           const availableModels = (listData.models || [])
             .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
-            .map((m) => m.name.replace(/^models\//, ''));
+            .map((m) => m.name.replace(/^models\//, ''))
+            .filter((name) => name.includes('flash') && !modelsToTry.includes(name))
+            .slice(0, 3);
 
-          console.log('Available models from ListModels:', availableModels);
+          console.log('Available fallback flash models from ListModels:', availableModels);
 
           for (const modelName of availableModels) {
-            const dynUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
-            const dynRes = await fetch(dynUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 8000);
+            try {
+              const dynUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+              const dynRes = await fetch(dynUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+              });
 
-            if (dynRes.ok) {
-              successfulData = await dynRes.json();
-              break;
-            } else {
-              lastError = await dynRes.text();
+              if (dynRes.ok) {
+                successfulData = await dynRes.json();
+                cachedWorkingModel = modelName;
+                break;
+              } else {
+                lastError = await dynRes.text();
+              }
+            } catch (e) {
+              lastError = e.message;
+            } finally {
+              clearTimeout(timeoutId);
             }
           }
         } else {
