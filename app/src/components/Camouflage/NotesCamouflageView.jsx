@@ -331,7 +331,7 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
       </header>
 
       {/* Main Content Area */}
-      <main style={{ maxWidth: '820px', margin: '0 auto', padding: '16px', width: '100%', flex: 1 }}>
+      <main style={{ maxWidth: '820px', margin: '0 auto', padding: '16px', width: '100%', minWidth: 0, boxSizing: 'border-box', flex: 1 }}>
         {/* Category Pills */}
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6, marginBottom: 16, WebkitOverflowScrolling: 'touch' }}>
           {CATEGORIES.map((cat) => (
@@ -371,7 +371,7 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
             </div>
 
             {/* Note Type Mode Toggle */}
-            <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+            <div style={{ display: 'flex', gap: 6, marginBottom: 10, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => setIsChecklistMode(true)}
@@ -464,7 +464,9 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
-              gap: 14
+              gap: 14,
+              width: '100%',
+              minWidth: 0
             }}
           >
             {filteredNotes.map((note) => {
@@ -480,6 +482,11 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
                     padding: '16px',
                     display: 'flex',
                     flexDirection: 'column',
+                    minWidth: 0,
+                    width: '100%',
+                    maxWidth: '100%',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden',
                     boxShadow: isEditing ? '0 0 0 2px var(--google-blue-surface)' : 'var(--shadow-sm)',
                     position: 'relative',
                     transition: 'all 0.15s ease'
@@ -584,10 +591,22 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
                     </form>
                   ) : (
                     <>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 8 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          {getNoteIcon(note.category, !!note.items)}
-                          <span style={{ fontSize: '14.5px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.3 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12, gap: 8, minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, minWidth: 0, flex: 1 }}>
+                          <span style={{ marginTop: 2, display: 'inline-flex', flexShrink: 0 }}>
+                            {getNoteIcon(note.category, !!note.items)}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '14.5px',
+                              fontWeight: 600,
+                              color: 'var(--text-primary)',
+                              lineHeight: 1.3,
+                              minWidth: 0,
+                              overflowWrap: 'anywhere',
+                              wordBreak: 'break-word'
+                            }}
+                          >
                             {note.title}
                           </span>
                         </div>
@@ -615,28 +634,39 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
 
                       {/* Checklist items */}
                       {note.items && (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12, minWidth: 0 }}>
                           {note.items.map((item, idx) => (
                             <div
                               key={idx}
                               onClick={() => handleToggleItem(note.id, idx)}
                               style={{
                                 display: 'flex',
-                                alignItems: 'center',
+                                alignItems: 'flex-start',
                                 gap: 9,
                                 cursor: 'pointer',
                                 fontSize: '13px',
                                 color: item.checked ? 'var(--text-tertiary)' : 'var(--text-primary)',
                                 textDecoration: item.checked ? 'line-through' : 'none',
-                                userSelect: 'none'
+                                userSelect: 'none',
+                                minWidth: 0
                               }}
                             >
                               {item.checked ? (
-                                <CheckSquare size={16} color="var(--google-blue)" style={{ flexShrink: 0 }} />
+                                <CheckSquare size={16} color="var(--google-blue)" style={{ flexShrink: 0, marginTop: 2 }} />
                               ) : (
-                                <Square size={16} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
+                                <Square size={16} color="var(--text-secondary)" style={{ flexShrink: 0, marginTop: 2 }} />
                               )}
-                              <span style={{ lineHeight: 1.35 }}>{item.text}</span>
+                              <span
+                                style={{
+                                  lineHeight: 1.35,
+                                  minWidth: 0,
+                                  flex: 1,
+                                  overflowWrap: 'anywhere',
+                                  wordBreak: 'break-word'
+                                }}
+                              >
+                                {item.text}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -650,7 +680,10 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
                             color: 'var(--text-secondary)',
                             lineHeight: 1.45,
                             margin: '0 0 12px 0',
-                            whiteSpace: 'pre-line'
+                            whiteSpace: 'pre-line',
+                            maxWidth: '100%',
+                            overflowWrap: 'anywhere',
+                            wordBreak: 'break-word'
                           }}
                         >
                           {note.content}
@@ -658,7 +691,7 @@ export default function NotesCamouflageView({ onUnlockMaster, onTriggerLockout, 
                       )}
 
                       {/* Card Footer */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--border-divider)', fontSize: '11px', color: 'var(--text-tertiary)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginTop: 'auto', paddingTop: 10, borderTop: '1px solid var(--border-divider)', fontSize: '11px', color: 'var(--text-tertiary)' }}>
                         <span className="brand-badge" style={{ fontSize: '10px', padding: '2px 8px', background: 'var(--bg-surface-variant)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}>
                           {note.category}
                         </span>
