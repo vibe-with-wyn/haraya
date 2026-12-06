@@ -20,6 +20,17 @@ import { PiiSanitizer } from '../../domain/pii/client-sanitizer';
 import { AiTriageService } from '../../domain/ai/ai-triage.service';
 import { useTranslation } from '../../domain/i18n/language-context';
 
+function renderFormattedText(text) {
+  if (!text) return null;
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    return part.replace(/\*\*/g, '');
+  });
+}
+
 export default function TriageWizard({ language, onBack, onNavigate }) {
   const { t, language: currentLanguage } = useTranslation();
   const [activeTab, setActiveTab] = useState('triage');
@@ -490,7 +501,7 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
                   gap: 8
                 }}
               >
-                <div>{m.text}</div>
+                <div>{renderFormattedText(m.text)}</div>
 
                 {/* 1-Tap Action Recommendations */}
                 {m.actions && m.actions.length > 0 && (

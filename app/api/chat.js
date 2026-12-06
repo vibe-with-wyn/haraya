@@ -147,7 +147,7 @@ YOUR CORE BEHAVIOR & RULES:
       contents,
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 1200, // Ample token budget for complete 3-4 step legal triage without premature truncation
+        maxOutputTokens: 2500, // Ample token budget for thinking + complete 3-4 step legal triage
         topP: 0.95
       }
     };

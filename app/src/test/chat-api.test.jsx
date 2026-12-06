@@ -87,8 +87,8 @@ describe('Chat API Handler (/api/chat)', () => {
     expect(res.data.reply).toContain('RA 9262');
     expect(res.data.reply).toContain('Barangay Protection Order');
 
-    // Verify generationConfig has ample 1200 tokens
-    expect(capturedPayload.generationConfig.maxOutputTokens).toBe(1200);
+    // Verify generationConfig has ample 2500 tokens
+    expect(capturedPayload.generationConfig.maxOutputTokens).toBe(2500);
 
     // Verify history was properly passed in contents
     expect(capturedPayload.contents).toHaveLength(3);
