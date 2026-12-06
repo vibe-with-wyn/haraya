@@ -110,6 +110,7 @@ YOUR CORE BEHAVIOR & RULES:
 
     let lastError = null;
     let successfulData = null;
+    let usedModel = null;
 
     // 1. Try cached working model first for sub-second response
     const modelsToTry = [cachedWorkingModel, ...candidateModels.filter((m) => m !== cachedWorkingModel)];
@@ -129,6 +130,7 @@ YOUR CORE BEHAVIOR & RULES:
         if (response.ok) {
           successfulData = await response.json();
           cachedWorkingModel = model; // Remember the fast working model
+          usedModel = model;
           break;
         } else {
           lastError = await response.text();
@@ -171,6 +173,7 @@ YOUR CORE BEHAVIOR & RULES:
               if (dynRes.ok) {
                 successfulData = await dynRes.json();
                 cachedWorkingModel = modelName;
+                usedModel = modelName;
                 break;
               } else {
                 lastError = await dynRes.text();
@@ -261,7 +264,8 @@ YOUR CORE BEHAVIOR & RULES:
     return res.status(200).json({
       reply: candidateText,
       actions,
-      source: 'gemini-online'
+      source: 'gemini-online',
+      model: usedModel
     });
   } catch (err) {
     console.error('Serverless AI Exception:', err);
