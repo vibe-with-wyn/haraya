@@ -27,6 +27,50 @@ async function parseBody(req) {
   });
 }
 
+/**
+ * Collect Gemini API keys from environment variables (deduplicated, preserving order).
+ * Supports GEMINI_API_KEYS (comma-separated), GEMINI_API_KEY, and GEMINI_API_KEY_2..N.
+ */
+function getApiKeys() {
+  const numberedKeys = Object.keys(process.env)
+    .filter((k) => /^GEMINI_API_KEY_\d+$/.test(k))
+    .sort((a, b) => Number(a.split('_').pop()) - Number(b.split('_').pop()))
+    .map((k) => process.env[k]);
+
+  const raw = [
+    ...(process.env.GEMINI_API_KEYS ? process.env.GEMINI_API_KEYS.split(',') : []),
+    process.env.GEMINI_API_KEY,
+    ...numberedKeys
+  ];
+  return [...new Set(raw.map((k) => (k || '').trim()).filter(Boolean))];
+}
+
+/**
+ * Call Gemini generateContent for a specific model and API key with an 8s timeout.
+ */
+async function callGeminiModel(model, apiKey, payload) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const response = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    if (response.ok) {
+      return { ok: true, data: await response.json() };
+    }
+    const text = await response.text();
+    return { ok: false, status: response.status, error: text };
+  } catch (e) {
+    return { ok: false, status: 0, error: e.message };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 // Vercel Serverless API Function: Google Gemini Legal Triage
 export default async function handler(req, res) {
   // 1. CORS Headers for web & PWA
@@ -53,8 +97,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Prompt is required' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const apiKeys = getApiKeys();
+  if (apiKeys.length === 0) {
     return res.status(503).json({
       error: 'GEMINI_API_KEY not configured on server',
       fallbackRequired: true
@@ -111,43 +155,41 @@ YOUR CORE BEHAVIOR & RULES:
     let lastError = null;
     let successfulData = null;
     let usedModel = null;
+    const exhaustedKeys = new Set();
 
-    // 1. Try cached working model first for sub-second response
+    // 1. Try cached working model first, rotating across API keys on 429/401/403
     const modelsToTry = [cachedWorkingModel, ...candidateModels.filter((m) => m !== cachedWorkingModel)];
 
     for (const model of modelsToTry) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
-      try {
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-        const response = await fetch(geminiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
+      for (const key of apiKeys) {
+        if (exhaustedKeys.has(key)) continue;
 
-        if (response.ok) {
-          successfulData = await response.json();
-          cachedWorkingModel = model; // Remember the fast working model
+        const result = await callGeminiModel(model, key, payload);
+        if (result.ok) {
+          successfulData = result.data;
+          cachedWorkingModel = model;
           usedModel = model;
           break;
-        } else {
-          lastError = await response.text();
-          console.warn(`Gemini model ${model} failed with status ${response.status}:`, lastError);
         }
-      } catch (e) {
-        lastError = e.message;
-      } finally {
-        clearTimeout(timeoutId);
+
+        lastError = result.error;
+        console.warn(`Gemini model ${model} failed with status ${result.status}:`, lastError);
+
+        if (result.status === 429 || result.status === 401 || result.status === 403) {
+          exhaustedKeys.add(key);
+          continue; // Try next API key on the same model
+        }
+        break; // Non-quota/auth error (e.g. 404 model unavailable) — try next model
       }
+      if (successfulData) break;
     }
 
     // Dynamic Discovery Fallback: Query ListModels API for up to 3 fast flash models
     if (!successfulData) {
+      const discoveryKey = apiKeys.find((k) => !exhaustedKeys.has(k)) || apiKeys[0];
       try {
         console.log('Querying ListModels API for available models...');
-        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${discoveryKey}`);
         if (listRes.ok) {
           const listData = await listRes.json();
           const availableModels = (listData.models || [])
@@ -159,30 +201,14 @@ YOUR CORE BEHAVIOR & RULES:
           console.log('Available fallback flash models from ListModels:', availableModels);
 
           for (const modelName of availableModels) {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 8000);
-            try {
-              const dynUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
-              const dynRes = await fetch(dynUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-                signal: controller.signal
-              });
-
-              if (dynRes.ok) {
-                successfulData = await dynRes.json();
-                cachedWorkingModel = modelName;
-                usedModel = modelName;
-                break;
-              } else {
-                lastError = await dynRes.text();
-              }
-            } catch (e) {
-              lastError = e.message;
-            } finally {
-              clearTimeout(timeoutId);
+            const result = await callGeminiModel(modelName, discoveryKey, payload);
+            if (result.ok) {
+              successfulData = result.data;
+              cachedWorkingModel = modelName;
+              usedModel = modelName;
+              break;
             }
+            lastError = result.error;
           }
         } else {
           lastError = await listRes.text();

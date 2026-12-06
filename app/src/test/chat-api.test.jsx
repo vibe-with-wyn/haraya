@@ -122,4 +122,40 @@ describe('Chat API Handler (/api/chat)', () => {
       ])
     );
   });
+
+  it('rotates to fallback API key when first key hits 429 quota limit', async () => {
+    process.env.GEMINI_API_KEY = 'primary-rate-limited-key';
+    process.env.GEMINI_API_KEY_2 = 'secondary-working-key';
+
+    globalThis.fetch = vi.fn().mockImplementation(async (url) => {
+      if (url.includes('primary-rate-limited-key')) {
+        return {
+          ok: false,
+          status: 429,
+          text: async () => 'Quota exceeded'
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ text: 'Fallback key succeeded.' }] } }]
+        })
+      };
+    });
+
+    const req = {
+      method: 'POST',
+      body: { prompt: 'help me with harassment' }
+    };
+    const res = createMockRes();
+
+    await handler(req, res);
+
+    delete process.env.GEMINI_API_KEY_2;
+
+    expect(res.statusCode).toBe(200);
+    expect(res.data.source).toBe('gemini-online');
+    expect(res.data.reply).toBe('Fallback key succeeded.');
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+  });
 });
