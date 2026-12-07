@@ -213,9 +213,9 @@ describe('AES-256-GCM Encrypted Vault Backup & Restore System', () => {
       // Verify inspector modal opens
       expect(screen.getByRole('heading', { name: /Evidence Record Details/i })).toBeInTheDocument();
 
-      // Verify "Download Original File" button exists
-      const downloadOriginalBtn = screen.getByRole('button', { name: /Download Original File/i });
-      expect(downloadOriginalBtn).toBeInTheDocument();
+      // Verify "Download Saved File" button exists
+      const downloadSavedBtn = screen.getByRole('button', { name: /Download Saved File/i });
+      expect(downloadSavedBtn).toBeInTheDocument();
     });
   });
 });

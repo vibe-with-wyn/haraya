@@ -35,6 +35,18 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
   const { t, language: currentLanguage } = useTranslation();
   const [activeTab, setActiveTab] = useState('triage');
   const [selectedIssue, setSelectedIssue] = useState(null);
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // Chat state with sessionStorage persistence
   const [chatInput, setChatInput] = useState('');
@@ -476,9 +488,25 @@ export default function TriageWizard({ language, onBack, onNavigate }) {
       {activeTab === 'chat' && (
         <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-divider)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', height: 'clamp(380px, 60vh, 520px)', boxShadow: 'var(--shadow-sm)' }}>
           {/* Chat Header Note */}
-          <div style={{ padding: '8px 14px', background: 'var(--google-blue-surface)', borderBottom: '1px solid rgba(26, 115, 232, 0.2)', fontSize: '11.5px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Sparkles size={13} color="var(--google-blue)" />
-            <span>{t('tools.triage.chatHeaderNote', 'Private Local Legal Assistant • Sanitizes personal names & phone numbers automatically.')}</span>
+          <div style={{ padding: '8px 14px', background: 'var(--google-blue-surface)', borderBottom: '1px solid rgba(26, 115, 232, 0.2)', fontSize: '11.5px', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Sparkles size={13} color="var(--google-blue)" style={{ flexShrink: 0 }} />
+              <span>{t('tools.triage.chatHeaderNote', 'Private Local Legal Assistant • Sanitizes personal names & phone numbers automatically.')}</span>
+            </div>
+            <span
+              data-testid="chat-connection-status"
+              style={{
+                fontSize: '10.5px',
+                fontWeight: 600,
+                padding: '2px 8px',
+                borderRadius: 'var(--radius-pill)',
+                background: isOnline ? 'rgba(19, 115, 51, 0.12)' : 'rgba(176, 96, 0, 0.14)',
+                color: isOnline ? 'var(--google-green, #137333)' : '#b06000',
+                flexShrink: 0
+              }}
+            >
+              {isOnline ? 'Online' : 'Offline Mode'}
+            </span>
           </div>
 
           {/* Chat Messages */}

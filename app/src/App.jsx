@@ -78,8 +78,12 @@ function AppContent() {
         // Exiting to public landing page acts as a complete logout
         sessionStorage.removeItem('haraya_app_mode');
         sessionStorage.removeItem('haraya_authenticated');
+        sessionStorage.removeItem('haraya_triage_chat');
       } else {
         sessionStorage.setItem('haraya_app_mode', mode);
+        if (mode === 'camouflage' || mode === 'lockout') {
+          sessionStorage.removeItem('haraya_triage_chat');
+        }
       }
       // Keep URL clean without revealing query parameters
       window.history.replaceState(null, '', window.location.pathname);
