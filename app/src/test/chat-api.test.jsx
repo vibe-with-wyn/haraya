@@ -158,4 +158,31 @@ describe('Chat API Handler (/api/chat)', () => {
     expect(res.data.reply).toBe('Fallback key succeeded.');
     expect(globalThis.fetch).toHaveBeenCalledTimes(2);
   });
+
+  it('returns urgent crisis hotlines when Gemini safety filter returns empty parts', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        candidates: [{ finishReason: 'SAFETY', content: { parts: [] } }]
+      })
+    });
+
+    const req = {
+      method: 'POST',
+      body: { prompt: 'he has a knife and is trying to assault me' }
+    };
+    const res = createMockRes();
+
+    await handler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.data.reply).toContain('911');
+    expect(res.data.reply).toContain('177');
+    expect(res.data.actions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ label: 'Call 911 Emergency', href: 'tel:911' }),
+        expect.objectContaining({ label: 'One-Tap SOS', tab: 'sos' })
+      ])
+    );
+  });
 });

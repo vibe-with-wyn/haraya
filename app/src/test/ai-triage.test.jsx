@@ -71,4 +71,33 @@ describe('AiTriageService', () => {
       ])
     );
   });
+
+  it('matches offline immediate danger template with 911 button for weapon/assault queries', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
+
+    const result = await AiTriageService.askLegalAssistant('He has a knife outside my door', 'en');
+
+    expect(result.isOffline).toBe(true);
+    expect(result.reply).toContain('911');
+    expect(result.actions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ label: 'Call 911 Emergency', href: 'tel:911' }),
+        expect.objectContaining({ label: 'One-Tap Emergency SOS', tab: 'sos' })
+      ])
+    );
+  });
+
+  it('matches offline self-harm crisis template with 1553 NCMH hotline', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
+
+    const result = await AiTriageService.askLegalAssistant('I feel like I want to end my life', 'en');
+
+    expect(result.isOffline).toBe(true);
+    expect(result.reply).toContain('1553');
+    expect(result.actions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ label: 'Call NCMH Crisis Hotline (1553)', href: 'tel:1553' })
+      ])
+    );
+  });
 });

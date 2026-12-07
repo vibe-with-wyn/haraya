@@ -229,6 +229,7 @@ YOUR CORE BEHAVIOR & RULES:
     const data = successfulData;
     const candidate = data?.candidates?.[0];
     const parts = candidate?.content?.parts || [];
+    const lowerPrompt = prompt.toLowerCase();
 
     // Filter out internal thought parts (Gemini 2.5/3) and join all response text blocks
     const textParts = parts
@@ -236,15 +237,44 @@ YOUR CORE BEHAVIOR & RULES:
       .map((p) => p.text.trim())
       .filter(Boolean);
 
-    const candidateText = textParts.length > 0
-      ? textParts.join('\n\n')
-      : (parts[0]?.text || 'Under Philippine law, your safety is protected. Please preserve all evidence in your Locker and report to authorities.');
+    const isSelfHarmQuery = ['suicide', 'kill myself', 'end my life', 'self-harm', 'self harm', 'magpakamatay', 'ayoko na'].some((kw) => lowerPrompt.includes(kw));
+    const isUrgentDangerQuery = ['kill', 'knife', 'weapon', 'gun', 'rape', 'assault', 'attack', 'hurt', 'hit', 'beat', 'danger', 'outside', 'papatay', 'gahasa', 'kutsilyo', 'sinaktan', 'banta'].some((kw) => lowerPrompt.includes(kw));
+
+    let candidateText = textParts.length > 0 ? textParts.join('\n\n') : (parts[0]?.text || '');
+
+    // Safety-filter or empty-response crisis fallback so victims never get a vague 1-liner
+    if (!candidateText.trim()) {
+      if (isSelfHarmQuery) {
+        candidateText = `You are not alone, and free confidential help is available right now:
+
+1. Call the National Center for Mental Health (NCMH) Crisis Hotline at **1553** (toll-free, 24/7) or **0917-899-8727**.
+2. If you are in immediate physical danger, call **911** or go to the nearest hospital emergency room.
+3. Reach out to a trusted friend, family member, or DSWD Helpline **1343** so someone can stay with you.`;
+      } else {
+        candidateText = `Your immediate safety comes first. Under Philippine law (RA 9262, RA 9995, RA 10175), you have the right to immediate protection:
+
+1. If you are in immediate danger, move to a safe room or neighbor's house, lock the door, and call **911** or PNP-WCPC **177** right away.
+2. Do not delete messages, photos, or call logs — save screenshots and records in your Private Evidence Locker.
+3. You can request a free **24-Hour Barangay Protection Order (BPO)** at your Barangay Hall or call DSWD Actionline **1343**.`;
+      }
+    }
 
     // Detect contextual 1-tap actions to return alongside reply
-    const lowerPrompt = prompt.toLowerCase();
     const actions = [];
 
-    if (
+    if (isSelfHarmQuery) {
+      actions.push(
+        { label: 'Call NCMH Crisis Hotline (1553)', href: 'tel:1553', variant: 'primary' },
+        { label: 'Call 911 Emergency', href: 'tel:911' },
+        { label: 'Call DSWD Helpline (1343)', href: 'tel:1343' }
+      );
+    } else if (isUrgentDangerQuery) {
+      actions.push(
+        { label: 'Call 911 Emergency', href: 'tel:911', variant: 'primary' },
+        { label: 'One-Tap SOS', tab: 'sos' },
+        { label: 'Call PNP Women Desk (177)', href: 'tel:177' }
+      );
+    } else if (
       lowerPrompt.includes('photo') ||
       lowerPrompt.includes('picture') ||
       lowerPrompt.includes('video') ||

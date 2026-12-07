@@ -3,6 +3,35 @@ import { PiiSanitizer } from '../pii/client-sanitizer';
 // Curated Offline Philippine Legal Fallback Engine
 const OFFLINE_LEGAL_TEMPLATES = [
   {
+    keywords: ['suicide', 'kill myself', 'end my life', 'self-harm', 'self harm', 'magpakamatay', 'ayoko na'],
+    lawBadge: 'Crisis Support (24/7)',
+    reply: `You are not alone, and free confidential support is available right now:
+
+1. Call the National Center for Mental Health (NCMH) Crisis Hotline at 1553 (24/7, toll-free) or 0917-899-8727.
+2. If you are in immediate physical danger, call 911 or go to the nearest hospital emergency room.
+3. Reach out to a trusted friend, family member, or DSWD Helpline 1343 so someone can stay with you.`,
+    actions: [
+      { label: 'Call NCMH Crisis Hotline (1553)', href: 'tel:1553', variant: 'primary' },
+      { label: 'Call 911 Emergency', href: 'tel:911' },
+      { label: 'Call DSWD Helpline (1343)', href: 'tel:1343' }
+    ]
+  },
+  {
+    keywords: ['kill', 'knife', 'weapon', 'gun', 'rape', 'assault', 'attack', 'hurt', 'hit', 'beat', 'danger', 'emergency', 'outside', 'papatay', 'kutsilyo', 'baril', 'gahasa', 'tulong'],
+    lawBadge: 'Immediate Safety (911 / RA 9262)',
+    reply: `Your immediate physical safety comes first. Take these steps right now:
+
+1. Escape to a safe room, lock the door, or go to a trusted neighbor or public place.
+2. Call 911 or PNP Women and Children Protection Center (177) immediately.
+3. If you were physically or sexually assaulted, go to the nearest public hospital for a Medico-Legal exam and keep clothing/messages as evidence.
+4. You can request a free 24-Hour Barangay Protection Order (BPO) at your Barangay Hall or call DSWD 1343.`,
+    actions: [
+      { label: 'Call 911 Emergency', href: 'tel:911', variant: 'primary' },
+      { label: 'One-Tap Emergency SOS', tab: 'sos' },
+      { label: 'Call PNP Women Desk (177)', href: 'tel:177' }
+    ]
+  },
+  {
     keywords: ['photo', 'picture', 'larawan', 'nude', 'hubad', 'video', 'blackmail', 'leak', 'sextortion', 'scam'],
     lawBadge: 'RA 9995 & RA 10175',
     reply: `Huwag magbayad at huwag magpadala ng dagdag na litrato o video. Nasa ilalim ka ng proteksyon ng batas:
@@ -102,7 +131,7 @@ export class AiTriageService {
 
     // 2. If browser is offline, instantly use the local engine
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
-      return this.matchOfflineLegalTemplate(sanitizedPrompt);
+      return this.matchOfflineLegalTemplate(sanitizedPrompt, language);
     }
 
     // 3. Try Serverless Gemini endpoint (/api/chat) with generous timeout
@@ -145,7 +174,7 @@ export class AiTriageService {
     }
 
     // 5. Fallback to local rule engine if network endpoints fail or return fallbackRequired
-    return this.matchOfflineLegalTemplate(sanitizedPrompt);
+    return this.matchOfflineLegalTemplate(sanitizedPrompt, language);
   }
 
   /**
@@ -260,7 +289,7 @@ export class AiTriageService {
   /**
    * High-fidelity local offline matcher
    */
-  static matchOfflineLegalTemplate(prompt) {
+  static matchOfflineLegalTemplate(prompt, language = 'auto') {
     const lower = prompt.toLowerCase();
 
     for (const item of OFFLINE_LEGAL_TEMPLATES) {
@@ -276,15 +305,25 @@ export class AiTriageService {
       }
     }
 
-    // Default safe response if query doesn't match specific keyword
-    return {
-      reply: `Nasa ilalim ka ng proteksyon ng batas ng Pilipinas (RA 9262, RA 9995, RA 10175, at RA 11313):
+    const isEnglish = language === 'en' || /\b(help|threat|danger|abuse|police|stalk|harass|what should i do)\b/i.test(prompt);
+    const defaultReply = isEnglish
+      ? `You are protected under Philippine law (RA 9262, RA 9995, RA 10175, and RA 11313):
+
+1. Save all evidence (screenshots, dates, phone numbers, and messages) in your Private Evidence Locker.
+2. Do NOT pay or negotiate if someone is blackmailing or extorting you.
+3. For immediate danger, call 911 or the PNP Women's Desk at 177. You can also request a free 24-Hour Barangay Protection Order (BPO) at your Barangay Hall.`
+      : `Nasa ilalim ka ng proteksyon ng batas ng Pilipinas (RA 9262, RA 9995, RA 10175, at RA 11313):
 
 1. Itago ang lahat ng ebidensya (mga screenshot, petsa, numero, at mensahe) sa iyong Private Evidence Locker.
 2. Huwag magbayad o makipagnegosasyon kung may banta ng extortion o blackmail.
-3. Para sa agarang panganib, tumawag sa PNP Women's Desk sa 177 o 911. Maaari ka ring humingi ng libreng 24-Oras na Barangay Protection Order (BPO) sa inyong barangay hall.`,
+3. Para sa agarang panganib, tumawag sa PNP Women's Desk sa 177 o 911. Maaari ka ring humingi ng libreng 24-Oras na Barangay Protection Order (BPO) sa inyong barangay hall.`;
+
+    // Default safe response if query doesn't match specific keyword
+    return {
+      reply: defaultReply,
       actions: [
         { label: 'Save Proof to Locker', tab: 'evidence', variant: 'primary' },
+        { label: 'Call 911 Emergency', href: 'tel:911' },
         { label: 'Call PNP Hotline (177)', href: 'tel:177' }
       ],
       source: 'local-offline-rules',
