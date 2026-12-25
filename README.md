@@ -1,6 +1,6 @@
 # Haraya
 
-A disguised, offline-first safety and legal help PWA for women and crisis survivors in the Philippines.
+A disguised, offline-first safety and legal help PWA for anyone in the Philippines. Anyone can end up dealing with blackmail, harassment, or abuse, whether it happens to you or someone close to you.
 
 Live app: https://haraya-eta.vercel.app/  
 Setup, env vars, testing, and deployment: [INSTRUCTIONS.md](./INSTRUCTIONS.md)
@@ -9,7 +9,7 @@ Setup, env vars, testing, and deployment: [INSTRUCTIONS.md](./INSTRUCTIONS.md)
 
 Because if I didn't, I was going to fail the course.
 
-Nothing focuses the mind like trying not to repeat a subject. Most school projects turn into another half-finished CRUD app with fake seed data that dies ten minutes after the defense. Since I had to lose sleep building something anyway, I built a privacy-first safety app grounded in Philippine laws that actually holds up when signal drops or someone looks over your shoulder.
+Nothing focuses the mind like trying not to repeat a subject. Most school projects turn into another half-finished CRUD app with fake seed data that dies ten minutes after the defense. Since I had to lose sleep building something anyway, I built a privacy-first safety app for everyone. Nobody gets to assume they will never need it, so it is grounded in Philippine laws and built to hold up when signal drops or someone looks over your shoulder.
 
 ## What it does
 
