@@ -24,23 +24,23 @@
     "cards": {
       "evidence": {
         "title": "Private Evidence Locker",
-        "desc": "Keep screenshots, photos, and voice notes safe on your phone with recorded dates and proof of authenticity.",
+        "desc": "Keep screenshots, photos, and voice notes on your phone with recorded dates and tamper-check codes.",
         "badgeEmpty": "Saved Files",
         "badgeWithCount": "{count} Saved"
       },
       "triage": {
         "title": "Safety Guide & Legal Rights",
-        "desc": "Step-by-step advice under Philippine law if someone is threatening to leak photos or hurting you at home.",
+        "desc": "Plain steps under Philippine law if someone is threatening to leak photos, stalking you, or hurting you at home.",
         "badge": "Legal Help"
       },
       "directory": {
         "title": "Emergency Hotlines & Barangay Orders",
-        "desc": "Verified phone numbers for 911, Women’s Police Desks, DSWD, and how to get a free 24-hour protection order.",
+        "desc": "One-tap numbers for 911, Women’s Police Desks, and DSWD, plus how to get a free 24-hour protection order.",
         "badge": "Direct Call"
       },
       "safetyPlan": {
         "title": "Escape & Go-Bag Checklist",
-        "desc": "A quiet checklist of important documents (IDs, birth certificates), emergency money, and keys.",
+        "desc": "A quiet checklist for IDs, birth certificates, emergency cash, and spare keys.",
         "badge": "{packed}/{total} Packed"
       }
     },
@@ -61,8 +61,8 @@
     "quickExitInstruction": "Tap Quick Exit anytime to immediately switch to Google.",
     "emergencyNotice": "In Danger? Call 911 or PNP Women's Desk at 177 immediately.",
     "heroBadge": "Safe, Private Help in the Philippines",
-    "heroTitle": "A Quiet, Private Helper on Your Phone When You Need Safety & Support",
-    "heroSubtitle": "If someone is threatening to share your photos, blackmailing you online, or hurting you at home, Haraya helps you call for help, save proof secretly, and know your rights.",
+    "heroTitle": "Private Safety Help on Your Phone When You Need It",
+    "heroSubtitle": "If someone is threatening to share your photos, blackmailing you online, or hurting you at home, Haraya helps you reach emergency contacts, save proof privately, and know your rights under Philippine law.",
     "openDashboard": "Open Safety App",
     "hideInNotes": "Hide in Notes",
     "searchPlaceholder": "Search help (blackmail, photos, police, barangay order)...",
@@ -73,19 +73,19 @@
     "callPrefix": "Call",
     "noResults": "No results found. Try typing simple words like \"blackmail\", \"pictures\", \"police\", or \"protection order\".",
     "whyHaraya": "Key Safety Tools",
-    "whyHarayaSubtitle": "Everything works quietly inside your phone, even with weak or no internet.",
+    "whyHarayaSubtitle": "Built to run quietly on your phone, even with weak signal or no internet.",
     "features": {
       "privacy": {
         "title": "Stealth Camouflage",
-        "desc": "Disguises completely as an innocent daily note-taking application. Enter your secret passcode in the search bar to reveal your private space."
+        "desc": "Looks like an everyday notes app. Type your secret code into the search bar to open your private dashboard."
       },
       "offline": {
         "title": "Zero-Data Offline Access",
-        "desc": "Everything works quietly inside your phone, even with weak or no internet."
+        "desc": "Your notes, legal guides, hotlines, and evidence locker keep working without mobile data or Wi-Fi."
       },
       "encryption": {
         "title": "On-Device Cryptography",
-        "desc": "Photos and statements are sealed using AES-256-GCM encryption. Nothing is transmitted to external servers without your permission."
+        "desc": "Photos and notes stay on your phone, and vault backups are locked with AES-256-GCM encryption. Nothing gets uploaded to a server."
       }
     },
     "carousel": {
@@ -93,53 +93,53 @@
         "title": "One-Tap Secret SOS Button",
         "badge": "Emergency Help",
         "headline": "Send your live location quietly if you are in danger",
-        "description": "If someone is threatening you, press one button. It secretly sends your exact map location and a distress message to people you trust or the police without alerting the person near you.",
+        "description": "Press one button to send your map location and a distress message to people you trust, or call 911, without drawing attention.",
         "action": "Try Emergency SOS"
       },
       "evidence": {
         "title": "Private Evidence Locker",
         "badge": "Protected Proof",
         "headline": "Keep screenshots, photos, and voice notes safe on your phone",
-        "description": "Save proof of threats, blackmail, or abuse. Everything is locked securely inside your phone with your secret passcode so no one else can see or tamper with it.",
+        "description": "Save proof of threats, blackmail, or abuse directly on your device. Every record gets a timestamp and verification code, hidden behind your secret passcode.",
         "action": "Open Evidence Locker"
       },
       "triage": {
         "title": "Smart Safety Guide & Chat",
         "badge": "Helpful Advice",
-        "headline": "Simple step-by-step advice on what to do next",
-        "description": "Choose what happened (like someone threatening to leak private photos or hurting you at home). Get clear instructions in Tagalog, Bisaya, Ilocano, or English on how to stop it safely.",
+        "headline": "Clear next steps for what you are dealing with",
+        "description": "Pick your situation (photo blackmail, online harassment, or abuse at home) and get plain instructions in Tagalog, Bisaya, Ilocano, or English.",
         "action": "Start Safety Guide"
       },
       "directory": {
         "title": "Emergency Numbers & Protection Orders",
         "badge": "Free Official Help",
         "headline": "One-tap call to 911, Women’s Police Desks, and Barangay orders",
-        "description": "Find verified emergency numbers and learn how to get an immediate 24-Hour Barangay Protection Order (BPO) from your local barangay hall for free.",
+        "description": "Call verified emergency numbers directly, or read how to request a free 24-Hour Barangay Protection Order (BPO) at your barangay hall.",
         "action": "View Hotlines & BPO Guide"
       },
       "safetyPlan": {
         "title": "Personal Escape & Go-Bag Checklist",
         "badge": "Peace of Mind",
         "headline": "Be ready if you ever need to leave quickly",
-        "description": "A quiet checklist of essential documents (birth certificates, PhilSys IDs), emergency cash, keys, and medicines to pack in advance if you ever need to leave safely.",
+        "description": "Track the essentials (IDs, birth certificates, emergency cash, spare keys, and medicine) so you can grab what you need if you have to leave in a hurry.",
         "action": "View Escape Checklist"
       }
     },
     "bpo": {
       "title": "How to Get an Immediate 24-Hour Protection Order",
-      "description": "If someone in your home or a partner is hurting or threatening you, your local Barangay Captain is required by law (RA 9262) to give you a protection order within 24 hours. It is 100% free.",
+      "description": "If a partner or someone at home is hurting or threatening you, your Barangay Captain is required under RA 9262 to issue a protection order within 24 hours. There is no fee.",
       "step1Title": "Go to the Barangay Hall",
-      "step1Desc": "Visit the Barangay VAW Desk of the barangay where you currently live, or where the incident happened.",
+      "step1Desc": "Visit the Barangay VAW Desk where you currently live or where the incident happened.",
       "step2Title": "Request a Protection Order (BPO)",
-      "step2Desc": "State that you are asking for an emergency protection order under RA 9262. It is completely free of charge.",
+      "step2Desc": "Tell them you are requesting an emergency protection order under RA 9262. You should not be charged anything.",
       "step3Title": "Immediate 24-Hour Issuance",
-      "step3Desc": "The Barangay Captain or official on duty is required by law to issue the protection order within 24 hours.",
+      "step3Desc": "The Barangay Captain or officer on duty must issue the order the same day, within 24 hours.",
       "step4Title": "Protection Terms",
-      "step4Desc": "The order legally commands the person hurting or threatening you to stop all harm, threats, and stay away from your home for 15 days."
+      "step4Desc": "The order legally requires the person to stop all harm and threats and stay away from you and your home for 15 days."
     },
     "pwa": {
       "title": "Add to Your Phone Secretly",
-      "description": "You can install this to your home screen. It will look like a normal \"Quick Notes\" icon so nobody looking at your phone will notice.",
+      "description": "Add this app to your home screen. It shows up as a plain \"Notes\" icon so anyone glancing at your phone won't look twice.",
       "appleTitle": "Apple iPhone (Safari)",
       "appleDesc": "Tap the Share button (square with arrow) → Tap \"Add to Home Screen\".",
       "androidTitle": "Android Phone (Chrome)",
@@ -168,13 +168,13 @@
       "tabDocuments": "Documents",
       "tabStatements": "Incident Statements",
       "emptyTitle": "No evidence items stored yet",
-      "emptyDesc": "All photos and statements are hashed with SHA-256 on your phone to maintain legal integrity for court or police complaints.",
+      "emptyDesc": "Every photo and note gets a SHA-256 verification code on your phone so you can prove later that nothing was edited.",
       "incognitoTitle": "Private Browsing Reminder:",
-      "incognitoText": "If you are using a Private or Incognito tab, tap Download Evidence Report before closing your browser to keep an offline copy.",
+      "incognitoText": "If you are in a Private or Incognito tab, tap Download Evidence Report before closing the browser so you don't lose your records.",
       "downloadBackup": "Download Backup",
       "dismissTip": "Dismiss tip",
       "formModalTitle": "Add New Evidence Record",
-      "formModalSubtitle": "Files and statements stay private on this device and cannot be changed or edited.",
+      "formModalSubtitle": "Saved files and notes stay on this device and keep a verification code to catch any tampering.",
       "tabUpload": "Upload Photo / File",
       "tabRecord": "Record Voice Memo",
       "tabNote": "Incident Statement Only",
@@ -232,7 +232,7 @@
       "vaultExportTitle": "Download Safe Backup",
       "vaultExportSubtitle": "Save a private copy of your evidence locked with a secret passcode.",
       "vaultLockedNoticeTitle": "Private & Locked with Your Passcode",
-      "vaultLockedNoticeDesc": "All your photos, voice recordings, and notes will be saved into a private locked backup file. If anyone opens this file on your device, it will show only scrambled random letters. No one can read it without your secret passcode.",
+      "vaultLockedNoticeDesc": "Your photos, voice recordings, and notes are bundled into one encrypted backup file. Without your passcode, anyone opening it will only see scrambled text.",
       "vaultPasscodeLabel": "Choose a Secret Passcode *",
       "vaultPasscodePlaceholder": "Enter at least 4 characters (letters, numbers, or symbols)",
       "vaultConfirmLabel": "Confirm Secret Passcode *",
@@ -255,10 +255,10 @@
       "dialogNoEvidenceTitle": "No Evidence Records Saved Yet",
       "dialogNoEvidenceMessage": "No evidence records saved yet. Add your first record to generate an official evidence report.",
       "dialogExportSuccessTitle": "Safe Backup Downloaded",
-      "dialogExportSuccessMessage": "Your backup file is safely locked with your secret passcode. If anyone opens this file on your device, it will show only scrambled random letters. Remember your passcode to unlock it anytime.",
+      "dialogExportSuccessMessage": "Your backup file is encrypted with your passcode. Anyone opening it without the passcode will only see scrambled text, so keep your passcode somewhere safe.",
       "dialogExportSuccessBtn": "Understood",
       "dialogRestoreSuccessTitle": "Backup Restored Successfully",
-      "dialogRestoreSuccessMessage": "Successfully unlocked and restored {count} evidence record(s) including photos and voice recordings.",
+      "dialogRestoreSuccessMessage": "Unlocked and restored {count} evidence record(s), including any attached photos and voice recordings.",
       "dialogRestoreSuccessBtn": "View Evidence",
       "errPasscodeLength": "Secret passcode must be at least 4 characters.",
       "errPasscodeMismatch": "Passcode confirmation does not match. Please re-enter your secret passcode.",
@@ -359,8 +359,8 @@
       "tabChat": "Ask Questions",
       "chatPlaceholder": "Ask a question in English, Tagalog, or Bisaya...",
       "guideHeading": "What best describes your situation?",
-      "guideSubheading": "Choose an option below to view legal rights, protective steps, and direct actions under Philippine law.",
-      "chatWelcome": "Hello. You can safely ask questions in Tagalog, English, or Bisaya. Any personal names or phone numbers are kept private and never saved online. What happened, and how can we help?",
+      "guideSubheading": "Pick what fits your situation to see your rights and next steps under Philippine law.",
+      "chatWelcome": "You can ask questions here in English, Tagalog, or Bisaya. Names and phone numbers are stripped out before anything is sent, and chats are never saved online. What happened?",
       "chatHeaderNote": "Private Local Legal Assistant • Sanitizes personal names & phone numbers automatically.",
       "commonQuestionsLabel": "Common Questions (Tap to ask):",
       "checkingRights": "Checking Philippine legal rights and protection options...",
@@ -402,81 +402,81 @@
           "title": "Threats to Post Private Photos or Blackmail (Sextortion)",
           "law": "Anti-Photo & Video Voyeurism (RA 9995) & Cybercrime Law",
           "lawBadge": "RA 9995 / RA 10175",
-          "summary": "Immediate protection against image-based extortion, demands for money, or leaks.",
-          "step1": "DO NOT send money or more photos. Paying usually leads to higher demands and does not guarantee deletion.",
-          "step2": "DO NOT delete the chat or conversation. Take full-screen screenshots showing the sender's profile name, username, dates, and times.",
-          "step3": "Save all screenshot proof directly to your Private Evidence Locker before blocking the abuser.",
-          "step4": "Visit StopNCII.org (or TakeItDown for minors) to generate digital hashes that prevent your photos from being uploaded across major platforms.",
-          "step5": "Report to the PNP Anti-Cybercrime Group (WCPC / ACG: 177) or NBI Cybercrime Division for criminal prosecution."
+          "summary": "What to do when someone threatens to leak private photos or demands money.",
+          "step1": "DO NOT send money or more photos. Paying usually leads to more demands and rarely makes them delete anything.",
+          "step2": "DO NOT delete the chat. Take full-screen screenshots that show the sender's profile name, username, dates, and times.",
+          "step3": "Save those screenshots in your Private Evidence Locker before blocking the account.",
+          "step4": "Use StopNCII.org (or TakeItDown for minors) to create a digital hash that blocks the image from being uploaded on major platforms.",
+          "step5": "Report the case to the PNP Anti-Cybercrime Group (WCPC / ACG: 177) or NBI Cybercrime Division."
         },
         "deepfakes": {
           "title": "AI-Generated Deepfakes & Edited Nude Photos",
           "law": "Anti-Voyeurism (RA 9995), Safe Spaces Act & Cyber Libel",
           "lawBadge": "AI & Digital Harm",
-          "summary": "Legal defense and takedowns when your face or likeness is edited onto explicit media.",
-          "step1": "Do not engage with or pay anyone demanding money to remove the edited pictures.",
-          "step2": "Capture clear screenshots of the source account, website links, chat logs, and timestamps.",
-          "step3": "Submit the edited media to StopNCII.org to create cross-platform takedown hashes.",
-          "step4": "Report the violating accounts directly to platform safety moderation teams (Facebook, Telegram, X, TikTok).",
-          "step5": "Under Philippine law (RA 9995 & RA 11313), creating, possessing, or sharing non-consensual deepfakes carries criminal imprisonment and civil damages."
+          "summary": "Steps to take when your face is edited onto explicit photos or videos.",
+          "step1": "Do not reply to or pay anyone asking for money to take the edited images down.",
+          "step2": "Take clear screenshots of the source account, links, chat logs, and timestamps.",
+          "step3": "Submit the edited files to StopNCII.org so major platforms can block re-uploads.",
+          "step4": "Report the accounts directly on the platform where they were posted (Facebook, Telegram, X, TikTok).",
+          "step5": "Under RA 9995 and RA 11313, making, holding, or sharing non-consensual deepfakes is a crime that carries jail time and civil damages."
         },
         "doxxing": {
           "title": "Doxxing & Unauthorized Sharing of Address / Phone",
           "law": "Data Privacy Act (RA 10173) & Cybercrime Law (RA 10175)",
           "lawBadge": "RA 10173",
-          "summary": "Immediate safety steps when an abuser publicly leaks your private contact info, workplace, or home location.",
-          "step1": "Screenshot the exact posts, groups, or channels broadcasting your private contact numbers, address, or workplace.",
-          "step2": "File an urgent privacy violation takedown report directly on the social media platform hosting the post.",
-          "step3": "If you receive physical threats or strangers showing up, alert your local Barangay VAW Desk or PNP precinct for immediate patrol protection.",
-          "step4": "File a formal digital violation complaint with the National Privacy Commission (NPC) and NBI Cybercrime Division."
+          "summary": "What to do if someone posts your phone number, workplace, or home address without permission.",
+          "step1": "Screenshot the exact posts, groups, or channels sharing your number, address, or workplace.",
+          "step2": "Submit a privacy takedown report on the platform hosting the post right away.",
+          "step3": "If you get physical threats or strangers show up, alert your Barangay VAW Desk or local PNP precinct.",
+          "step4": "File a complaint with the National Privacy Commission (NPC) and the NBI Cybercrime Division."
         },
         "onlineHarassment": {
           "title": "Online Harassment, Cyberstalking, or Persistent Unwanted Messages",
           "law": "Safe Spaces Act (RA 11313 / Bawal Bastos Law)",
           "lawBadge": "RA 11313",
-          "summary": "Protections against persistent unwanted sexual remarks, stalking, and threats in public or digital spaces.",
-          "step1": "Save comprehensive screenshots showing all messages, profile URLs, and timestamps in your locker.",
+          "summary": "Your rights against repeated unwanted sexual messages, cyberstalking, and online threats.",
+          "step1": "Save screenshots showing the messages, profile links, and timestamps in your locker.",
           "step2": "Report and block the account on Facebook, Instagram, Viber, or TikTok.",
-          "step3": "If the harasser is a classmate, teacher, coworker, or boss, file a formal complaint with your school or company Committee on Decorum and Investigation (CODI).",
-          "step4": "Under RA 11313, online sexual harassment carries criminal penalties including fines and mandatory jail time."
+          "step3": "If the person is a classmate, teacher, coworker, or boss, file a complaint with your school or company Committee on Decorum and Investigation (CODI).",
+          "step4": "Under RA 11313, online sexual harassment carries fines and mandatory jail time."
         },
         "domesticVAWC": {
           "title": "Physical Harm, Intimidation, or Threats from Partner / Ex",
           "law": "Anti-VAWC Law (RA 9262)",
           "lawBadge": "RA 9262",
-          "summary": "Emergency legal protection and safety orders against domestic violence, assault, or stalking by an intimate partner.",
-          "step1": "Your physical safety is top priority: Go to a safe friend, trusted family member, or local barangay hall.",
-          "step2": "Request a free 24-hour Barangay Protection Order (BPO) at the nearest Barangay VAW Desk to legally order the abuser to stay away.",
-          "step3": "If you have injuries, get a free medical checkup and Medico-Legal Certificate at any government hospital or Women and Children Protection Unit (WCPU).",
-          "step4": "Receive free legal aid through the Public Attorney's Office (PAO) for court-issued Temporary Protection Orders (TPO)."
+          "summary": "Immediate safety steps and protection orders for violence, assault, or stalking by a partner or ex.",
+          "step1": "Get somewhere safe first: a trusted friend, a family member, or your nearest barangay hall.",
+          "step2": "Ask the Barangay VAW Desk for a free 24-hour Barangay Protection Order (BPO) ordering the person to stay away.",
+          "step3": "If you have injuries, get a free checkup and Medico-Legal Certificate at a government hospital or Women and Children Protection Unit (WCPU).",
+          "step4": "Go to the Public Attorney's Office (PAO) for free legal help with a court-issued Temporary Protection Order (TPO)."
         },
         "economicAbuse": {
           "title": "Economic Abuse & Withholding Financial / Child Support",
           "law": "Anti-VAWC Act (RA 9262, Section 5)",
           "lawBadge": "RA 9262 Economic",
-          "summary": "Legal remedies when a partner withholds necessary financial support, takes your money, or controls your income.",
-          "step1": "Keep records of all living expenses, unpaid child support, bank receipts, and messages where financial support is withheld or used to control you.",
-          "step2": "Under Section 5 of RA 9262, the deprivation or denial of financial support to a spouse, common-law partner, or child is a continuing criminal offense.",
-          "step3": "Request a Barangay Protection Order (BPO) or apply for a court-mandated Protection Order with a court directive for automatic salary deduction from the abuser's employer.",
-          "step4": "Consult with the Public Attorney's Office (PAO) or your City / Municipal Social Welfare and Development Office (CSWDO/DSWD) for free assistance."
+          "summary": "What you can do when a partner withholds support, takes your money, or controls your income.",
+          "step1": "Save receipts for household and child expenses, records of unpaid support, and messages where money is withheld or used to control you.",
+          "step2": "Under Section 5 of RA 9262, withholding financial support from a spouse, partner, or child is a continuing criminal offense.",
+          "step3": "Request a Barangay Protection Order (BPO) or apply for a court Protection Order that can require automatic salary deduction from their employer.",
+          "step4": "Contact the Public Attorney's Office (PAO) or your City / Municipal Social Welfare and Development Office (CSWDO/DSWD) for free help."
         },
         "bpoWalkthrough": {
           "title": "How to Apply for a Barangay Protection Order (BPO) & Court TPO",
           "law": "Step-by-Step Protection Order Guide",
           "lawBadge": "Legal Walkthrough",
-          "summary": "Complete guide on obtaining immediate free protection orders from your barangay or family court.",
-          "step1": "Go to the Barangay Hall of the area where you live, where the incident occurred, or where you took refuge. No lawyer is needed.",
-          "step2": "Approach the Barangay VAW Desk Officer or Punong Barangay. Inform them you are applying for an urgent Barangay Protection Order (BPO).",
-          "step3": "State the acts of violence or threats. The Punong Barangay must issue the BPO on the same day, free of all filing fees.",
-          "step4": "The BPO takes effect immediately and remains valid for 15 days, ordering the abuser to stop harassment and stay away from you.",
-          "step5": "If the abuser violates the BPO, they can be immediately arrested by the police for contempt and criminal violation of RA 9262.",
-          "step6": "Before the 15 days expire, you can apply for a court-issued Temporary Protection Order (TPO / PPO) at the Family Court with free legal assistance from PAO."
+          "summary": "How to get a free protection order from your barangay hall or family court.",
+          "step1": "Go to the Barangay Hall where you live, where the incident happened, or where you are staying for safety. You do not need a lawyer.",
+          "step2": "Ask for the Barangay VAW Desk Officer or Punong Barangay and tell them you are applying for an urgent Barangay Protection Order (BPO).",
+          "step3": "Describe the violence or threats. The Punong Barangay must issue the BPO on the same day with no filing fee.",
+          "step4": "The BPO takes effect right away for 15 days and orders the person to stop all harassment and stay away from you.",
+          "step5": "If they break the BPO, police can arrest them for contempt and violating RA 9262.",
+          "step6": "Before the 15 days end, apply for a court Temporary Protection Order (TPO / PPO) at the Family Court with free help from PAO."
         }
       }
     },
     "directory": {
       "title": "Philippine Emergency Hotlines",
-      "subtitle": "Verified 24/7 hotlines for immediate police response, cybercrime investigation, domestic violence protection, and free legal aid.",
+      "subtitle": "Verified Philippine hotlines for police response, cybercrime reports, domestic abuse protection, and free legal aid.",
       "searchPlaceholder": "Search hotlines by agency, mandate, or keywords...",
       "callLabel": "Call",
       "catAll": "All Hotlines",
@@ -541,7 +541,7 @@
     },
     "safetyPlan": {
       "title": "Emergency Escape & Go-Bag",
-      "subtitle": "A discrete checklist of essential items to prepare in case you need to leave quickly for your physical safety.",
+      "subtitle": "A quiet checklist of essentials to keep ready if you ever need to leave in a hurry.",
       "progress": "{packed} of {total} items prepared",
       "progressLabel": "Checklist Progress",
       "addItemPlaceholder": "Add your own item (e.g. Spare SIM card)...",

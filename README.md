@@ -1,586 +1,86 @@
-# 🛡️ Haraya
-
-> **A private, secure safety app for survivors of violence, blackmail, and abuse in the Philippines**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.4.2-646CFF?logo=vite)](https://vitejs.dev/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-
-Haraya is a privacy-first Progressive Web App (PWA) designed to help survivors of violence against women and children (VAWC), online sexual exploitation, blackmail, and domestic abuse in the Philippines. The app provides critical safety tools, legal resources, and emergency features—all disguised as a simple notes app to protect user privacy.
-
----
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Development](#development)
-  - [Testing](#testing)
-  - [Building for Production](#building-for-production)
-- [Project Structure](#-project-structure)
-- [Key Components](#-key-components)
-- [Internationalization](#-internationalization)
-- [Privacy & Security](#-privacy--security)
-- [Deployment](#-deployment)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Contact & Support](#-contact--support)
+# Haraya
 
----
-
-## ✨ Features
+A disguised, offline-first safety and legal help app for women and crisis survivors in the Philippines.
 
-### 🚨 Emergency Tools
-- **One-Tap SOS**: Instantly send GPS location and distress messages via SMS, Viber, Messenger, or WhatsApp to trusted contacts
-- **911 Quick Call**: Direct emergency hotline access to PNP, DSWD, Women's Crisis Hotline
-- **Quick Escape Button**: Immediate redirect to Google.com for safety
-- **Multi-Channel Alerts**: Support for cellular, Viber, WhatsApp, Facebook Messenger
-
-### 🔒 Privacy & Camouflage
-- **Notes Disguise Mode**: App appears as a simple notes/checklist app when opened as PWA
-- **PIN Protection**: Secure authentication with 6-digit PIN
-- **Failed Attempt Lockout**: Automatic 30-second lockout after 3 failed PIN attempts
-- **Stealth Navigation**: No revealing URL parameters or browser history trails
-- **Private Evidence Storage**: Encrypted local storage using IndexedDB with Web Crypto API
-
-### 📱 Core Safety Features
-- **Smart Triage Wizard**: AI-powered guidance for different abuse scenarios (domestic violence, online blackmail, stalking)
-- **Evidence Locker**: Secure storage for screenshots, photos, audio, messages with timestamps and metadata
-- **Emergency Go-Bag Checklist**: Customizable checklist of essential items for emergency evacuation
-- **Philippine Legal Directory**: Comprehensive database of VAWC laws, RA 9262, Anti-Photo/Video Voyeurism Act
-- **24/7 Hotline Directory**: Complete list of Philippine emergency hotlines with one-tap calling
+Live app: https://haraya-eta.vercel.app/  
+Setup, environment variables, testing, and deployment: [INSTRUCTIONS.md](./INSTRUCTIONS.md)
 
-### 🌏 Localization
-- **Multi-language Support**: English, Tagalog (Filipino), Cebuano (Bisaya), Ilocano
-- **Dynamic Translation**: Real-time language switching with full UI coverage
-- **Cultural Context**: Content tailored for Philippine legal system and cultural norms
-
-### 📊 Advanced Features
-- **Offline-First**: Full functionality without internet connection
-- **PWA Capabilities**: Installable on mobile and desktop, works offline
-- **Responsive Design**: Optimized for mobile devices (320px - 2560px)
-- **Dark Mode Support**: Automatic theme switching with user preference persistence
-- **Export & Backup**: Encrypted vault backup with password protection
-
----
-
-## 📸 Screenshots
-
-> *Note: Add screenshots in a `/docs/screenshots` folder*
-
-| Landing Page | Dashboard | Evidence Locker | SOS Emergency |
-|:---:|:---:|:---:|:---:|
-| ![Landing](docs/screenshots/landing.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![Locker](docs/screenshots/locker.png) | ![SOS](docs/screenshots/sos.png) |
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 18.3.1** - UI library
-- **Vite 5.4.2** - Build tool and dev server
-- **Lucide React** - Icon library (Material Design-inspired)
-- **Vanilla CSS** - Custom CSS with CSS variables for theming
+## Why I built this
 
-### Storage & Crypto
-- **IndexedDB (via idb)** - Client-side encrypted database
-- **Web Crypto API** - PBKDF2 key derivation, AES-GCM encryption
-- **localStorage/sessionStorage** - Settings and session management
-
-### Testing
-- **Vitest** - Unit and integration testing
-- **Testing Library** - React component testing
-- **jsdom** - DOM environment for Node.js
-
-### Deployment
-- **Vercel** - Serverless deployment platform
-- **Service Workers** - Offline caching and PWA functionality
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** >= 18.0.0
-- **npm** >= 9.0.0 (or **yarn** >= 1.22.0)
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-org/haraya.git
-cd haraya
-
-# Install dependencies (monorepo structure)
-npm install
-cd app && npm install
-```
-
-### Development
-
-```bash
-# Start development server (from project root)
-npm run dev
-
-# Or from app directory
-cd app
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`
-
-**Development Features:**
-- ⚡ Hot Module Replacement (HMR)
-- 🔄 Auto-reload on file changes
-- 🐛 Source maps enabled
-- 📱 Mobile device testing via local network
-
-### Testing
-
-```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-cd app
-npm run test -- --watch
-
-# Run tests with coverage
-npm run test -- --coverage
-```
-
-**Test Coverage Areas:**
-- ✅ AI Triage decision logic
-- ✅ Evidence Locker encryption/decryption
-- ✅ Multi-language translation system
-- ✅ SOS multi-channel messaging
-- ✅ PIN authentication & lockout
-- ✅ Notes camouflage mode
-- ✅ Vault backup/restore
-
-### Building for Production
-
-```bash
-# Build optimized production bundle
-npm run build
-
-# Preview production build locally
-npm run preview
-```
-
-**Build Output:**
-- Minified and tree-shaken JavaScript
-- Optimized CSS with vendor prefixes
-- Service worker for offline support
-- PWA manifest for installability
-- Output directory: `app/dist/`
-
----
-
-## 📁 Project Structure
-
-```
-haraya/
-├── app/                          # Main application directory
-│   ├── public/                   # Static assets
-│   │   ├── icon-192.png         # PWA icon (192x192)
-│   │   ├── icon-512.png         # PWA icon (512x512)
-│   │   ├── manifest.json        # PWA manifest
-│   │   └── sw.js                # Service Worker
-│   ├── src/
-│   │   ├── components/          # React components
-│   │   │   ├── Camouflage/     # Notes disguise mode
-│   │   │   │   ├── NotesCamouflageView.jsx
-│   │   │   │   └── LockoutScreen.jsx
-│   │   │   ├── common/         # Reusable UI components
-│   │   │   │   ├── CustomSelect.jsx
-│   │   │   │   ├── HirayaIcon.jsx
-│   │   │   │   ├── LanguageDropdown.jsx
-│   │   │   │   └── QuickEscapeBtn.jsx
-│   │   │   ├── Dashboard/      # Main dashboard
-│   │   │   │   ├── UserDashboard.jsx
-│   │   │   │   ├── DashboardHeader.jsx
-│   │   │   │   └── SecuritySettingsModal.jsx
-│   │   │   ├── Directory/      # Hotline directory
-│   │   │   │   └── HotlineList.jsx
-│   │   │   ├── EvidenceLocker/ # Secure evidence storage
-│   │   │   │   └── LockerView.jsx
-│   │   │   ├── Landing/        # Public landing page
-│   │   │   │   ├── LandingPage.jsx
-│   │   │   │   └── ToolsCarousel.jsx
-│   │   │   ├── Layout/         # App layout components
-│   │   │   │   ├── Header.jsx
-│   │   │   │   └── BottomNav.jsx
-│   │   │   ├── Onboarding/     # First-time setup
-│   │   │   │   └── SetupModal.jsx
-│   │   │   ├── SafetyPlan/     # Go-bag checklist
-│   │   │   │   └── GoBagChecklist.jsx
-│   │   │   ├── SmartTriage/    # AI-guided help
-│   │   │   │   └── TriageWizard.jsx
-│   │   │   └── SOS/            # Emergency SOS
-│   │   │       ├── SosModal.jsx
-│   │   │       └── ContactsModal.jsx
-│   │   ├── domain/             # Business logic
-│   │   │   ├── ai/            # AI triage logic
-│   │   │   │   └── ai-triage.service.js
-│   │   │   ├── contacts/      # Contact management
-│   │   │   │   └── contacts.service.js
-│   │   │   ├── crypto/        # Encryption services
-│   │   │   │   ├── crypto.service.js
-│   │   │   │   └── pin.service.js
-│   │   │   ├── evidence/      # Evidence storage
-│   │   │   │   ├── evidence-storage.service.js
-│   │   │   │   └── vault-backup.service.js
-│   │   │   ├── i18n/          # Internationalization
-│   │   │   │   └── language-context.jsx
-│   │   │   ├── pii/           # PII sanitization
-│   │   │   │   └── client-sanitizer.js
-│   │   │   └── sos/           # SOS logic
-│   │   ├── data/              # Static data
-│   │   │   └── philippineData.js
-│   │   ├── locales/           # Translation files
-│   │   │   ├── en.json        # English
-│   │   │   ├── tl.json        # Tagalog
-│   │   │   ├── ceb.json       # Cebuano
-│   │   │   └── ilo.json       # Ilocano
-│   │   ├── test/              # Test files
-│   │   │   ├── setup.js
-│   │   │   ├── ai-triage.test.jsx
-│   │   │   ├── evidence-locker-edge-cases.test.jsx
-│   │   │   ├── i18n-localization.test.jsx
-│   │   │   └── sos-multichannel.test.jsx
-│   │   ├── App.jsx            # Root component
-│   │   ├── main.jsx           # App entry point
-│   │   └── index.css          # Global styles
-│   ├── index.html             # HTML template
-│   ├── package.json           # App dependencies
-│   ├── vite.config.js         # Vite configuration
-│   └── vercel.json            # Vercel config
-├── api/                       # Serverless API functions (future)
-├── package.json               # Monorepo root
-├── vercel.json                # Vercel deployment config
-└── README.md                  # This file
-```
-
----
-
-## 🧩 Key Components
-
-### Authentication & Security
-
-#### `PinService` (`src/domain/crypto/pin.service.js`)
-Manages PIN-based authentication with PBKDF2 key derivation.
-
-```javascript
-// Set up new PIN
-await PinService.setPin('123456');
-
-// Verify PIN
-const isValid = await PinService.verifyPin('123456');
-
-// Check lockout status
-const isLocked = PinService.isLockedOut();
-```
-
-#### `CryptoService` (`src/domain/crypto/crypto.service.js`)
-Handles AES-GCM encryption for evidence storage.
-
-```javascript
-// Encrypt data
-const encrypted = await CryptoService.encrypt(data, password);
-
-// Decrypt data
-const decrypted = await CryptoService.decrypt(encryptedData, password);
-```
-
-### Evidence Management
-
-#### `EvidenceStorageService` (`src/domain/evidence/evidence-storage.service.js`)
-IndexedDB-based encrypted evidence storage.
-
-```javascript
-// Save evidence
-await EvidenceStorageService.saveEvidence({
-  title: 'Threatening message',
-  type: 'image',
-  file: imageBlob,
-  notes: 'Received on WhatsApp'
-});
-
-// Retrieve all evidence
-const items = await EvidenceStorageService.getAllEvidence();
-```
-
-### Internationalization
-
-#### `LanguageContext` (`src/domain/i18n/language-context.jsx`)
-React context for multi-language support.
-
-```javascript
-const { t, language, setLanguage } = useTranslation();
-
-// Translate text
-const text = t('tools.sos.title', 'One-Tap Emergency SOS');
-
-// With parameters
-const text = t('tools.sos.progress', '{packed} of {total} items prepared', 
-  { packed: 5, total: 10 }
-);
-```
-
-### SOS Emergency
-
-#### `ContactsService` (`src/domain/contacts/contacts.service.js`)
-Multi-channel emergency contact management.
-
-```javascript
-// Build SMS URI for multiple recipients
-const smsUri = ContactsService.buildSmsUri(contacts, message);
-
-// Build messenger deep link
-const messengerUri = ContactsService.buildMessengerUri(messengerHandle);
-```
-
----
-
-## 🌐 Internationalization
-
-### Supported Languages
-
-| Language | Code | Native Name | Coverage |
-|----------|------|-------------|----------|
-| English | `en` | English | 100% |
-| Tagalog | `tl` | Filipino | 100% |
-| Cebuano | `ceb` | Bisaya | 100% |
-| Ilocano | `ilo` | Ilokano | 100% |
-
-### Translation Files
-
-All translations are stored in `src/locales/*.json` with nested keys:
-
-```json
-{
-  "landing": {
-    "heroTitle": "A Quiet, Private Helper on Your Phone...",
-    "heroSubtitle": "If someone is threatening..."
-  },
-  "tools": {
-    "sos": {
-      "title": "One-Tap Emergency SOS",
-      "sendSmsToAll": "Send SOS SMS to All Contacts ({count})"
-    }
-  }
-}
-```
-
-### Adding New Translations
-
-1. Add key to `src/locales/en.json` (source of truth)
-2. Translate to `tl.json`, `ceb.json`, `ilo.json`
-3. Use in components: `t('your.key.path', 'Fallback text')`
-
----
-
-## 🔐 Privacy & Security
-
-### Security Features
-
-- ✅ **Client-Side Encryption**: All sensitive data encrypted using AES-GCM with Web Crypto API
-- ✅ **PBKDF2 Key Derivation**: 100,000 iterations for PIN-to-key conversion
-- ✅ **No Server Storage**: Evidence never leaves the device
-- ✅ **No Analytics Tracking**: Zero third-party tracking scripts
-- ✅ **No User Accounts**: No registration, email, or phone number required
-- ✅ **Stealth Mode**: Disguised as notes app to prevent suspicion
-- ✅ **Quick Escape**: Emergency exit to Google.com
-
-### Privacy Considerations
-
-**What is stored locally:**
-- PIN hash (PBKDF2-derived, salted)
-- Encrypted evidence (photos, audio, notes)
-- Emergency contacts (encrypted)
-- User preferences (language, theme)
-- Safety checklist items
-
-**What is NOT collected:**
-- ❌ Personal identifying information
-- ❌ Location history
-- ❌ Usage analytics
-- ❌ Crash reports
-- ❌ Device identifiers
-
-### Recommended Security Practices
-
-1. **Enable PIN Protection** during first-time setup
-2. **Use Strong PIN**: Avoid sequential numbers (123456)
-3. **Regular Backups**: Export vault backup to secure cloud storage
-4. **Clear Browser History** after each session
-5. **Install as PWA**: Use "Add to Home Screen" for camouflage
-6. **Delete Evidence** after reporting to authorities
-
----
-
-## 🚢 Deployment
-
-### Vercel (Recommended)
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy to production
-vercel --prod
-```
-
-**Environment Setup:**
-- No environment variables required
-- Automatic HTTPS
-- Global CDN distribution
-- Serverless function support (for future API endpoints)
-
-### Manual Deployment
-
-```bash
-# Build production bundle
-npm run build
-
-# Deploy dist/ folder to:
-# - Netlify
-# - GitHub Pages
-# - Firebase Hosting
-# - AWS S3 + CloudFront
-```
-
-### PWA Installation
-
-Users can install Haraya as a Progressive Web App:
-
-1. Open app in Chrome/Edge/Safari
-2. Tap browser menu → "Add to Home Screen"
-3. App appears as standalone icon
-4. Opens as "Notes" app for privacy
-
----
-
-## 🤝 Contributing
-
-We welcome contributions from developers, translators, and domain experts!
-
-### How to Contribute
-
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
-3. **Commit your changes** (`git commit -m 'Add amazing feature'`)
-4. **Push to the branch** (`git push origin feature/amazing-feature`)
-5. **Open a Pull Request**
-
-### Development Guidelines
-
-- **Code Style**: Follow existing React/JSX conventions
-- **Testing**: Add tests for new features (`*.test.jsx`)
-- **Translation**: Update all 4 language files for UI changes
-- **Accessibility**: Ensure WCAG 2.1 AA compliance
-- **Mobile-First**: Test on mobile devices (320px viewport minimum)
-- **Privacy**: Never add tracking or external API calls
-
-### Areas for Contribution
-
-- 🌍 **Translation**: Additional languages (Hiligaynon, Waray, Kapampangan)
-- ♿ **Accessibility**: Screen reader support, keyboard navigation
-- 🎨 **Design**: UI/UX improvements, iconography
-- 🧪 **Testing**: Increase test coverage, E2E tests
-- 📚 **Documentation**: User guides, video tutorials
-- 🔒 **Security**: Security audits, vulnerability reports
-- ⚖️ **Legal Content**: Updated Philippine laws and hotlines
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-```
-MIT License
-
-Copyright (c) 2024 Haraya Contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
-```
-
----
-
-## 📞 Contact & Support
-
-### For Users (Survivors)
-
-**🚨 Emergency Philippines Hotlines:**
-- **PNP Emergency**: 911
-- **PNP Women's Desk**: 177
-- **DSWD Crisis Hotline**: 1-343 (DSWD)
-- **Women's Crisis Hotline**: (02) 8734-4444
-
-**Legal Resources:**
-- [Philippine Commission on Women](https://pcw.gov.ph/)
-- [DSWD VAWC Resources](https://www.dswd.gov.ph/)
-
-### For Developers
-
-**Project Links:**
-- 🌐 Website: [haraya.app](https://haraya.app) *(if applicable)*
-- 💬 GitHub Issues: [github.com/your-org/haraya/issues](https://github.com/your-org/haraya/issues)
-- 📧 Email: dev@haraya.app *(if applicable)*
-- 📖 Documentation: [docs.haraya.app](https://docs.haraya.app) *(if applicable)*
-
-### Acknowledgments
-
-Built with 💜 for survivors of violence in the Philippines.
-
-**Special Thanks:**
-- Philippine Commission on Women (PCW)
-- Department of Social Welfare and Development (DSWD)
-- Philippine National Police Women and Children Protection Center
-- All open-source contributors and translators
-
----
-
-## 🛣️ Roadmap
-
-### Current Version (v1.0.0)
-- ✅ Core safety tools (SOS, Evidence Locker, Triage)
-- ✅ Multi-language support (4 languages)
-- ✅ PWA with offline support
-- ✅ PIN authentication
-- ✅ Stealth/camouflage mode
-
-### Upcoming Features (v1.1.0)
-- 🔄 Cloud backup sync (encrypted, user-controlled)
-- 🗣️ Voice-to-text evidence recording
-- 📊 Timeline view for evidence
-- 🤖 Enhanced AI triage with more scenarios
-- 🔗 Direct integration with PNP e-report system
-
-### Future Considerations (v2.0.0)
-- 🌏 Regional language expansion (Hiligaynon, Waray, Bicolano)
-- 🎥 Video evidence support with face blurring
-- 🗂️ PDF export of evidence for legal proceedings
-- 👥 Trusted contact verification via OTP
-- 📱 Native mobile apps (iOS/Android) with biometric unlock
-
----
-
-<div align="center">
-
-**Remember: You are not alone. Help is available. Your safety matters.**
-
-Made with ❤️ in the Philippines | [Report a Bug](https://github.com/your-org/haraya/issues) | [Request a Feature](https://github.com/your-org/haraya/issues)
-
-</div>
+Because if I didn't, I was going to fail the course.
+
+Turns out the threat of repeating a subject is a pretty effective project manager. Most school projects end up as another half-finished CRUD app with fake user data that gets abandoned ten minutes after the defense. Since I had to lose sleep building something anyway, I figured it might as well do something useful if someone actually opens it in a bad situation.
+
+Somewhere between chasing a passing grade, breaking Vite builds at 2 a.m., and realizing how fast a normal web app falls apart when your signal dies or someone looks over your shoulder, Haraya stopped being a minimum-viable requirement and turned into a real privacy-first Progressive Web App built around Philippine laws and emergency services.
+
+## What the app actually does
+
+When installed on a phone, Haraya shows up as a plain **Notes** app (`Quick Notes`). Anyone tapping the icon sees ordinary checklists and personal notes. Behind a secret code typed into the notes search bar sits the actual safety dashboard:
+
+- **One-Tap SOS** sends your live GPS coordinates and a pre-written distress message via SMS, Messenger, Viber, or WhatsApp to trusted contacts, or falls back to dialing 911 if none are saved.
+- **Private Evidence Locker** stores screenshots, photos, voice recordings, documents, and incident statements locally on the phone, each tagged with a SHA-256 verification code and exportable as a passcode-encrypted `.haraya` backup.
+- **Safety Guide & AI Legal Chat** walks through Philippine legal remedies (RA 9262, RA 9995, RA 10175, RA 11313, RA 10173, RA 7610) with an AI triage chat that drops back to built-in offline crisis rules when there is no signal.
+- **Emergency Hotlines & BPO Guide** gives one-tap dialing for 911, PNP-WCPC (177), DSWD (1343), PAO Legal Aid, NBI Cybercrime, and PCW, plus a walkthrough for getting a free 24-hour Barangay Protection Order.
+- **Escape & Go-Bag Checklist** tracks IDs, birth certificates, spare keys, cash, and medicine so nothing gets forgotten in a rush.
+- **Four Philippine languages** (English, Tagalog, Cebuano/Bisaya, and Ilocano) with instant switching and matching key coverage across all four locale files.
+
+## How it works
+
+### Disguise, lockouts, and quick exit
+
+Installed as a PWA, `manifest.json` launches the app at `/?app=notes`, which loads `NotesCamouflageView`. The search bar works normally for filtering notes, except it also checks inputs against `PinService`:
+
+- Typing the unlock code (default `9262`, named after RA 9262) opens the private dashboard.
+- Typing the decoy lockout code (default `9999`) triggers `LockoutScreen`, a fake system-error screen that locks the app for 1 to 24 hours (4 hours by default) in case someone forces you to open it.
+- Typing `home`, `exit`, or `haraya` (or triple-tapping the Quick Notes icon) returns to the public landing page.
+
+Inside the dashboard, leaving the screen idle for 60 seconds locks it back to Quick Notes. Hitting **Lock App**, **Quick Exit** (which redirects straight to Google), or triggering auto-lock clears `haraya_triage_chat` from `sessionStorage` so chat messages don't sit around in the tab.
+
+### Offline-first storage and PWA caching
+
+Haraya avoids a central user database on purpose. There are no accounts, logins, or tracking scripts.
+
+- **App shell:** `vite-plugin-pwa` (Workbox) generates `dist/sw.js` at build time and precaches every compiled JS, CSS, HTML, JSON, and icon asset, with `/api/*` excluded from navigation fallback. Once opened online once, the app launches offline.
+- **Quick Notes:** Saved in `localStorage` (`haraya_camouflage_notes_v4`), so writing notes offline and reconnecting, or losing internet mid-edit, never overwrites your notes.
+- **Evidence Locker:** Saved in `IndexedDB` (`HarayaEvidenceLockerDB`) for larger media files, with automatic fallback to `localStorage` if IndexedDB is unavailable.
+
+### Client-side cryptography and backups
+
+Every saved evidence record gets a SHA-256 hash on the device so you can run a tamper check later. When you export a `.haraya` vault backup (`VaultBackupService` + `CryptoService`), the browser derives a 256-bit AES-GCM key from your passcode via PBKDF2 (100,000 iterations, random 16-byte salt, random 12-byte IV) using the native Web Crypto API. Without the passcode, the downloaded file is unreadable ciphertext.
+
+### AI legal triage and worst-case fallbacks
+
+Before a chat message leaves the device, `PiiSanitizer` strips personal names and phone numbers. Online requests go to the Vercel serverless function in `app/api/chat.js`, which calls Gemini 3.5 Flash (`gemini-3.5-flash`) with an 8-second per-model timeout, falling back through `gemini-3.6-flash`, `gemini-3.8-flash`, and `gemini-flash-latest`. If a free-tier API key hits a `429` quota limit or auth error, it automatically rotates through additional configured keys (`GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`, etc.).
+
+If the user is offline, loses connection mid-request, or types a graphic crisis prompt that trips Gemini's safety filter and comes back empty, Haraya doesn't throw a blank error. Both the server and `AiTriageService` fall back to structured emergency guidance with direct `911`, `177`, `1343`, and `1553` (NCMH) buttons.
+
+## How building this taught me new ways of working
+
+Starting out, I mostly thought in standard "React frontend talks to a database" patterns. Trying to pass this class without building a toy forced me to pick up a few habits I hadn't used before:
+
+- **Thinking offline-first instead of assuming good Wi-Fi.** My first hand-written service worker looked fine until a deploy changed the hashed Vite bundle names and broke offline loads. Switching to Workbox (`vite-plugin-pwa`) taught me how precaching, cache cleanup, and navigation fallbacks actually behave in production.
+- **Using browser primitives instead of adding a backend or another npm package.** Implementing AES-256-GCM encryption, PBKDF2 key derivation, and SHA-256 hashing with the native Web Crypto API showed me how much the browser can handle on its own. I also dropped `idb` once I realized raw `IndexedDB` with a `localStorage` fallback was already doing the job.
+- **Designing for hostile, worst-case conditions.** Building for a crisis context meant asking uncomfortable questions: what happens if the abuser grabs the phone (decoy lockout screen, Quick Exit, and wiping session chat), what happens if a victim describes a weapon and the LLM safety filter censors its own answer (explicit crisis fallback), and what happens when a free API key hits its quota mid-demo (key rotation plus a local rule engine).
+- **Writing tests that actually save time.** Keeping 10 Vitest suites covering crypto round-trips, key rotation, offline-to-online transitions, and 4-language key parity caught real regressions every time I refactored something at the last minute.
+
+## Tech stack
+
+React 18, Vite 5, Lucide React, plain CSS with custom properties, `vite-plugin-pwa` (Workbox), native IndexedDB and Web Crypto API, Vercel serverless functions (`app/api/chat.js`) with Google Gemini, and Vitest + Testing Library for tests.
+
+For setup, local development, environment variables, testing, and deployment instructions, read [INSTRUCTIONS.md](./INSTRUCTIONS.md).
+
+## Philippine emergency hotlines
+
+| Agency | Number |
+| --- | --- |
+| National Emergency Hotline | 911 |
+| PNP Women & Children Protection Center (WCPC) | 177 / 0919-777-7377 |
+| DSWD Crisis Intervention Hotline | 1343 / (02) 8931-8101 |
+| National Center for Mental Health (NCMH) Crisis Hotline | 1553 / 0917-899-8727 |
+| Public Attorney's Office (PAO) Legal Aid | (02) 8929-9436 / (02) 8929-9010 |
+| NBI Cybercrime Division (NBI-CCD) | (02) 8523-8231 / 0917-840-0624 |
+| Philippine Commission on Women (PCW) | 0917-867-1907 |
+
+## License
+
+MIT.
