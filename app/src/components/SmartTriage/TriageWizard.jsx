@@ -22,10 +22,13 @@ import { useTranslation } from '../../domain/i18n/language-context';
 
 function renderFormattedText(text) {
   if (!text) return null;
-  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={idx}>{part.slice(1, -1)}</em>;
     }
     return part.replace(/\*\*/g, '');
   });
