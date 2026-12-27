@@ -1,6 +1,6 @@
 # Haraya
 
-A disguised, offline-first safety and legal help PWA for anyone in the Philippines. Anyone can end up dealing with blackmail, harassment, or abuse, whether it happens to you or someone close to you.
+A disguised, offline-first safety and legal help PWA built for everyone in the Philippines. Blackmail, harassment, and abuse can happen to you or to someone close to you.
 
 Live app: https://haraya-eta.vercel.app/  
 Setup, env vars, testing, and deployment: [INSTRUCTIONS.md](./INSTRUCTIONS.md)
@@ -34,27 +34,10 @@ Inside the dashboard, 60 seconds of inactivity locks the app back to Quick Notes
 
 ## AI integration and architecture choices
 
-### AI triage pipeline and fail-safes
-
-Every chat message runs through client-side `PiiSanitizer` first to strip personal names and phone numbers before anything leaves the phone.
-
-Online requests hit the Vercel serverless function in `app/api/chat.js`, which calls `gemini-3.5-flash` with an 8-second per-model timeout and falls back through `gemini-3.6-flash`, `gemini-3.8-flash`, and `gemini-flash-latest`. If a free-tier key hits a `429` quota cap or auth error, it automatically rotates across backup keys (`GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`, etc.).
-
-Because an AI chatbot cannot fail silently during an emergency, both the server and `AiTriageService` drop straight to structured Philippine legal and crisis templates (with direct `911`, `177`, `1343`, and `1553` NCMH buttons) whenever the device is offline, signal drops mid-request, or Gemini's safety filter blocks a graphic prompt and returns empty parts.
-
-### Offline-first PWA with Workbox
-
-A hand-written service worker worked fine locally until production redeploys changed Vite's hashed bundle names and broke offline reloads. Switching to `vite-plugin-pwa` (Workbox) generates `dist/sw.js` at build time, precaches every compiled JS, CSS, HTML, JSON, and icon asset, cleans stale caches automatically, and excludes `/api/*` from navigation fallback.
-
-### Zero-backend storage and native browser crypto
-
-Haraya intentionally has no user accounts, cloud database, or analytics. Quick Notes lives in `localStorage` (`haraya_camouflage_notes_v4`), so editing offline and reconnecting, or losing internet mid-session, never overwrites data. Evidence records live in native `IndexedDB` (`HarayaEvidenceLockerDB`) with a `localStorage` fallback if IndexedDB is blocked (I dropped `idb` once raw IndexedDB already covered it cleanly).
-
-Each evidence item gets a `SHA-256` hash on the device for tamper checks. Exporting a `.haraya` backup uses the native Web Crypto API (`PBKDF2` at 100,000 iterations, 16-byte salt, 12-byte IV, `AES-256-GCM`) so the file is unreadable ciphertext without the passcode.
-
-### Test coverage
-
-Ten Vitest suites verify the failure-prone paths: AES-256-GCM encryption/decryption, API key rotation, safety-filter crisis fallbacks, offline-to-online transitions, Notes camouflage, multi-channel SOS, and 4-language i18n key parity.
+- **AI chat and fallbacks:** `PiiSanitizer` strips names and phone numbers on the phone before anything is sent. `app/api/chat.js` calls `gemini-3.5-flash-lite` (8-second timeout per model), falls back through `gemini-flash-lite-latest`, `gemini-3.5-flash`, and `gemini-flash-latest`, and rotates across backup keys (`GEMINI_API_KEY_2`, `GEMINI_API_KEY_3`, etc.) on `429`, `401`, or `403` errors. If the device is offline, loses signal mid-request, or trips Gemini's safety filter on a graphic prompt, both the server and `AiTriageService` return built-in Philippine crisis steps with `911`, `177`, `1343`, and `1553` (NCMH) buttons instead of an error.
+- **Workbox PWA caching:** My first hand-written service worker broke offline reloads as soon as a deploy changed Vite's hashed bundle names. `vite-plugin-pwa` (Workbox) now generates `dist/sw.js` at build time, precaches every JS, CSS, HTML, JSON, and icon asset, clears stale caches, and excludes `/api/*` from navigation fallback.
+- **Local storage and browser crypto:** No accounts, no cloud database, no analytics. Quick Notes saves to `localStorage` (`haraya_camouflage_notes_v4`), so offline edits survive reconnects and mid-session drops without sync conflicts. Evidence records live in native `IndexedDB` (`HarayaEvidenceLockerDB`) with a `localStorage` fallback (I dropped `idb` once native IndexedDB covered it). Each record gets a `SHA-256` tamper-check hash, and `.haraya` backups use the Web Crypto API (`PBKDF2` at 100,000 iterations, 16-byte salt, 12-byte IV, `AES-256-GCM`).
+- **Tests:** Ten Vitest suites cover AES-256-GCM vault backups, API key rotation, safety-filter fallbacks, offline-to-online transitions, Notes camouflage, multi-channel SOS, and 4-language key parity.
 
 ## Tech stack
 
