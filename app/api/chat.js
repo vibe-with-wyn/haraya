@@ -1,11 +1,11 @@
 // In-memory cached model to avoid re-testing failing models on warm lambdas
-let cachedWorkingModel = 'gemini-3.5-flash';
+let cachedWorkingModel = 'gemini-3.5-flash-lite';
 
-// Candidate model list (Gemini 3.5 Flash first, then 3.6 / 3.8 / latest Flash fallbacks)
+// Candidate model list (Fastest active Flash Lite / Flash models first)
 const candidateModels = [
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
   'gemini-3.5-flash',
-  'gemini-3.6-flash',
-  'gemini-3.8-flash',
   'gemini-flash-latest'
 ];
 
@@ -195,7 +195,7 @@ YOUR CORE BEHAVIOR & RULES:
           const availableModels = (listData.models || [])
             .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
             .map((m) => m.name.replace(/^models\//, ''))
-            .filter((name) => name.includes('flash') && !modelsToTry.includes(name))
+            .filter((name) => name.includes('flash') && !name.includes('2.5') && !modelsToTry.includes(name))
             .slice(0, 3);
 
           console.log('Available fallback flash models from ListModels:', availableModels);
