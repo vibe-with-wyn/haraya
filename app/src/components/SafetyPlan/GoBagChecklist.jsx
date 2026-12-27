@@ -97,7 +97,7 @@ export default function GoBagChecklist({ onBack }) {
   };
 
   const completedCount = items.filter(i => i.checked).length;
-  const progressPercent = Math.round((completedCount / items.length) * 100);
+  const progressPercent = items.length > 0 ? Math.round((completedCount / items.length) * 100) : 0;
 
   return (
     <div style={{ maxWidth: '780px', margin: '0 auto', padding: 'clamp(10px, 2.5vw, 18px) clamp(10px, 2.5vw, 18px) 8px clamp(10px, 2.5vw, 18px)' }}>
