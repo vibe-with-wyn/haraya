@@ -16,6 +16,7 @@ import SetupModal from './components/Onboarding/SetupModal';
 import SecuritySettingsModal from './components/Dashboard/SecuritySettingsModal';
 import { PinService } from './domain/crypto/pin.service';
 import { LanguageProvider, useTranslation } from './domain/i18n/language-context';
+import { watchServiceWorkerUpdates } from './domain/pwa/pwa-update.service';
 
 function AppContent() {
   const { language, setLanguage } = useTranslation();
@@ -47,6 +48,15 @@ function AppContent() {
   const [dashboardTab, setDashboardTab] = useState('home');
   const [showSetupModal, setShowSetupModal] = useState(false);
   const [showSecuritySettings, setShowSecuritySettings] = useState(false);
+  const [pendingUpdateApply, setPendingUpdateApply] = useState(null);
+
+  // Watch for newly deployed PWA Service Worker / build updates and prompt cleanly
+  useEffect(() => {
+    if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') return;
+    return watchServiceWorkerUpdates((applyUpdate) => {
+      setPendingUpdateApply(() => applyUpdate);
+    });
+  }, []);
 
   // Theme state with localStorage persistence (default: light)
   const [theme, setTheme] = useState(() => {
@@ -252,6 +262,64 @@ function AppContent() {
           {/* Mobile Bottom Nav is only visible inside the User Dashboard */}
           <BottomNav activeTab={dashboardTab} setActiveTab={setDashboardTab} />
         </>
+      )}
+
+      {/* Discreet PWA Update Banner (hidden during Lockout; neutral wording for stealth) */}
+      {pendingUpdateApply && appMode !== 'lockout' && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            top: '16px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 1200,
+            maxWidth: 'min(420px, calc(100vw - 24px))',
+            width: 'max-content',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: '12px',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.18)',
+            padding: '10px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            fontSize: '12.5px'
+          }}
+        >
+          <span style={{ lineHeight: 1.35 }}>
+            {appMode === 'camouflage'
+              ? 'Notes update ready. Refresh to load the latest version.'
+              : 'A new update is ready. Refresh to load the latest version.'}
+          </span>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => pendingUpdateApply()}
+            style={{ padding: '4px 10px', fontSize: '12px', minHeight: '28px', flexShrink: 0 }}
+          >
+            Refresh now
+          </button>
+          <button
+            type="button"
+            onClick={() => setPendingUpdateApply(null)}
+            aria-label="Dismiss update notification"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'var(--text-tertiary)',
+              cursor: 'pointer',
+              padding: '2px 4px',
+              fontSize: '15px',
+              lineHeight: 1,
+              flexShrink: 0
+            }}
+          >
+            ×
+          </button>
+        </div>
       )}
 
       {/* Persistent Panic Quick Escape Floating Button */}
